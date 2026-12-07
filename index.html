@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="referrer" content="no-referrer">
-<title>L2R STUDY — Vidyagram Batches</title>
-<meta name="description" content="L2R STUDY Vidyagram batches, lectures and notes">
+<title>L2R STUDY — RWA Batches</title>
+<meta name="description" content="L2R STUDY RWA batches, lectures and notes">
 <link rel="icon" type="image/jpeg" href="https://i.ibb.co/GfN6H9cB/IMG-20261128-091909-354.jpg">
 <link rel="apple-touch-icon" href="https://i.ibb.co/GfN6H9cB/IMG-20261128-091909-354.jpg">
 <meta property="og:title" content="L2R STUDY">
-<meta property="og:description" content="L2R STUDY Vidyagram batches, lectures and notes">
+<meta property="og:description" content="L2R STUDY RWA batches, lectures and notes">
 <meta property="og:image" content="https://i.ibb.co/GfN6H9cB/IMG-20261128-091909-354.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://i.ibb.co/GfN6H9cB/IMG-20261128-091909-354.jpg">
@@ -351,6 +351,34 @@ body.lock{overflow:hidden}
     return JSON.parse(new TextDecoder().decode(plainBuf));
   }
 
+  const RWA_TOKEN_KEY = 'l2r_rwa_token_v1';
+  const RWA_UID_KEY = 'l2r_rwa_userid_v1';
+
+  function getRwaAuth() {
+    let token = '';
+    let userid = '';
+    try {
+      token = localStorage.getItem(RWA_TOKEN_KEY) || '';
+      userid = localStorage.getItem(RWA_UID_KEY) || '';
+    } catch (e) {}
+    return { token: token.trim(), userid: userid.trim() };
+  }
+
+  function setRwaAuth(token, userid) {
+    try {
+      if (token) localStorage.setItem(RWA_TOKEN_KEY, String(token).trim());
+      else localStorage.removeItem(RWA_TOKEN_KEY);
+      if (userid) localStorage.setItem(RWA_UID_KEY, String(userid).trim());
+      else localStorage.removeItem(RWA_UID_KEY);
+    } catch (e) {}
+  }
+
+  function isRwaTokenError(err, fallbackMsg = '') {
+    if (err && err.data && err.data.needsRwaLogin) return true;
+    const m = String((err && err.message) || fallbackMsg || '');
+    return /use user token|invalid token|token expired|missing token|user token/i.test(m);
+  }
+
   async function fetchJSON(url, opts = {}, timeoutMs = 20000, _retriedHs = false) {
     if (dtLocked || checkDevToolsNow()) {
       throw new Error('Security lock active');
@@ -359,7 +387,7 @@ body.lock{overflow:hidden}
     activeRequests.add(ctrl);
     const tm = setTimeout(() => ctrl.abort(), timeoutMs);
     try {
-      const needsSec = /^\/api\/(vd|batches)/.test(String(url));
+      const needsSec = /^\/api\/(vd|rwa|batches)/.test(String(url));
       let activeSec = null;
       if (needsSec) {
         activeSec = await ensureSecSession(false);
@@ -368,8 +396,11 @@ body.lock{overflow:hidden}
         throw new Error('Security lock active');
       }
       const accessTok = typeof getAccessToken === 'function' ? getAccessToken() : '';
+      const rwaAuth = needsSec ? getRwaAuth() : { token: '', userid: '' };
       const hdrs = { Accept: 'application/json', ...(opts.headers || {}) };
       if (accessTok && !hdrs['x-access-token']) hdrs['x-access-token'] = accessTok;
+      if (rwaAuth.token && !hdrs['x-rwa-token']) hdrs['x-rwa-token'] = rwaAuth.token;
+      if (rwaAuth.userid && !hdrs['x-rwa-userid']) hdrs['x-rwa-userid'] = rwaAuth.userid;
       if (activeSec && activeSec.sid) hdrs['x-sec-sid'] = activeSec.sid;
 
       const res = await fetch(url, {
@@ -406,9 +437,18 @@ body.lock{overflow:hidden}
         const msg = (data && (data.msg || data.message || data.error)) || ('HTTP ' + res.status);
         const err = new Error(msg);
         err.status = res.status;
+        err.data = data;
         throw err;
       }
       if (!data) throw new Error('Invalid JSON response');
+      const innerStatus = Number(data.status ?? data.state ?? 200);
+      if (Number.isFinite(innerStatus) && innerStatus >= 400) {
+        const msg = data.msg || data.message || data.error || ('HTTP ' + innerStatus);
+        const err = new Error(msg);
+        err.status = innerStatus;
+        err.data = data;
+        throw err;
+      }
       return data;
     } catch (e) {
       if (e.name === 'AbortError') throw new Error('Request timeout — dobara Retry karo.');
@@ -429,13 +469,13 @@ body.lock{overflow:hidden}
   const FORCE_CLASS_REFRESH = new Set();
 
   function batchTitle(id) {
-    if (!BATCHES) return 'Vidyagram Batch';
+    if (!BATCHES) return 'RWA Batch';
     const b = BATCHES.find((x) => x.id === id);
-    return b ? b.title : 'Vidyagram Batch';
+    return b ? b.title : 'RWA Batch';
   }
 
   async function loadBatches() {
-    const res = await fetchJSON('/api/vd/batches');
+    const res = await fetchJSON('/api/rwa/batches');
     const arr = Array.isArray(res.data) ? res.data : [];
     if (!arr.length) throw new Error('Batches load nahi ho paye.');
     return arr;
@@ -445,19 +485,25 @@ body.lock{overflow:hidden}
     return courseId + '::' + JSON.stringify(pathArr || []);
   }
 
-  async function loadFolder(courseId, pathArr, force = false) {
+  async function loadFolder(courseId, pathArr, force = false, ids = {}) {
     const key = folderCacheKey(courseId, pathArr);
     const shouldRefresh = force || FORCE_FOLDER_REFRESH.has(key);
     FORCE_FOLDER_REFRESH.delete(key);
     if (!shouldRefresh && FOLDER_CACHE.has(key)) return FOLDER_CACHE.get(key);
     const qs = new URLSearchParams({ course_id: courseId });
     if (pathArr && pathArr.length) qs.set('path', JSON.stringify(pathArr));
+    if (ids && ids.sid) qs.set('sid', ids.sid);
+    if (ids && ids.tid) qs.set('tid', ids.tid);
     if (shouldRefresh) qs.set('refresh', '1');
-    const res = await fetchJSON('/api/vd?' + qs.toString());
+    const res = await fetchJSON('/api/vd?' + qs.toString(), {
+      headers: { 'x-device-id': getDeviceId() }
+    });
     const d = res.data || res || {};
     const folders = (Array.isArray(d.folders) ? d.folders : [])
       .filter((f) => f && f.name)
       .map((f, idx) => ({
+        id: f.id ? String(f.id).trim() : '',
+        sid: f.sid ? String(f.sid).trim() : '',
         name: String(f.name).trim(),
         videos: Number(f.videos) || 0,
         pdfs: Number(f.pdfs) || 0,
@@ -491,6 +537,8 @@ body.lock{overflow:hidden}
           subTopic: (c.subTopic && c.subTopic.subTopicName) || '',
           pdfs,
           tests: Array.isArray(c.classTest) ? c.classTest : [],
+          ytFlag: Number(c.ytFlag ?? c.ytflag ?? 0) || 0,
+          folder_wise_course: Number(c.folder_wise_course ?? 0) || 0,
           position: Number.isFinite(Number(c.position)) ? Number(c.position) : idx
         };
       })
@@ -508,19 +556,33 @@ body.lock{overflow:hidden}
       }))
       .sort((a, b) => a.position - b.position);
 
-    const out = { path: pathArr || [], folders, classes, pdfs };
+    const out = {
+      path: pathArr || [],
+      sid: d.sid ? String(d.sid) : (ids.sid || ''),
+      tid: d.tid ? String(d.tid) : (ids.tid || ''),
+      folders,
+      classes,
+      pdfs
+    };
     FOLDER_CACHE.set(key, out);
     return out;
   }
 
-  async function loadClassDetails(courseId, classId, force = false) {
+  async function loadClassDetails(courseId, classId, force = false, meta = null) {
     const key = courseId + '::' + classId;
     const shouldRefresh = force || FORCE_CLASS_REFRESH.has(key);
     FORCE_CLASS_REFRESH.delete(key);
     if (!shouldRefresh && CLASS_CACHE.has(key)) return CLASS_CACHE.get(key);
-    const qs = shouldRefresh ? '?refresh=1' : '';
+    const qsParams = new URLSearchParams();
+    if (shouldRefresh) qsParams.set('refresh', '1');
+    if (meta) {
+      if (meta.ytFlag !== undefined) qsParams.set('ytflag', String(meta.ytFlag));
+      if (meta.folder_wise_course !== undefined) qsParams.set('folder_wise_course', String(meta.folder_wise_course));
+      if (meta.title) qsParams.set('title', String(meta.title));
+    }
+    const qsStr = qsParams.toString();
     const raw = await fetchJSON(
-      `/api/vd/${enc(courseId)}/classes/${enc(classId)}${qs}`,
+      `/api/vd/${enc(courseId)}/classes/${enc(classId)}${qsStr ? '?' + qsStr : ''}`,
       { headers: { 'x-device-id': getDeviceId() } }
     );
     const payload = raw && raw.data !== undefined ? raw.data : raw;
@@ -589,6 +651,31 @@ body.lock{overflow:hidden}
     return '/api/vd/proxy?' + qs.toString();
   }
 
+  const RWA_WORKERS = [
+    'https://player2.lbhub405.workers.dev',
+    'https://player.lbhub1.workers.dev',
+    'https://player.lbhub.workers.dev'
+  ];
+
+  function isBcdnUrl(u) {
+    try {
+      const h = new URL(u).hostname.toLowerCase();
+      return h === 'b-cdn.net' || h.endsWith('.b-cdn.net');
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function isDirectVideoFileUrl(u) {
+    return /\.(mp4|m4v|webm|mov|mkv)(\?|#|$)/i.test(String(u || ''));
+  }
+
+  function workerProxyUrl(u, workerBase) {
+    const clean = unwrapWorkerUrl(u);
+    if (!clean || !workerBase) return '';
+    return workerBase.replace(/\/+$/, '') + '/?url=' + encodeURIComponent(clean);
+  }
+
   function normalizeClassMedia(details, folderClass) {
     const title = String(details.Title || details.title || (folderClass && folderClass.title) || 'Lecture').trim();
     const rawPrimary = unwrapWorkerUrl(
@@ -596,12 +683,18 @@ body.lock{overflow:hidden}
       details.url ||
       details.video_url ||
       details.videoUrl ||
+      details.video_player_url ||
+      details.video_player_lower_url ||
+      details.recording_hls ||
+      details.download_url_higher_version ||
+      details.download_url_lower_version ||
       details.hls_url ||
       details.hlsUrl ||
       details.stream_url ||
       details.streamUrl ||
       details.playbackUrl ||
       details.class_link ||
+      details.file_link ||
       details.link ||
       ''
     );
@@ -622,23 +715,13 @@ body.lock{overflow:hidden}
       const t = unwrapWorkerUrl(u);
       if (!/^https?:\/\//i.test(t) || extractYoutubeId(t)) return;
       if (/\.pdf(\?|#|$)/i.test(t)) return;
-      if (!/\.(mp4|m4v|webm|mov|mkv)(\?|#|$)/i.test(t)) {
+      if (!isDirectVideoFileUrl(t)) {
         if (!hlsUrls.includes(t)) hlsUrls.push(t);
         if (label && !hlsQualities.some((x) => x.url === t)) {
           hlsQualities.push({ q: String(label), url: t });
         }
       }
     };
-    addHls(rawPrimary);
-    if (Array.isArray(details.qualities)) {
-      details.qualities.forEach((q, idx) => {
-        if (!q || typeof q.url !== 'string') return;
-        const fmt = String(q.format || '').toLowerCase();
-        if (fmt === 'm3u8' || (!fmt && !/\.(mp4|m4v|webm|mov|mkv)(\?|#|$)/i.test(q.url))) {
-          addHls(q.url, q.quality || q.label || ('HLS ' + (idx + 1)));
-        }
-      });
-    }
 
     const mp4Map = new Map();
     const addMp4 = (label, u, size) => {
@@ -653,37 +736,63 @@ body.lock{overflow:hidden}
       if (!entry.urls.includes(clean)) entry.urls.push(clean);
     };
 
-    if (/\.(mp4|m4v|webm|mov|mkv)(\?|#|$)/i.test(rawPrimary)) {
-      addMp4('Auto MP4', rawPrimary, 0);
-    }
-    if (details.download_links && typeof details.download_links === 'object' && !Array.isArray(details.download_links)) {
-      for (const [q, u] of Object.entries(details.download_links)) {
-        if (typeof u !== 'string') continue;
-        const cleanU = unwrapWorkerUrl(u);
-        if (/\.m3u8(\?|#|$)/i.test(cleanU) || !/\.(mp4|m4v|webm|mov|mkv)(\?|#|$)/i.test(cleanU)) {
-          if (/\.m3u8(\?|#|$)/i.test(cleanU)) addHls(cleanU, q);
-          else addMp4(q, cleanU, 0);
-        } else {
-          addMp4(q, cleanU, 0);
-        }
-      }
-    }
-    if (Array.isArray(details.mp4Recordings)) {
-      details.mp4Recordings.forEach((rec, idx) => {
-        if (typeof rec === 'string') addMp4('Q' + (idx + 1), rec, 0);
-        else if (rec && typeof rec === 'object') {
-          const u = rec.url || rec.link || rec.video_url || rec.recording_url || rec.rawUrl;
-          const q = rec.quality || rec.name || rec.label || rec.resolution || ('Q' + (idx + 1));
-          addMp4(q, u, rec.size);
+    const addAutoMedia = (u, label) => {
+      if (typeof u !== 'string') return;
+      const clean = unwrapWorkerUrl(u);
+      if (!/^https?:\/\//i.test(clean) || extractYoutubeId(clean) || /\.pdf(\?|#|$)/i.test(clean)) return;
+      if (isDirectVideoFileUrl(clean)) addMp4(label || 'Auto MP4', clean, 0);
+      else addHls(clean, label);
+    };
+
+    addAutoMedia(rawPrimary);
+    addAutoMedia(details.video_player_url);
+    addAutoMedia(details.video_player_lower_url, 'Lower');
+    addAutoMedia(details.recording_hls);
+    addAutoMedia(details.download_url_higher_version, 'HD');
+    addAutoMedia(details.download_url_lower_version, 'SD');
+
+    if (Array.isArray(details.qualities)) {
+      details.qualities.forEach((q, idx) => {
+        if (!q || typeof q.url !== 'string') return;
+        const fmt = String(q.format || '').toLowerCase();
+        const label = q.quality || q.label || ('Q' + (idx + 1));
+        if (fmt === 'm3u8' || (!fmt && !isDirectVideoFileUrl(q.url))) {
+          addHls(q.url, label);
+        } else if (fmt === 'mp4' || isDirectVideoFileUrl(q.url)) {
+          addMp4(label, q.url, q.size);
         }
       });
     }
-    if (Array.isArray(details.qualities)) {
-      details.qualities.forEach((q) => {
-        if (!q || typeof q.url !== 'string') return;
-        const fmt = String(q.format || '').toLowerCase();
-        if (fmt === 'mp4' || (!fmt && /\.(mp4|m4v|webm|mov|mkv)(\?|#|$)/i.test(q.url))) {
-          addMp4(q.quality || q.label || 'MP4', q.url, q.size);
+
+    if (Array.isArray(details.download_links)) {
+      details.download_links.forEach((entry, idx) => {
+        if (!entry || typeof entry !== 'object') return;
+        const u = entry.path || entry.url || entry.link;
+        if (typeof u !== 'string') return;
+        const q = entry.quality || entry.bitrate || entry.label || ('Q' + (idx + 1));
+        const cleanU = unwrapWorkerUrl(u);
+        if (isDirectVideoFileUrl(cleanU)) addMp4(q, cleanU, 0);
+        else addHls(cleanU, q);
+      });
+    } else if (details.download_links && typeof details.download_links === 'object') {
+      for (const [q, u] of Object.entries(details.download_links)) {
+        if (typeof u !== 'string') continue;
+        const cleanU = unwrapWorkerUrl(u);
+        if (isDirectVideoFileUrl(cleanU)) addMp4(q, cleanU, 0);
+        else addHls(cleanU, q);
+      }
+    }
+
+    if (Array.isArray(details.mp4Recordings)) {
+      details.mp4Recordings.forEach((rec, idx) => {
+        if (typeof rec === 'string') {
+          addAutoMedia(rec, 'Q' + (idx + 1));
+        } else if (rec && typeof rec === 'object') {
+          const u = rec.url || rec.link || rec.video_url || rec.recording_url || rec.rawUrl;
+          const q = rec.quality || rec.name || rec.label || rec.resolution || ('Q' + (idx + 1));
+          const cleanU = unwrapWorkerUrl(u);
+          if (isDirectVideoFileUrl(cleanU)) addMp4(q, cleanU, rec.size);
+          else addHls(cleanU, q);
         }
       });
     }
@@ -714,9 +823,14 @@ body.lock{overflow:hidden}
   /* ---------- Video Player ---------- */
   let hls = null;
   let playTok = 0;
+  let playTimeout = null;
   let curSrc = [];
 
   function stopVid(fullReset = false) {
+    if (playTimeout) {
+      clearTimeout(playTimeout);
+      playTimeout = null;
+    }
     if (hls) {
       try { hls.destroy(); } catch (e) {}
       hls = null;
@@ -724,6 +838,8 @@ body.lock{overflow:hidden}
     const v = $('#vid');
     if (v) {
       v.onerror = null;
+      v.onloadeddata = null;
+      v.oncanplay = null;
       try {
         v.pause();
         if (v.hasAttribute('src')) {
@@ -783,20 +899,39 @@ body.lock{overflow:hidden}
     const item = entries[i];
     const url = typeof item === 'string' ? item : item.url;
     const mode = typeof item === 'string' ? 'm3u8' : (item.mode || 'm3u8');
+    const isFallback = typeof item === 'object' && !!item.isFallback;
     msg.textContent = i ? `Source ${i + 1}/${entries.length} try ho raha hai...` : 'Video load ho raha hai...';
 
     let advanced = false;
+    const clearHandlers = () => {
+      if (playTimeout) {
+        clearTimeout(playTimeout);
+        playTimeout = null;
+      }
+      v.onerror = null;
+      v.onloadeddata = null;
+      v.oncanplay = null;
+    };
     const next = (errText) => {
       if (advanced || tok !== playTok) return;
       advanced = true;
-      playUrls(entries, i + 1, tok, errText || lastErr);
+      clearHandlers();
+      const nextErr = isFallback && lastErr ? lastErr : (errText || lastErr);
+      playUrls(entries, i + 1, tok, nextErr);
     };
 
     if (mode === 'native') {
-      v.onerror = () => next('Direct video stream error');
-      v.onloadeddata = () => {
+      playTimeout = setTimeout(() => next('Stream timeout'), 15000);
+      v.onerror = () => {
+        const code = v.error && v.error.code ? ` (code ${v.error.code})` : '';
+        next('Direct video stream error' + code);
+      };
+      const markReady = () => {
+        clearHandlers();
         if (tok === playTok) msg.textContent = '';
       };
+      v.onloadeddata = markReady;
+      v.oncanplay = markReady;
       v.src = url;
       v.play().catch(() => {});
       return;
@@ -807,7 +942,9 @@ body.lock{overflow:hidden}
     } catch (e) {
       if (tok !== playTok) return;
       if (v.canPlayType('application/vnd.apple.mpegurl')) {
+        playTimeout = setTimeout(() => next('Stream timeout'), 15000);
         v.onerror = () => next(e.message);
+        v.onloadeddata = () => { clearHandlers(); if (tok === playTok) msg.textContent = ''; };
         v.src = url;
         v.play().catch(() => {});
       } else {
@@ -819,7 +956,9 @@ body.lock{overflow:hidden}
 
     if (!window.Hls || !Hls.isSupported()) {
       if (v.canPlayType('application/vnd.apple.mpegurl')) {
+        playTimeout = setTimeout(() => next('Stream timeout'), 15000);
         v.onerror = () => next('Native HLS error');
+        v.onloadeddata = () => { clearHandlers(); if (tok === playTok) msg.textContent = ''; };
         v.src = url;
         v.play().catch(() => {});
         return;
@@ -831,23 +970,36 @@ body.lock{overflow:hidden}
     let tokenHost = '';
     let tokenParams = null;
     try {
-      const parsed = new URL(url, location.origin);
+      const innerTarget = unwrapWorkerUrl(url);
+      const parsed = new URL(innerTarget, location.origin);
       if (parsed.searchParams.has('token') && (parsed.searchParams.has('token_path') || parsed.searchParams.has('expires'))) {
         tokenHost = parsed.hostname.toLowerCase();
         tokenParams = parsed.searchParams;
       }
     } catch (e) {}
 
+    playTimeout = setTimeout(() => next('Stream load timeout'), 18000);
+
     hls = new Hls({
       enableWorker: true,
       lowLatencyMode: false,
+      capLevelToPlayerSize: true,
       backBufferLength: 90,
       ...(tokenParams
         ? {
             xhrSetup(xhr, reqUrl) {
               try {
                 const u = new URL(reqUrl, location.origin);
-                if (u.hostname.toLowerCase() === tokenHost && !u.searchParams.has('token')) {
+                if (u.hostname.endsWith('workers.dev') && u.searchParams.has('url')) {
+                  const inner = new URL(u.searchParams.get('url'));
+                  if (inner.hostname.toLowerCase() === tokenHost && !inner.searchParams.has('token')) {
+                    tokenParams.forEach((val, k) => {
+                      if (!inner.searchParams.has(k)) inner.searchParams.set(k, val);
+                    });
+                    u.searchParams.set('url', inner.toString());
+                    xhr.open('GET', u.toString(), true);
+                  }
+                } else if (u.hostname.toLowerCase() === tokenHost && !u.searchParams.has('token')) {
                   tokenParams.forEach((val, k) => {
                     if (!u.searchParams.has(k)) u.searchParams.set(k, val);
                   });
@@ -861,6 +1013,10 @@ body.lock{overflow:hidden}
     hls.loadSource(url);
     hls.attachMedia(v);
     hls.on(Hls.Events.MANIFEST_PARSED, () => {
+      if (playTimeout) {
+        clearTimeout(playTimeout);
+        playTimeout = null;
+      }
       if (tok === playTok) {
         msg.textContent = '';
         v.play().catch(() => {});
@@ -932,16 +1088,132 @@ body.lock{overflow:hidden}
       ${refreshAction ? `<button class="hb" data-act="refresh" data-v="${esc(refreshAction)}" aria-label="Refresh">${ic('refresh', 18)}</button>` : '<span class="hb"></span>'}
     </div>`;
 
-  function errView(msg, backHref, title = 'L2R STUDY') {
+  function renderRwaLoginGate(backHref, title, errMsg, onSuccess) {
+    const curAuth = getRwaAuth();
     app.innerHTML =
       hdr(backHref, title) +
-      `<div class="page"><div class="panel"><h2 class="stitle">Load nahi hua</h2><p class="msg" style="color:var(--red)">${esc(msg)}</p><button class="btn" data-act="reload">Retry</button></div></div>`;
+      `<div class="page">
+        <div class="kcard">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;color:var(--gold)">${ic('key', 22)}<b>RWA Account / User Token Required</b></div>
+          <p>Server ne is content ke liye <b>"${esc(errMsg || 'Use user token')}"</b> return kiya hai. Apna RWA Mobile/Email login ya direct user token daalne par yeh aur aage ki classes bina rukawat chalengi.</p>
+          <input id="rwaid" type="text" placeholder="RWA Mobile Number ya Email..." autocomplete="username">
+          <input id="rwapass" type="password" placeholder="RWA Password..." autocomplete="current-password">
+          <div class="kacts">
+            <button class="btn gold sm" id="rwaloginbtn">Login &amp; Load</button>
+            <button class="btn dark sm" id="rwaretry">Retry</button>
+          </div>
+          <div id="rwaloginmsg" style="font-size:13px;margin-top:10px;color:var(--muted)"></div>
+          <div style="border-top:1px solid var(--line);margin:14px 0 10px;padding-top:12px">
+            <div style="font-size:12.5px;color:var(--muted);margin-bottom:6px">Ya agar aapke paas RWA User Token hai to direct paste karein:</div>
+            <input id="rwatok" type="text" placeholder="RWA Authorization Token..." value="${esc(curAuth.token)}" autocomplete="off">
+            <input id="rwauid" type="text" placeholder="RWA User ID (optional)..." value="${esc(curAuth.userid)}" autocomplete="off">
+            <div class="kacts">
+              <button class="btn sm" id="rwatokbtn">Save Token &amp; Load</button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+
+    const msgEl = $('#rwaloginmsg');
+    const loginBtn = $('#rwaloginbtn');
+    const tokBtn = $('#rwatokbtn');
+    const retryBtn = $('#rwaretry');
+    const idIn = $('#rwaid');
+    const passIn = $('#rwapass');
+    const tokIn = $('#rwatok');
+    const uidIn = $('#rwauid');
+
+    const doSuccess = () => {
+      if (typeof onSuccess === 'function') onSuccess();
+      else route();
+    };
+
+    if (retryBtn) {
+      retryBtn.addEventListener('click', doSuccess);
+    }
+
+    if (loginBtn && idIn && passIn) {
+      loginBtn.addEventListener('click', async () => {
+        const email = (idIn.value || '').trim();
+        const password = (passIn.value || '').trim();
+        if (!email || !password) {
+          msgEl.style.color = 'var(--red)';
+          msgEl.textContent = 'Mobile/Email aur password dono daalein.';
+          return;
+        }
+        loginBtn.disabled = true;
+        msgEl.style.color = 'var(--gold2)';
+        msgEl.textContent = 'RWA login verify ho raha hai...';
+        try {
+          const res = await fetchJSON('/api/rwa/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+          });
+          setRwaAuth(res.token || '', res.userid || '');
+          msgEl.style.color = 'var(--green)';
+          msgEl.textContent = 'Login ho gaya! Content load ho raha hai...';
+          doSuccess();
+        } catch (e) {
+          msgEl.style.color = 'var(--red)';
+          msgEl.textContent = e.message || 'RWA login fail hua.';
+          loginBtn.disabled = false;
+        }
+      });
+    }
+
+    if (tokBtn && tokIn) {
+      tokBtn.addEventListener('click', async () => {
+        const token = (tokIn.value || '').trim();
+        const userid = (uidIn && uidIn.value ? uidIn.value : '').trim();
+        if (!token) {
+          msgEl.style.color = 'var(--red)';
+          msgEl.textContent = 'Pehle token paste karein.';
+          return;
+        }
+        tokBtn.disabled = true;
+        msgEl.style.color = 'var(--gold2)';
+        msgEl.textContent = 'Token save ho raha hai...';
+        try {
+          const res = await fetchJSON('/api/rwa/token', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token, userid })
+          });
+          setRwaAuth(res.token || token, res.userid || userid);
+          msgEl.style.color = 'var(--green)';
+          msgEl.textContent = 'Token saved! Content load ho raha hai...';
+          doSuccess();
+        } catch (e) {
+          msgEl.style.color = 'var(--red)';
+          msgEl.textContent = e.message || 'Token save nahi hua.';
+          tokBtn.disabled = false;
+        }
+      });
+    }
+  }
+
+  function errView(msg, backHref, title = 'L2R STUDY', errObj = null, onRetry = null) {
+    if (isRwaTokenError(errObj, msg)) {
+      renderRwaLoginGate(backHref, title, msg, onRetry);
+      return;
+    }
+    app.innerHTML =
+      hdr(backHref, title) +
+      `<div class="page"><div class="panel"><h2 class="stitle">Load nahi hua</h2><p class="msg" style="color:var(--red)">${esc(msg)}</p><button class="btn" id="errretrybtn">Retry</button></div></div>`;
+    const rb = $('#errretrybtn');
+    if (rb) {
+      rb.addEventListener('click', () => {
+        if (typeof onRetry === 'function') onRetry();
+        else route();
+      });
+    }
   }
 
   function keyCardHtml() {
     return `<div class="kcard" id="keybox">
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;color:var(--gold)">${ic('key', 22)}<b>Vidyagram Server Unlock Required (24h)</b></div>
-      <p>Vidyagram server is browser ke liye 1-baari verification maang raha hai. Verify karne ke baad upar video aur neeche sabhi PDFs turant chal jayenge.</p>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;color:var(--gold)">${ic('key', 22)}<b>RWA Server Unlock Required (24h)</b></div>
+      <p>RWA server is browser ke liye 1-baari verification maang raha hai. Verify karne ke baad upar video aur neeche sabhi PDFs turant chal jayenge.</p>
       <div class="kacts" style="margin-bottom:12px">
         <button class="btn gold sm" id="kgen">1. Get Verification Key</button>
       </div>
@@ -1154,7 +1426,7 @@ body.lock{overflow:hidden}
     }
   }
 
-  async function openProtectedBatchRoute(courseId, pathArr, classId, tab) {
+  async function openProtectedBatchRoute(courseId, pathArr, classId, tab, ids = {}) {
     const tok = ++navTok;
     if (!getAccessToken()) {
       renderBatchAccessGate(courseId, () => route());
@@ -1167,9 +1439,9 @@ body.lock{overflow:hidden}
       return;
     }
     if (classId) {
-      return viewClass(courseId, classId, pathArr);
+      return viewClass(courseId, classId, pathArr, ids);
     }
-    return viewBatch(courseId, pathArr, tab);
+    return viewBatch(courseId, pathArr, tab, false, ids);
   }
 
   /* ---------- Views: Batches List ---------- */
@@ -1205,9 +1477,9 @@ body.lock{overflow:hidden}
     const err = BATCHES_ERR
       ? `<div class="warn"><b>Batches load nahi ho paaye:</b> ${esc(BATCHES_ERR.message)}<div class="row"><button class="btn sm" data-act="retryList">Retry</button></div></div>`
       : '';
-    app.innerHTML = `<div class="brandbar"><img class="logo" src="${BRAND_IMG}" alt="L2R STUDY"><b>L2R STUDY</b><span class="dot"></span><span class="sub">Vidyagram</span></div>
+    app.innerHTML = `<div class="brandbar"><img class="logo" src="${BRAND_IMG}" alt="L2R STUDY"><b>L2R STUDY</b><span class="dot"></span><span class="sub">RWA</span></div>
       <div class="plist">
-        <div class="sin2">${ic('search')}<input id="bs" value="${esc(lq)}" placeholder="Search Vidyagram batches..." autocomplete="off"></div>
+        <div class="sin2">${ic('search')}<input id="bs" value="${esc(lq)}" placeholder="Search RWA batches..." autocomplete="off"></div>
         ${err}
         <div id="llist">${listBody()}</div>
       </div>`;
@@ -1239,9 +1511,11 @@ body.lock{overflow:hidden}
   }
 
   /* ---------- Views: Batch / Nested Folders ---------- */
-  function batchHref(courseId, pathArr, tab) {
+  function batchHref(courseId, pathArr, tab, ids = {}) {
     const qs = new URLSearchParams();
     if (pathArr && pathArr.length) qs.set('path', JSON.stringify(pathArr));
+    if (ids && ids.sid) qs.set('sid', ids.sid);
+    if (ids && ids.tid) qs.set('tid', ids.tid);
     if (tab && tab !== 'content') qs.set('tab', tab);
     const s = qs.toString();
     return '#/b/' + enc(courseId) + (s ? '?' + s : '');
@@ -1254,9 +1528,13 @@ body.lock{overflow:hidden}
     return parts.join(' • ') || 'फ़ोल्डर';
   };
 
-  function lecCard(courseId, pathArr, c) {
-    const qs = pathArr && pathArr.length ? '?path=' + enc(JSON.stringify(pathArr)) : '';
-    const href = `#/b/${enc(courseId)}/c/${enc(c.id)}${qs}`;
+  function lecCard(courseId, pathArr, c, ids = {}) {
+    const pqs = new URLSearchParams();
+    if (pathArr && pathArr.length) pqs.set('path', JSON.stringify(pathArr));
+    if (ids && ids.sid) pqs.set('sid', ids.sid);
+    if (ids && ids.tid) pqs.set('tid', ids.tid);
+    const qsStr = pqs.toString();
+    const href = `#/b/${enc(courseId)}/c/${enc(c.id)}${qsStr ? '?' + qsStr : ''}`;
     const meta = [c.teacher, c.pdfs && c.pdfs.length ? c.pdfs.length + ' PDF' : ''].filter(Boolean).join(' • ');
     const img = c.thumb || BRAND_IMG;
     return `<a class="lc" href="${href}">
@@ -1288,28 +1566,60 @@ body.lock{overflow:hidden}
     </div>`;
   }
 
-  async function viewBatch(courseId, pathArr, tab, force = false) {
+  async function viewBatch(courseId, pathArr, tab, force = false, ids = {}) {
     const tok = ++navTok;
     if (!BATCHES) {
       loadBatches().then((b) => { BATCHES = b; }).catch(() => {});
     }
+    const backIds = pathArr.length === 2 ? { sid: ids.sid } : {};
     const backHref = pathArr.length
-      ? batchHref(courseId, pathArr.slice(0, -1), 'content')
+      ? batchHref(courseId, pathArr.slice(0, -1), 'content', backIds)
       : '#/';
     const cacheKey = folderCacheKey(courseId, pathArr);
-    if (force || !FOLDER_CACHE.has(cacheKey)) skeleton();
-
-    let data;
-    try {
-      data = await loadFolder(courseId, pathArr, force);
-    } catch (e) {
-      if (tok === navTok) errView(e.message, backHref);
-      return;
-    }
-    if (tok !== navTok) return;
-
-    const pageTitle = pathArr.length ? pathArr[pathArr.length - 1] : batchTitle(courseId);
     const activeTab = ['live', 'content', 'test'].includes(tab) ? tab : 'content';
+
+    let data = { path: pathArr, sid: ids.sid || '', tid: ids.tid || '', folders: [], classes: [], pdfs: [] };
+    let liveData = null;
+    let liveNeedsKey = false;
+
+    if (activeTab === 'live' && !pathArr.length) {
+      skeleton();
+      try {
+        const res = await fetchJSON('/api/rwa/live?course_id=' + enc(courseId), {
+          headers: { 'x-device-id': getDeviceId() }
+        });
+        liveData = res.data || { live: [], upcoming: [], previous: [] };
+      } catch (e) {
+        if (tok !== navTok) return;
+        if (e.status === 511) {
+          liveNeedsKey = true;
+        } else {
+          errView(e.message, backHref, batchTitle(courseId), e, () => viewBatch(courseId, pathArr, 'live', true, ids));
+          return;
+        }
+      }
+      if (tok !== navTok) return;
+    } else {
+      if (force || !FOLDER_CACHE.has(cacheKey)) skeleton();
+      try {
+        data = await loadFolder(courseId, pathArr, force, ids);
+      } catch (e) {
+        if (tok === navTok) {
+          errView(e.message, backHref, pathArr.length ? pathArr[pathArr.length - 1] : batchTitle(courseId), e, () => {
+            FOLDER_CACHE.delete(cacheKey);
+            viewBatch(courseId, pathArr, activeTab, true, ids);
+          });
+        }
+        return;
+      }
+      if (tok !== navTok) return;
+    }
+
+    const activeIds = {
+      sid: data.sid || ids.sid || '',
+      tid: data.tid || ids.tid || ''
+    };
+    const pageTitle = pathArr.length ? pathArr[pathArr.length - 1] : batchTitle(courseId);
     const tabs = [
       ['live', 'Live', 'radio'],
       ['content', 'Content', 'folder'],
@@ -1322,35 +1632,76 @@ body.lock{overflow:hidden}
         `<a href="${batchHref(courseId, [], 'content')}">Subjects</a>`,
         ...pathArr.map((seg, i) => {
           const isLast = i === pathArr.length - 1;
+          const crumbIds = i === 0 ? { sid: activeIds.sid } : activeIds;
           return isLast
             ? `<span class="cur">${esc(seg)}</span>`
-            : `<a href="${batchHref(courseId, pathArr.slice(0, i + 1), 'content')}">${esc(seg)}</a>`;
+            : `<a href="${batchHref(courseId, pathArr.slice(0, i + 1), 'content', crumbIds)}">${esc(seg)}</a>`;
         })
       ].join(' <span>›</span> ');
       bodyHtml += `<div class="crumbs">${crumbs}</div>`;
     }
 
     if (activeTab === 'live') {
-      const liveRows = data.classes.filter((c) => c.live);
-      bodyHtml += liveRows.length
-        ? `<div class="rtitle">Live Classes</div>` + liveRows.map((c) => lecCard(courseId, pathArr, c)).join('')
-        : '<p class="msg">Is folder me abhi koi live lecture nahi hai.</p>';
+      if (liveNeedsKey) {
+        bodyHtml += `<div style="margin-top:14px">${keyCardHtml()}</div>`;
+      } else if (liveData) {
+        const mapLiveItem = (item, idx, isLive) => {
+          const cid = String(item.id || item.lectureid || ('live-' + idx)).trim();
+          const hasHttpLink =
+            (typeof item.download_link === 'string' && /^https?:\/\//i.test(item.download_link)) ||
+            (Array.isArray(item.download_links)
+              ? item.download_links.some((x) => x && /^https?:\/\//i.test(String(x.path || x.url || '')))
+              : item.download_links && typeof item.download_links === 'object' && Object.values(item.download_links).some((v) => typeof v === 'string' && /^https?:\/\//i.test(v)));
+          if (hasHttpLink) {
+            CLASS_CACHE.set(courseId + '::' + cid, item);
+          }
+          return {
+            id: cid,
+            title: String(item.Title || item.title || (isLive ? 'Live Lecture' : 'Recorded Class')).trim(),
+            teacher: String(item.teacher_name || item.teacherName || item.date_and_time || item.time || '').trim(),
+            duration: fmtDur(item.duration),
+            live: isLive,
+            thumb: /^https?:\/\//i.test(String(item.thumbnail || '').trim()) ? String(item.thumbnail).trim() : '',
+            pdfs: []
+          };
+        };
+        const liveRows = (Array.isArray(liveData.live) ? liveData.live : []).map((x, i) => mapLiveItem(x, i, true));
+        const prevRows = (Array.isArray(liveData.previous) ? liveData.previous : []).map((x, i) => mapLiveItem(x, i, false));
+        if (liveRows.length) {
+          bodyHtml += `<div class="rtitle">Live Classes</div>` + liveRows.map((c) => lecCard(courseId, pathArr, c, activeIds)).join('');
+        }
+        if (prevRows.length) {
+          bodyHtml += `<div class="rtitle">Previous Live Classes</div>` + prevRows.map((c) => lecCard(courseId, pathArr, c, activeIds)).join('');
+        }
+        if (!liveRows.length && !prevRows.length) {
+          bodyHtml += '<p class="msg">Is batch me abhi koi live lecture nahi hai.</p>';
+        }
+      } else {
+        const liveRows = data.classes.filter((c) => c.live);
+        bodyHtml += liveRows.length
+          ? `<div class="rtitle">Live Classes</div>` + liveRows.map((c) => lecCard(courseId, pathArr, c, activeIds)).join('')
+          : '<p class="msg">Is folder me abhi koi live lecture nahi hai.</p>';
+      }
     } else if (activeTab === 'test') {
       const testRows = data.classes.filter(
         (c) => (c.tests && c.tests.length) || /test|quiz|mock/i.test(c.title)
       );
       bodyHtml += testRows.length
         ? `<div class="sec blue">${ic('award', 16)}टेस्ट (${testRows.length})</div>` +
-          testRows.map((c) => lecCard(courseId, pathArr, c)).join('')
+          testRows.map((c) => lecCard(courseId, pathArr, c, activeIds)).join('')
         : '<p class="msg">अभी कोई टेस्ट उपलब्ध नहीं है</p>';
     } else {
       if (data.folders.length) {
+        const secLabel = pathArr.length === 0 ? 'विषय / Subjects' : 'अध्याय / Topics';
         bodyHtml +=
-          `<div class="sec amber">${ic('folder', 16)}फ़ोल्डर्स (${data.folders.length})</div>` +
+          `<div class="sec amber">${ic('folder', 16)}${secLabel} (${data.folders.length})</div>` +
           data.folders
             .map((f) => {
               const nextPath = [...pathArr, f.name];
-              return `<a class="frow" href="${batchHref(courseId, nextPath, 'content')}">
+              const nextIds = pathArr.length === 0
+                ? { sid: f.id }
+                : { sid: f.sid || activeIds.sid, tid: f.id };
+              return `<a class="frow" href="${batchHref(courseId, nextPath, 'content', nextIds)}">
                 <span class="ftile">${f.image ? `<img loading="lazy" referrerpolicy="no-referrer" src="${esc(f.image)}" alt="" data-orig="${esc(f.image)}" onerror="if(!this.dataset.px){this.dataset.px='1';this.src='/api/vd/proxy?url='+encodeURIComponent(this.dataset.orig);}else{this.remove();}">` : ic('folder', 20)}</span>
                 <span class="ftx"><b>${esc(f.name)}</b><small>${esc(folderCountText(f))}</small></span>
                 ${ic('chevR', 18)}
@@ -1364,7 +1715,7 @@ body.lock{overflow:hidden}
         if (data.classes.length > 8) {
           bodyHtml += `<div class="sin2" style="margin-top:8px">${ic('search')}<input id="cs" placeholder="Search classes..." autocomplete="off"></div>`;
         }
-        bodyHtml += `<div id="clist">${data.classes.map((c) => lecCard(courseId, pathArr, c)).join('')}</div>`;
+        bodyHtml += `<div id="clist">${data.classes.map((c) => lecCard(courseId, pathArr, c, activeIds)).join('')}</div>`;
       }
 
       if (data.pdfs.length) {
@@ -1403,6 +1754,10 @@ body.lock{overflow:hidden}
       segHtml +
       `<div class="pbody">${bodyHtml}</div>`;
 
+    if (liveNeedsKey) {
+      bindKeyCard(() => viewBatch(courseId, pathArr, 'live', true, activeIds));
+    }
+
     const cs = $('#cs');
     if (cs) {
       cs.addEventListener('input', (e) => {
@@ -1411,20 +1766,22 @@ body.lock{overflow:hidden}
           ? data.classes.filter((c) => (c.title + ' ' + c.teacher).toLowerCase().includes(q))
           : data.classes;
         const cl = $('#clist');
-        if (cl) cl.innerHTML = filtered.map((c) => lecCard(courseId, pathArr, c)).join('') || '<p class="msg">Kuch nahi mila.</p>';
+        if (cl) cl.innerHTML = filtered.map((c) => lecCard(courseId, pathArr, c, activeIds)).join('') || '<p class="msg">Kuch nahi mila.</p>';
       });
     }
   }
 
   /* ---------- Views: Class / Lecture Player ---------- */
-  async function viewClass(courseId, classId, pathArr) {
+  async function viewClass(courseId, classId, pathArr, ids = {}) {
     const tok = ++navTok;
-    const backHref = batchHref(courseId, pathArr, 'content');
+    const backHref = batchHref(courseId, pathArr, 'content', ids);
     skeleton();
 
     let folderData = null;
     try {
-      folderData = await loadFolder(courseId, pathArr);
+      if (pathArr && pathArr.length) {
+        folderData = await loadFolder(courseId, pathArr, false, ids);
+      }
     } catch (e) {}
 
     const sib = folderData ? folderData.classes : [];
@@ -1441,14 +1798,18 @@ body.lock{overflow:hidden}
       details = { Title: folderClass.title, download_link: folderClass.directLink };
     } else {
       try {
-        details = await loadClassDetails(courseId, classId, isForcedClass);
+        details = await loadClassDetails(courseId, classId, isForcedClass, folderClass);
       } catch (e) {
         if (tok !== navTok) return;
         if (e.status === 511) {
           needsKey = true;
           details = { Title: (folderClass && folderClass.title) || 'Lecture' };
         } else {
-          errView(e.message, backHref);
+          errView(e.message, backHref, (folderClass && folderClass.title) || 'Class Player', e, () => {
+            CLASS_CACHE.delete(classKey);
+            FORCE_CLASS_REFRESH.add(classKey);
+            viewClass(courseId, classId, pathArr, ids);
+          });
           return;
         }
       }
@@ -1461,21 +1822,28 @@ body.lock{overflow:hidden}
     const buildHlsEntries = (urls) => {
       const entries = [];
       const seen = new Set();
-      const push = (url, mode) => {
+      const push = (url, mode, isFallback = false) => {
         if (!url) return;
         const k = mode + '::' + url;
         if (!seen.has(k)) {
           seen.add(k);
-          entries.push({ url, mode });
+          entries.push({ url, mode, isFallback });
         }
       };
       urls.forEach((u) => {
-        push(u, 'hls');
-        push(proxyUrl(u), 'hls');
+        if (isBcdnUrl(u)) {
+          push(u, 'hls');
+          push(proxyUrl(u), 'hls');
+          RWA_WORKERS.forEach((w) => push(workerProxyUrl(u, w), 'hls'));
+        } else {
+          RWA_WORKERS.forEach((w) => push(workerProxyUrl(u, w), 'hls'));
+          push(proxyUrl(u), 'hls');
+          push(u, 'hls');
+        }
       });
       urls.forEach((u) => {
-        push(u, 'native');
-        push(proxyUrl(u), 'native');
+        push(proxyUrl(u), 'native', true);
+        push(isBcdnUrl(u) ? u : workerProxyUrl(u, RWA_WORKERS[0]), 'native', true);
       });
       return entries;
     };
@@ -1483,7 +1851,7 @@ body.lock{overflow:hidden}
     if (media.hlsUrls.length) {
       curSrc.push({ label: 'Auto (HLS)', entries: buildHlsEntries(media.hlsUrls) });
     }
-    if (media.hlsQualities.length > 1) {
+    if (media.hlsQualities.length > 1 || (media.hlsQualities.length === 1 && media.hlsQualities[0].url !== media.hlsUrls[0])) {
       media.hlsQualities.forEach((hq) => {
         curSrc.push({ label: hq.q, entries: buildHlsEntries([hq.url]) });
       });
@@ -1491,16 +1859,26 @@ body.lock{overflow:hidden}
     media.mp4.forEach((m) => {
       const entries = [];
       const seen = new Set();
+      const push = (url, mode, isFallback = false) => {
+        if (!url) return;
+        const k = mode + '::' + url;
+        if (!seen.has(k)) {
+          seen.add(k);
+          entries.push({ url, mode, isFallback });
+        }
+      };
       m.urls.forEach((u) => {
-        if (!seen.has(u)) {
-          seen.add(u);
-          entries.push({ url: u, mode: 'native' });
+        if (isBcdnUrl(u)) {
+          push(u, 'native');
+          push(proxyUrl(u), 'native');
+          RWA_WORKERS.forEach((w) => push(workerProxyUrl(u, w), 'native'));
+        } else {
+          RWA_WORKERS.forEach((w) => push(workerProxyUrl(u, w), 'native'));
+          push(proxyUrl(u), 'native');
+          push(u, 'native');
         }
-        const pu = proxyUrl(u);
-        if (pu && !seen.has(pu)) {
-          seen.add(pu);
-          entries.push({ url: pu, mode: 'native' });
-        }
+        push(workerProxyUrl(u, RWA_WORKERS[0]), 'hls', true);
+        push(proxyUrl(u), 'hls', true);
       });
       curSrc.push({ label: m.q, entries });
     });
@@ -1516,13 +1894,19 @@ body.lock{overflow:hidden}
       folderClass && folderClass.live ? 'LIVE' : ''
     ].filter(Boolean);
 
+    const pqs = new URLSearchParams();
+    if (pathArr.length) pqs.set('path', JSON.stringify(pathArr));
+    if (ids && ids.sid) pqs.set('sid', ids.sid);
+    if (ids && ids.tid) pqs.set('tid', ids.tid);
+    const pqsStr = pqs.toString() ? '?' + pqs.toString() : '';
+
     const prevHref =
       idx > 0
-        ? `#/b/${enc(courseId)}/c/${enc(sib[idx - 1].id)}${pathArr.length ? '?path=' + enc(JSON.stringify(pathArr)) : ''}`
+        ? `#/b/${enc(courseId)}/c/${enc(sib[idx - 1].id)}${pqsStr}`
         : '';
     const nextHref =
       idx >= 0 && idx < sib.length - 1
-        ? `#/b/${enc(courseId)}/c/${enc(sib[idx + 1].id)}${pathArr.length ? '?path=' + enc(JSON.stringify(pathArr)) : ''}`
+        ? `#/b/${enc(courseId)}/c/${enc(sib[idx + 1].id)}${pqsStr}`
         : '';
 
     const notesCount = media.directPdfs.length + media.folderPdfs.length;
@@ -1628,7 +2012,7 @@ body.lock{overflow:hidden}
       </div>`;
 
     if (needsKey) {
-      bindKeyCard(() => viewClass(courseId, classId, pathArr));
+      bindKeyCard(() => viewClass(courseId, classId, pathArr, ids));
     } else if (hasV) {
       setupFs();
       startSrc(0, 0);
@@ -1665,10 +2049,14 @@ body.lock{overflow:hidden}
     let p;
     if (seg[0] === 'b' && seg[1]) {
       const pathArr = parsePathParam(q.get('path'));
+      const ids = {
+        sid: (q.get('sid') || '').trim(),
+        tid: (q.get('tid') || '').trim()
+      };
       if (seg[2] === 'c' && seg[3]) {
-        p = openProtectedBatchRoute(seg[1], pathArr, seg[3], 'content');
+        p = openProtectedBatchRoute(seg[1], pathArr, seg[3], 'content', ids);
       } else {
-        p = openProtectedBatchRoute(seg[1], pathArr, '', q.get('tab') || 'content');
+        p = openProtectedBatchRoute(seg[1], pathArr, '', q.get('tab') || 'content', ids);
       }
     } else {
       p = viewList();
@@ -1706,12 +2094,19 @@ body.lock{overflow:hidden}
         const kb = $('#keybox');
         if (kb) {
           kb.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          toast('Vidyagram server ke liye pehle upar 1-baari key verify karein.');
+          toast('RWA server ke liye pehle upar 1-baari key verify karein.');
         } else {
           renderKeyGate(location.hash || '#/', btn.dataset.name || 'PDF', () => {
             route();
           });
         }
+        return;
+      }
+      if (isRwaTokenError(e, e && e.message)) {
+        renderRwaLoginGate(location.hash || '#/', btn.dataset.name || 'PDF Notes', e.message, () => {
+          PDF_CACHE.delete(courseId + '::' + pdfId);
+          route();
+        });
         return;
       }
       toast(e.message || 'PDF open nahi hua.');

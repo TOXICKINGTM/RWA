@@ -15,10 +15,10 @@ const DATA_DIR = path.join(__dirname, 'data');
 const LOCAL_BATCHES_FILE = path.join(DATA_DIR, 'batches.json');
 const LOCAL_LIBRARY_FILE = path.join(DATA_DIR, 'library.json');
 
-const VD_BATCHES_URL =
-  process.env.VD_BATCHES_URL || 'https://lbhub8978.github.io/batches/vd.json';
-const VD_FOLDER_API =
-  process.env.VD_FOLDER_API || 'https://lbhubrwa.vercel.app/api/vd';
+const RWA_BATCHES_URL =
+  process.env.RWA_BATCHES_URL ||
+  process.env.VD_BATCHES_URL ||
+  'https://lbhub8978.github.io/batches/rwa.json';
 const LB_BACKENDS = (
   process.env.LB_BACKEND_URLS ||
   'https://lb-backend-ef81fa5a5e0c.herokuapp.com,https://lbhubackend.vercel.app'
@@ -62,7 +62,7 @@ function readLibrary() {
     folders: {},
     classes: {},
     pdfs: {},
-    keys: { activeDeviceId: '', verifiedKeys: {}, verifiedDevices: {} },
+    keys: { activeDeviceId: '', verifiedKeys: {}, verifiedDevices: {}, rwaToken: '', rwaUserId: '' },
   };
   try {
     const stat = fs.statSync(LOCAL_LIBRARY_FILE);
@@ -84,6 +84,8 @@ function readLibrary() {
           rawKeys.verifiedDevices && typeof rawKeys.verifiedDevices === 'object'
             ? rawKeys.verifiedDevices
             : {},
+        rwaToken: typeof rawKeys.rwaToken === 'string' ? rawKeys.rwaToken : '',
+        rwaUserId: typeof rawKeys.rwaUserId === 'string' ? rawKeys.rwaUserId : '',
       },
     };
     libraryState = { mtimeMs: stat.mtimeMs, data: normalized };
@@ -171,6 +173,8 @@ function extractClassMediaItem(raw) {
   return item;
 }
 
+const isHttpUrl = (v) => typeof v === 'string' && /^https?:\/\//i.test(v.trim());
+
 function hasPlayableMedia(item) {
   if (!item || typeof item !== 'object') return false;
   const strFields = [
@@ -178,43 +182,129 @@ function hasPlayableMedia(item) {
     item.url,
     item.video_url,
     item.videoUrl,
+    item.video_player_url,
+    item.video_player_lower_url,
+    item.recording_hls,
+    item.download_url_higher_version,
+    item.download_url_lower_version,
     item.hls_url,
     item.hlsUrl,
     item.stream_url,
     item.streamUrl,
     item.playbackUrl,
     item.class_link,
+    item.file_link,
     item.link,
-    item.video_id,
-    item.youtube_id,
-    item.yt_id,
     item.pdf_link,
     item.pdfUrl,
     item.pdf_url,
   ];
-  if (strFields.some((v) => typeof v === 'string' && v.trim().length > 0)) return true;
-  if (Array.isArray(item.qualities) && item.qualities.some((q) => q && q.url)) return true;
-  if (Array.isArray(item.mp4Recordings) && item.mp4Recordings.length > 0) return true;
-  if (item.download_links && typeof item.download_links === 'object' && Object.keys(item.download_links).length > 0) return true;
-  if (Array.isArray(item.class_pdfs) && item.class_pdfs.some((p) => p && p.url)) return true;
+  if (strFields.some(isHttpUrl)) return true;
+  const ytFlag = Number(item.ytFlag ?? item.ytflag ?? 0);
+  if (
+    ytFlag === 1 &&
+    [item.video_id, item.youtube_id, item.yt_id].some(
+      (v) => typeof v === 'string' && /^[A-Za-z0-9_-]{6,}$/.test(v.trim())
+    )
+  ) {
+    return true;
+  }
+  if (Array.isArray(item.qualities) && item.qualities.some((q) => q && isHttpUrl(q.url))) return true;
+  if (
+    Array.isArray(item.mp4Recordings) &&
+    item.mp4Recordings.some(
+      (r) =>
+        isHttpUrl(r) ||
+        (r && typeof r === 'object' && [r.url, r.link, r.video_url, r.recording_url, r.rawUrl].some(isHttpUrl))
+    )
+  ) {
+    return true;
+  }
+  if (Array.isArray(item.download_links)) {
+    if (
+      item.download_links.some(
+        (d) => d && typeof d === 'object' && (isHttpUrl(d.path) || isHttpUrl(d.url) || isHttpUrl(d.link))
+      )
+    ) {
+      return true;
+    }
+  } else if (item.download_links && typeof item.download_links === 'object') {
+    if (Object.values(item.download_links).some(isHttpUrl)) return true;
+  }
+  if (Array.isArray(item.class_pdfs) && item.class_pdfs.some((p) => p && isHttpUrl(p.url))) return true;
   return false;
+}
+
+function isUrlSignedOrExpired(rawUrl, savedAtIso) {
+  if (!isHttpUrl(rawUrl)) return false;
+  try {
+    const u = new URL(rawUrl.trim());
+    const nowSec = Math.floor(Date.now() / 1000);
+    for (const k of ['expires', 'Expires', 'exp']) {
+      const v = u.searchParams.get(k);
+      if (v && /^\d{9,13}$/.test(v)) {
+        const expSec = v.length > 10 ? Math.floor(Number(v) / 1000) : Number(v);
+        if (expSec <= nowSec + 60) return true;
+      }
+    }
+    const hdnts = u.searchParams.get('hdnts') || '';
+    const m = hdnts.match(/exp=(\d{9,12})/i);
+    if (m && Number(m[1]) <= nowSec + 60) return true;
+    if (
+      u.searchParams.has('token') ||
+      u.searchParams.has('Signature') ||
+      u.searchParams.has('Policy') ||
+      u.searchParams.has('hdnts') ||
+      u.searchParams.has('wmsAuthSign')
+    ) {
+      const savedMs = savedAtIso ? Date.parse(savedAtIso) : 0;
+      if (!savedMs || Date.now() - savedMs > 20 * 60 * 1000) return true;
+    }
+  } catch {}
+  return false;
+}
+
+function isSavedMediaStale(item) {
+  if (!item || typeof item !== 'object') return false;
+  const savedAt = item.savedAt || '';
+  const urls = [
+    item.download_link,
+    item.url,
+    item.video_url,
+    item.videoUrl,
+    item.video_player_url,
+    item.hls_url,
+    item.stream_url,
+  ];
+  if (Array.isArray(item.download_links)) {
+    for (const d of item.download_links) {
+      if (d && typeof d === 'object') urls.push(d.path, d.url, d.link);
+    }
+  } else if (item.download_links && typeof item.download_links === 'object') {
+    urls.push(...Object.values(item.download_links));
+  }
+  return urls.some((u) => isUrlSignedOrExpired(u, savedAt));
 }
 
 function extractPdfUrl(item) {
   if (!item || typeof item !== 'object') return '';
-  return (
-    item.pdf_link ||
-    item.pdfUrl ||
-    item.pdf_url ||
-    item.file_url ||
-    item.fileUrl ||
-    item.signedUrl ||
-    item.downloadUrl ||
-    item.download_url ||
-    item.download_link ||
-    item.url ||
-    ''
-  );
+  const candidates = [
+    item.pdf_link,
+    item.pdfUrl,
+    item.pdf_url,
+    item.file_url,
+    item.fileUrl,
+    item.signedUrl,
+    item.downloadUrl,
+    item.download_url,
+    item.download_link,
+    item.file_link,
+    item.url,
+  ];
+  for (const cand of candidates) {
+    if (isHttpUrl(cand)) return cand.trim();
+  }
+  return '';
 }
 
 const STRIP_DEVICE_KEYS = new Set([
@@ -289,18 +379,99 @@ function invalidateVerifiedDevice(lib, badDeviceId) {
   }
 }
 
-async function fetchBackendWithVerifiedSession(apiPath, clientDeviceId, library) {
+function isTokenErrorMessage(msg) {
+  return /use user token|invalid token|token expired|missing token|user token/i.test(String(msg || ''));
+}
+
+function getDecryptedMsg(payload) {
+  if (!payload || typeof payload !== 'object') return '';
+  try {
+    const dec = decryptPayload(payload);
+    return String(dec?.msg || dec?.message || dec?.error || '').trim();
+  } catch {
+    return '';
+  }
+}
+
+function isBackendRetryableResponse(resp) {
+  if (!resp) return true;
+  if (resp.status === 511) return false;
+  if (resp.status >= 400) return true;
+  if (resp.json) {
+    try {
+      const dec = decryptPayload(resp.json);
+      const innerStatus = Number(dec?.status ?? dec?.state ?? 200);
+      if (Number.isFinite(innerStatus) && innerStatus >= 400) return true;
+      if (dec?.error || isTokenErrorMessage(dec?.msg || dec?.message || dec?.error)) return true;
+    } catch {}
+  }
+  return false;
+}
+
+function extractRwaAuth(req, library) {
+  const hdrTok = String(req?.headers?.['x-rwa-token'] || '').trim();
+  const hdrUid = String(req?.headers?.['x-rwa-userid'] || '').trim();
+  const savedTok = String(library?.keys?.rwaToken || '').trim();
+  const savedUid = String(library?.keys?.rwaUserId || '').trim();
+  return {
+    token: hdrTok || savedTok,
+    userid: hdrUid || savedUid,
+  };
+}
+
+function buildRwaForwardHeaders(rwaAuth) {
+  const h = {};
+  if (rwaAuth?.token) {
+    const raw = rwaAuth.token.replace(/^Bearer\s+/i, '').trim();
+    if (raw) {
+      h.Authorization = `Bearer ${raw}`;
+      h['x-rwa-token'] = raw;
+    }
+  }
+  if (rwaAuth?.userid) {
+    h['user-id'] = rwaAuth.userid;
+    h['x-rwa-userid'] = rwaAuth.userid;
+  }
+  return h;
+}
+
+async function fetchDirectTeachx(teachxPath, rwaAuth) {
+  const rawTok = String(rwaAuth?.token || '').replace(/^Bearer\s+/i, '').trim();
+  if (!rawTok) return null;
+  const uid = String(rwaAuth?.userid || '').trim();
+  for (const authVal of [rawTok, `Bearer ${rawTok}`]) {
+    const headers = {
+      Accept: 'application/json',
+      'Client-Service': 'Appx',
+      'Auth-Key': 'appxapi',
+      Authorization: authVal,
+      ...(uid ? { 'User-ID': uid } : {}),
+    };
+    const resp = await fetchJsonWithTimeout(`https://rozgarapinew.teachx.in${teachxPath}`, { headers }, 15000);
+    if (resp.ok && resp.json && Number(resp.json.status ?? 200) < 400) {
+      return resp;
+    }
+    if (resp.status !== 401 && Number(resp.json?.status) !== 401) {
+      return resp;
+    }
+  }
+  return null;
+}
+
+async function fetchBackendWithVerifiedSession(apiPath, clientDeviceId, library, rwaAuth = null) {
   const candidates = [];
   if (clientDeviceId) candidates.push(clientDeviceId);
   const savedActive = library?.keys?.activeDeviceId || '';
   if (savedActive && savedActive !== clientDeviceId) candidates.push(savedActive);
   if (!candidates.length) candidates.push('');
 
+  const extraHeaders = buildRwaForwardHeaders(rwaAuth);
   let lastResp = null;
   for (const candId of candidates) {
     const resp = await fetchBackend(apiPath, {
       headers: {
         Accept: 'application/json',
+        ...extraHeaders,
         ...(candId ? { 'x-device-id': candId } : {}),
       },
     });
@@ -343,7 +514,7 @@ async function fetchBackend(apiPath, options = {}) {
   for (const base of LB_BACKENDS) {
     try {
       const resp = await fetchJsonWithTimeout(`${base}${apiPath}`, options, 15000);
-      if (resp.status !== 511 && resp.status >= 500 && resp.status < 600) {
+      if (isBackendRetryableResponse(resp)) {
         lastResp = resp;
         continue;
       }
@@ -550,8 +721,8 @@ function sendSecJson(req, res, statusCode, payload) {
   });
 }
 
-// 1. Vidyagram Batches List (local data/batches.json first, saves upstream permanently)
-app.get(['/api/batches', '/api/vd/batches'], async (req, res) => {
+// 1. RWA Batches List (local data/batches.json first, saves upstream permanently)
+app.get(['/api/batches', '/api/vd/batches', '/api/rwa/batches'], async (req, res) => {
   try {
     const force = req.query.refresh === '1';
     const library = readLibrary();
@@ -562,7 +733,7 @@ app.get(['/api/batches', '/api/vd/batches'], async (req, res) => {
 
     let rawBatches = !force ? readBatchesFile() : null;
     if (!rawBatches) {
-      const resp = await fetchJsonWithTimeout(VD_BATCHES_URL, {
+      const resp = await fetchJsonWithTimeout(RWA_BATCHES_URL, {
         headers: { Accept: 'application/json' },
       });
       if (resp.ok && Array.isArray(resp.json)) {
@@ -575,7 +746,7 @@ app.get(['/api/batches', '/api/vd/batches'], async (req, res) => {
 
     const items = normalizeBatchRows([...customRows, ...rawBatches]);
     if (!items.length) {
-      return res.status(502).json({ success: false, error: 'Failed to load Vidyagram batches' });
+      return res.status(502).json({ success: false, error: 'Failed to load RWA batches' });
     }
     res.setHeader('cache-control', 'no-store');
     return sendSecJson(req, res, 200, { success: true, data: items });
@@ -585,14 +756,66 @@ app.get(['/api/batches', '/api/vd/batches'], async (req, res) => {
   }
 });
 
-// 2. Vidyagram Folder / Subjects / Classes / PDFs (checks saved data/library.json first, saves on load)
-app.get('/api/vd', requireAccessToken, requireSecSession, async (req, res) => {
+function isRwaPayloadOk(resp) {
+  if (!resp || !resp.ok || !resp.parsed || typeof resp.parsed !== 'object') return false;
+  const st = Number(resp.parsed.status ?? resp.parsed.state ?? 200);
+  if (Number.isFinite(st) && st >= 400) return false;
+  if (resp.parsed.error) return false;
+  const msg = String(resp.parsed.msg || resp.parsed.message || '');
+  if (isTokenErrorMessage(msg) && !Array.isArray(resp.parsed.data)) return false;
+  return true;
+}
+
+async function fetchRwaJson(apiPath, deviceId, library, rwaAuth = null, teachxFallbackPath = '') {
+  const resp = await fetchBackendWithVerifiedSession(
+    apiPath,
+    deviceId || 'l2r-rwa-client',
+    library,
+    rwaAuth
+  );
+  let parsed = resp?.json ? decryptPayload(resp.json) : null;
+  const wrapped = { ...(resp || { status: 502, ok: false, json: null }), parsed };
+  if (!isRwaPayloadOk(wrapped) && wrapped.status !== 511 && rwaAuth?.token && teachxFallbackPath) {
+    try {
+      const direct = await fetchDirectTeachx(teachxFallbackPath, rwaAuth);
+      if (direct && direct.ok && direct.json && Number(direct.json.status ?? 200) < 400) {
+        return { ...direct, parsed: direct.json };
+      }
+    } catch {}
+  }
+  return wrapped;
+}
+
+function findRwaLectureMeta(library, courseId, itemId) {
+  const prefix = `${courseId}::`;
+  for (const [k, folderPayload] of Object.entries(library.folders || {})) {
+    if (!k.startsWith(prefix)) continue;
+    const node = folderPayload?.data || folderPayload;
+    if (!node) continue;
+    for (const c of Array.isArray(node.classes) ? node.classes : []) {
+      const cid = String(c?.classId || c?._id || c?.id || '').trim();
+      if (cid === itemId) return c;
+    }
+    for (const p of Array.isArray(node.pdfs) ? node.pdfs : []) {
+      const pid = String(p?.id || p?._id || '').trim();
+      if (pid === itemId) return p;
+    }
+  }
+  return null;
+}
+
+// 2. RWA Subjects / Topics / Lectures (checks saved data/library.json first, saves on load)
+app.get(['/api/vd', '/api/rwa/folder'], requireAccessToken, requireSecSession, async (req, res) => {
   try {
     const courseId = String(req.query.course_id || '').trim();
     if (!courseId) {
       return res.status(400).json({ state: 400, msg: 'Missing course_id' });
     }
     const force = req.query.refresh === '1';
+    const deviceId = String(req.headers['x-device-id'] || req.query.device_id || '').trim();
+    let sid = String(req.query.sid || '').trim();
+    let tid = String(req.query.tid || '').trim();
+
     let pathArr = [];
     if (req.query.path) {
       try {
@@ -605,6 +828,7 @@ app.get('/api/vd', requireAccessToken, requireSecSession, async (req, res) => {
     const pathKey = JSON.stringify(pathArr);
     const folderKey = `${courseId}::${pathKey}`;
     const library = readLibrary();
+    const rwaAuth = extractRwaAuth(req, library);
 
     // Custom local course definition
     const customCourse = library.courses && library.courses[courseId];
@@ -614,72 +838,240 @@ app.get('/api/vd', requireAccessToken, requireSecSession, async (req, res) => {
       return sendSecJson(req, res, 200, { state: 200, data: node, _cached: true });
     }
 
+    const buildErrorNode = (resp, fallbackMsg) => {
+      const errMsg = getDecryptedMsg(resp?.parsed || resp?.json) || fallbackMsg;
+      const errStatus = Number(resp?.parsed?.status ?? resp?.parsed?.state ?? resp?.status ?? 502);
+      const needsRwaLogin = isTokenErrorMessage(errMsg);
+      return {
+        _errorStatus: errStatus >= 400 ? errStatus : (needsRwaLogin ? 401 : 502),
+        _errorJson: {
+          ...(resp?.parsed && typeof resp.parsed === 'object' ? resp.parsed : {}),
+          error: errMsg,
+          ...(needsRwaLogin ? { needsRwaLogin: true } : {}),
+        },
+      };
+    };
+
+    const loadSubjectsNode = async (forceSubj = false) => {
+      const rootKey = `${courseId}::[]`;
+      if (!forceSubj && library.folders[rootKey]) return library.folders[rootKey];
+      const qsSubj = `courseid=${encodeURIComponent(courseId)}&start=-1`;
+      const resp = await fetchRwaJson(
+        `/api/rwa/allsubjectfrmlivecourseclass?${qsSubj}`,
+        deviceId,
+        library,
+        rwaAuth,
+        `/get/allsubjectfrmlivecourseclass?${qsSubj}`
+      );
+      if (resp.status === 511) return { _status: 511 };
+      if (!isRwaPayloadOk(resp)) {
+        return library.folders[rootKey] || buildErrorNode(resp, 'Failed to load subjects');
+      }
+      const rawList = Array.isArray(resp.parsed.data) ? resp.parsed.data : [];
+      const folders = rawList.map((s, idx) => ({
+        id: String(s.subjectid ?? s.id ?? '').trim(),
+        name: String(s.subject_name || s.course_name || s.title || s.name || 'Untitled Subject').trim(),
+        image: isHttpUrl(s.subject_logo || s.subjectLogo || s.thumbnail || s.image || s.logo)
+          ? String(s.subject_logo || s.subjectLogo || s.thumbnail || s.image || s.logo).trim()
+          : '',
+        videos: 0,
+        pdfs: 0,
+        position: Number.isFinite(Number(s.sortingparam)) ? Number(s.sortingparam) : idx,
+      }));
+      const nodePayload = { state: 200, data: { path: [], folders, classes: [], pdfs: [] } };
+      await mutateLibrary((lib) => {
+        lib.folders[rootKey] = nodePayload;
+      });
+      return nodePayload;
+    };
+
+    const loadTopicsNode = async (subjectId, subjectName, forceTopics = false) => {
+      const subjPathKey = JSON.stringify([subjectName]);
+      const subjFolderKey = `${courseId}::${subjPathKey}`;
+      if (!forceTopics && library.folders[subjFolderKey]) return library.folders[subjFolderKey];
+      const qsTop = `courseid=${encodeURIComponent(courseId)}&subjectid=${encodeURIComponent(subjectId)}&start=-1`;
+      const resp = await fetchRwaJson(
+        `/api/rwa/alltopicfrmlivecourseclass?${qsTop}`,
+        deviceId,
+        library,
+        rwaAuth,
+        `/get/alltopicfrmlivecourseclass?${qsTop}`
+      );
+      if (resp.status === 511) return { _status: 511 };
+      if (!isRwaPayloadOk(resp)) {
+        return library.folders[subjFolderKey] || buildErrorNode(resp, 'Failed to load topics');
+      }
+      const rawList = Array.isArray(resp.parsed.data) ? resp.parsed.data : [];
+      const folders = rawList.map((t, idx) => ({
+        id: String(t.topicid ?? t.id ?? '').trim(),
+        sid: String(subjectId),
+        name: String(t.topic_name || t.course_name || t.title || t.name || 'Untitled Topic').trim(),
+        image: isHttpUrl(t.topic_logo || t.thumbnail || t.image)
+          ? String(t.topic_logo || t.thumbnail || t.image).trim()
+          : '',
+        videos: 0,
+        pdfs: 0,
+        position: Number.isFinite(Number(t.sortingparam)) ? Number(t.sortingparam) : idx,
+      }));
+      const nodePayload = {
+        state: 200,
+        data: { path: [subjectName], sid: String(subjectId), folders, classes: [], pdfs: [] },
+      };
+      await mutateLibrary((lib) => {
+        lib.folders[subjFolderKey] = nodePayload;
+      });
+      return nodePayload;
+    };
+
     let payload = !force && library.folders[folderKey] ? library.folders[folderKey] : null;
     if (!payload) {
-      const params = new URLSearchParams({ course_id: courseId });
-      if (pathArr.length) params.set('path', pathKey);
-      const resp = await fetchJsonWithTimeout(
-        `${VD_FOLDER_API}?${params.toString()}`,
-        {
-          headers: {
-            Accept: 'application/json',
-            'User-Agent': 'Mozilla/5.0',
-            Referer: 'https://lbhubrwa.vercel.app/vd',
-          },
-        },
-        20000
-      );
-      if (!resp.json) {
-        if (library.folders[folderKey]) {
-          payload = library.folders[folderKey];
-        } else {
-          return res.status(resp.status || 502).json({ error: 'Invalid folder response' });
+      if (pathArr.length === 0) {
+        payload = await loadSubjectsNode(force);
+      } else if (pathArr.length === 1) {
+        if (!sid) {
+          const rootNode = await loadSubjectsNode(false);
+          if (rootNode?._status === 511) return res.status(511).json({ error: 'unauthorized access', needsKey: true });
+          if (rootNode?._errorStatus) return res.status(rootNode._errorStatus).json(rootNode._errorJson);
+          const match = (rootNode?.data?.folders || []).find((f) => f.name === pathArr[0]);
+          if (match) sid = match.id;
         }
-      } else if (resp.ok) {
-        payload = resp.json;
-        const toStore = structuredClone(payload);
-        mutateLibrary((lib) => {
-          lib.folders[folderKey] = toStore;
-          const node = toStore && toStore.data ? toStore.data : toStore;
-          if (node && Array.isArray(node.classes)) {
-            for (const c of node.classes) {
-              if (!c || typeof c !== 'object') continue;
-              const cid = String(c.classId || c._id || c.courseClassId || '').trim();
-              if (cid && hasPlayableMedia(c)) {
-                const cleanClass = { ...sanitizeSharedRecord(c), savedAt: new Date().toISOString() };
-                lib.classes[`${courseId}::${cid}`] = cleanClass;
-                lib.classes[cid] = cleanClass;
-              }
-              for (const p of Array.isArray(c.classPdf) ? c.classPdf : []) {
-                const pid = p && String(p.id || p._id || '').trim();
-                const pUrl = p ? extractPdfUrl(p) : '';
-                if (pid && /^https?:\/\//i.test(pUrl)) {
-                  const cleanPdf = { ...sanitizeSharedRecord(p), savedAt: new Date().toISOString() };
-                  lib.pdfs[`${courseId}::${pid}`] = cleanPdf;
-                  lib.pdfs[pid] = cleanPdf;
+        if (!sid) {
+          return res.status(404).json({ error: 'Subject not found' });
+        }
+        payload = await loadTopicsNode(sid, pathArr[0], force);
+      } else {
+        if (!sid) {
+          const rootNode = await loadSubjectsNode(false);
+          if (rootNode?._status === 511) return res.status(511).json({ error: 'unauthorized access', needsKey: true });
+          if (rootNode?._errorStatus) return res.status(rootNode._errorStatus).json(rootNode._errorJson);
+          const matchS = (rootNode?.data?.folders || []).find((f) => f.name === pathArr[0]);
+          if (matchS) sid = matchS.id;
+        }
+        if (sid && !tid) {
+          const subjNode = await loadTopicsNode(sid, pathArr[0], false);
+          if (subjNode?._status === 511) return res.status(511).json({ error: 'unauthorized access', needsKey: true });
+          if (subjNode?._errorStatus) return res.status(subjNode._errorStatus).json(subjNode._errorJson);
+          const matchT = (subjNode?.data?.folders || []).find((f) => f.name === pathArr[1]);
+          if (matchT) tid = matchT.id;
+        }
+        if (!sid || !tid) {
+          return res.status(404).json({ error: 'Topic not found' });
+        }
+
+        const qsLec = `courseid=${encodeURIComponent(courseId)}&subjectid=${encodeURIComponent(sid)}&topicid=${encodeURIComponent(tid)}&conceptid=1&start=-1`;
+        const resp = await fetchRwaJson(
+          `/api/rwa/livecourseclassbycoursesubtopconceptapiv3?${qsLec}`,
+          deviceId,
+          library,
+          rwaAuth,
+          `/get/livecourseclassbycoursesubtopconceptapiv3?${qsLec}`
+        );
+        if (resp.status === 511) {
+          return res.status(511).json({ error: 'unauthorized access', needsKey: true });
+        }
+        if (!isRwaPayloadOk(resp)) {
+          if (library.folders[folderKey]) {
+            payload = library.folders[folderKey];
+          } else {
+            const errNode = buildErrorNode(resp, 'Failed to load lectures');
+            return res.status(errNode._errorStatus).json(errNode._errorJson);
+          }
+        } else {
+          let rawItems = Array.isArray(resp.parsed.data) ? resp.parsed.data : [];
+          // Fallback to paginated start=0 fetch if start=-1 returned empty
+          if (!rawItems.length) {
+            const seenIds = new Set();
+            let start = 0;
+            for (let page = 0; page < 10; page++) {
+              const qsPage = `courseid=${encodeURIComponent(courseId)}&subjectid=${encodeURIComponent(sid)}&topicid=${encodeURIComponent(tid)}&conceptid=1&start=${start}`;
+              const pResp = await fetchRwaJson(
+                `/api/rwa/livecourseclassbycoursesubtopconceptapiv3?${qsPage}`,
+                deviceId,
+                library,
+                rwaAuth,
+                `/get/livecourseclassbycoursesubtopconceptapiv3?${qsPage}`
+              );
+              const batch = isRwaPayloadOk(pResp) && Array.isArray(pResp.parsed?.data) ? pResp.parsed.data : [];
+              if (!batch.length) break;
+              let added = 0;
+              for (const it of batch) {
+                const lid = String(it?.id || it?.lectureid || '').trim();
+                if (!lid || !seenIds.has(lid)) {
+                  if (lid) seenIds.add(lid);
+                  rawItems.push(it);
+                  added++;
                 }
               }
+              if (!added) break;
+              start += batch.length;
             }
           }
-          if (node && Array.isArray(node.pdfs)) {
-            for (const p of node.pdfs) {
-              const pid = p && String(p.id || p._id || '').trim();
-              const pUrl = p ? extractPdfUrl(p) : '';
-              if (pid && /^https?:\/\//i.test(pUrl)) {
-                const cleanPdf = { ...sanitizeSharedRecord(p), savedAt: new Date().toISOString() };
-                lib.pdfs[`${courseId}::${pid}`] = cleanPdf;
-                lib.pdfs[pid] = cleanPdf;
-              }
+
+          const classes = [];
+          const pdfs = [];
+          rawItems.forEach((it, idx) => {
+            if (!it || typeof it !== 'object') return;
+            const lid = String(it.id || it.lectureid || '').trim();
+            if (!lid) return;
+            const title = String(it.Title || it.title || it.lecture_name || it.topic_name || it.name || 'Untitled Lecture').trim();
+            const matType = String(it.material_type || '').toUpperCase();
+            const ytFlag = Number(it.ytFlag ?? it.ytflag ?? 0) || 0;
+            const folderWise = Number(it.folder_wise_course ?? 0) || 0;
+            const thumb = isHttpUrl(it.thumbnail) ? String(it.thumbnail).trim() : '';
+            const dateStr = String(it.date_and_time || it.start_date || it.date || '').trim();
+
+            if (matType === 'PDF') {
+              pdfs.push({
+                id: lid,
+                title,
+                teacher: dateStr,
+                ytflag: ytFlag,
+                folder_wise_course: folderWise,
+                position: idx,
+              });
+            } else {
+              classes.push({
+                classId: lid,
+                _id: lid,
+                title,
+                teacherName: dateStr,
+                duration: Number(it.duration) || 0,
+                isLive: String(it.live_status) === '1' || String(it.live_type) === '0',
+                image: thumb,
+                ytFlag,
+                folder_wise_course: folderWise,
+                material_type: matType || 'VIDEO',
+                position: idx,
+              });
             }
-          }
-        });
-      } else {
-        res.setHeader('cache-control', 'no-store');
-        return res.status(resp.status).json(resp.json);
+          });
+
+          payload = {
+            state: 200,
+            data: {
+              path: pathArr,
+              sid: String(sid),
+              tid: String(tid),
+              folders: [],
+              classes,
+              pdfs,
+            },
+          };
+          await mutateLibrary((lib) => {
+            lib.folders[folderKey] = payload;
+          });
+        }
       }
     }
 
-    // Clone & enrich classes/pdfs with any permanently saved media links from library.json
+    if (payload?._status === 511) {
+      return res.status(511).json({ error: 'unauthorized access', needsKey: true });
+    }
+    if (payload?._errorStatus) {
+      return res.status(payload._errorStatus).json(payload._errorJson || { error: 'Failed to load folder content' });
+    }
+
+    // Enrich classes/pdfs with any permanently saved media links from library.json
     const enriched = structuredClone(payload);
     const d = enriched && enriched.data ? enriched.data : enriched;
     if (d && Array.isArray(d.classes)) {
@@ -687,22 +1079,10 @@ app.get('/api/vd', requireAccessToken, requireSecSession, async (req, res) => {
         if (!c || typeof c !== 'object') return c;
         const cid = String(c.classId || c._id || c.courseClassId || '').trim();
         const savedClass = library.classes[`${courseId}::${cid}`] || library.classes[cid];
-        const enrichedPdfs = Array.isArray(c.classPdf)
-          ? c.classPdf.map((p) => {
-              const pid = p && String(p.id || p._id || '').trim();
-              const savedPdf = library.pdfs[`${courseId}::${pid}`] || library.pdfs[pid];
-              const pdfUrl = savedPdf ? extractPdfUrl(savedPdf) : '';
-              return /^https?:\/\//i.test(pdfUrl) ? { ...p, url: pdfUrl } : p;
-            })
-          : c.classPdf;
         if (savedClass && hasPlayableMedia(savedClass)) {
-          return {
-            ...c,
-            localMedia: savedClass,
-            classPdf: enrichedPdfs,
-          };
+          return { ...c, localMedia: savedClass };
         }
-        return { ...c, classPdf: enrichedPdfs };
+        return c;
       });
     }
     if (d && Array.isArray(d.pdfs)) {
@@ -710,7 +1090,7 @@ app.get('/api/vd', requireAccessToken, requireSecSession, async (req, res) => {
         const pid = p && String(p.id || p._id || '').trim();
         const savedPdf = library.pdfs[`${courseId}::${pid}`] || library.pdfs[pid];
         const pdfUrl = savedPdf ? extractPdfUrl(savedPdf) : '';
-        return /^https?:\/\//i.test(pdfUrl) ? { ...p, url: pdfUrl } : p;
+        return isHttpUrl(pdfUrl) ? { ...p, url: pdfUrl } : p;
       });
     }
 
@@ -719,6 +1099,93 @@ app.get('/api/vd', requireAccessToken, requireSecSession, async (req, res) => {
   } catch (err) {
     console.error('Folder API error:', err);
     return res.status(502).json({ error: 'Failed to load folder content' });
+  }
+});
+
+// 2b. RWA Live & Previous Classes for Batch Live Tab
+app.get('/api/rwa/live', requireAccessToken, requireSecSession, async (req, res) => {
+  try {
+    const courseId = String(req.query.course_id || req.query.courseid || '').trim();
+    if (!courseId) return res.status(400).json({ error: 'Missing course_id' });
+
+    const library = readLibrary();
+    const deviceId = String(req.headers['x-device-id'] || req.query.device_id || '').trim();
+    const rwaAuth = extractRwaAuth(req, library);
+
+    const [liveResp, prevResp] = await Promise.all([
+      fetchBackendWithVerifiedSession(
+        `/api/rwa/live?courseid=${encodeURIComponent(courseId)}`,
+        deviceId,
+        library,
+        rwaAuth
+      ),
+      fetchBackendWithVerifiedSession(
+        `/api/rwa/previous?course_id=${encodeURIComponent(courseId)}`,
+        deviceId,
+        library,
+        rwaAuth
+      ),
+    ]);
+
+    res.setHeader('cache-control', 'no-store');
+    if (
+      (!liveResp || liveResp.status === 511) &&
+      (!prevResp || prevResp.status === 511)
+    ) {
+      return res.status(511).json({ error: 'unauthorized access', needsKey: true });
+    }
+
+    let live = [];
+    let upcoming = [];
+    let previous = [];
+    let tokenErrMsg = '';
+
+    if (liveResp?.json) {
+      const dec = decryptPayload(liveResp.json);
+      const msg = String(dec?.msg || dec?.message || dec?.error || '').trim();
+      if (isTokenErrorMessage(msg) && Number(dec?.status ?? liveResp.status ?? 200) >= 400) {
+        tokenErrMsg = msg;
+      }
+      const d = dec?.data;
+      if (liveResp.ok && Number(dec?.status ?? 200) < 400) {
+        if (Array.isArray(d)) live = d;
+        else if (d && typeof d === 'object') {
+          if (Array.isArray(d.live)) {
+            live = d.live;
+            upcoming = Array.isArray(d.upcoming) ? d.upcoming : [];
+          } else {
+            live = Object.values(d).filter(
+              (x) => x && typeof x === 'object' && (x.download_link || x.download_links || x.Title || x.title)
+            );
+          }
+        }
+      }
+    }
+    if (prevResp?.json) {
+      const dec = decryptPayload(prevResp.json);
+      const msg = String(dec?.msg || dec?.message || dec?.error || '').trim();
+      if (!tokenErrMsg && isTokenErrorMessage(msg) && Number(dec?.status ?? prevResp.status ?? 200) >= 400) {
+        tokenErrMsg = msg;
+      }
+      if (prevResp.ok && Number(dec?.status ?? 200) < 400 && Array.isArray(dec?.data)) {
+        previous = dec.data;
+      }
+    }
+
+    if (!live.length && !upcoming.length && !previous.length && tokenErrMsg) {
+      return sendSecJson(req, res, 401, {
+        error: tokenErrMsg,
+        needsRwaLogin: true,
+      });
+    }
+
+    return sendSecJson(req, res, 200, {
+      state: 200,
+      data: { live, upcoming, previous },
+    });
+  } catch (err) {
+    console.error('RWA live error:', err);
+    return res.status(502).json({ error: 'Failed to load live classes' });
   }
 });
 
@@ -815,58 +1282,254 @@ app.post('/api/vd/key/verify', async (req, res) => {
   }
 });
 
-// 4. Class Video Details & PDF Details (checks saved JSON first; uses verified session & saves permanently)
+// 3b. RWA User Login / Direct Token Fallback (persists user token for "Use user token" batches)
+app.post('/api/rwa/login', requireAccessToken, requireSecSession, async (req, res) => {
+  try {
+    const email = String(req.body?.email || req.body?.phone || '').trim();
+    const password = String(req.body?.password || '').trim();
+    if (!email || !password) {
+      return res.status(400).json({ error: 'Mobile/Email aur password zaroori hai.' });
+    }
+
+    let token = '';
+    let userid = '';
+    let lastMsg = '';
+
+    // 1. Try LB_BACKENDS /api/rwa/login
+    try {
+      const resp = await fetchBackend('/api/rwa/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ email, password }),
+      });
+      const dec = resp?.json ? decryptPayload(resp.json) : null;
+      const d = dec?.data || dec;
+      const t = String(d?.token || d?.auth_token || '').trim();
+      const u = String(d?.userid || d?.user_id || d?.id || '').trim();
+      if (resp?.ok && t && Number(dec?.status ?? 200) < 400) {
+        token = t;
+        userid = u;
+      } else if (dec) {
+        lastMsg = String(dec.message || dec.msg || dec.error || '').trim();
+      }
+    } catch {}
+
+    // 2. Fallback to rozgarapinew.teachx.in/post/userLogin directly
+    if (!token) {
+      try {
+        const body = new URLSearchParams({ email, password }).toString();
+        const r = await fetchJsonWithTimeout(
+          'https://rozgarapinew.teachx.in/post/userLogin',
+          {
+            method: 'POST',
+            headers: {
+              'Client-Service': 'Appx',
+              'Auth-Key': 'appxapi',
+              'Content-Type': 'application/x-www-form-urlencoded',
+              Accept: 'application/json',
+            },
+            body,
+          },
+          15000
+        );
+        const d = r?.json?.data || r?.json;
+        const t = String(d?.token || d?.auth_token || '').trim();
+        const u = String(d?.userid || d?.user_id || d?.id || '').trim();
+        if (r?.ok && t && Number(r.json?.status ?? 200) < 400) {
+          token = t;
+          userid = u;
+        } else if (r?.json) {
+          lastMsg = String(r.json.message || r.json.msg || r.json.error || lastMsg).trim();
+        }
+      } catch {}
+    }
+
+    if (!token) {
+      return res.status(401).json({ error: lastMsg || 'Invalid RWA login credentials' });
+    }
+
+    await mutateLibrary((lib) => {
+      if (!lib.keys || typeof lib.keys !== 'object') lib.keys = {};
+      lib.keys.rwaToken = token;
+      lib.keys.rwaUserId = userid;
+    });
+    return sendSecJson(req, res, 200, { success: true, token, userid });
+  } catch (err) {
+    console.error('RWA login error:', err);
+    return res.status(502).json({ error: 'RWA login failed' });
+  }
+});
+
+app.post('/api/rwa/token', requireAccessToken, requireSecSession, async (req, res) => {
+  try {
+    const token = String(req.body?.token || '').replace(/^Bearer\s+/i, '').trim();
+    const userid = String(req.body?.userid || '').trim();
+    if (!token) return res.status(400).json({ error: 'Token required' });
+    await mutateLibrary((lib) => {
+      if (!lib.keys || typeof lib.keys !== 'object') lib.keys = {};
+      lib.keys.rwaToken = token;
+      if (userid) lib.keys.rwaUserId = userid;
+    });
+    return sendSecJson(req, res, 200, { success: true, token, userid });
+  } catch (err) {
+    console.error('RWA token save error:', err);
+    return res.status(502).json({ error: 'Failed to save token' });
+  }
+});
+
+function isClassResponseUsable(resp, data) {
+  if (!resp || !resp.ok || !data || typeof data !== 'object') return false;
+  const st = Number(data.status ?? data.state ?? 200);
+  if (Number.isFinite(st) && st >= 400) return false;
+  if (data.error) return false;
+  const msg = String(data.msg || data.message || '');
+  const item = extractClassMediaItem(data);
+  if (isTokenErrorMessage(msg) && (!item || !hasPlayableMedia(item))) return false;
+  return !!item;
+}
+
+async function fetchRwaDetailsWithFallbacks({ courseId, itemId, ytflag, folderWise, expectedTitle, deviceId, library, rwaAuth }) {
+  const buildQs = (fw) => {
+    const qs = new URLSearchParams({
+      course_id: courseId,
+      video_id: itemId,
+      ytflag,
+      folder_wise_course: fw,
+    });
+    if (expectedTitle) {
+      qs.set('expected_title', Buffer.from(expectedTitle, 'utf8').toString('base64'));
+    }
+    return qs.toString();
+  };
+
+  let resp = await fetchBackendWithVerifiedSession(
+    `/api/rwa/video-details?${buildQs(folderWise)}`,
+    deviceId,
+    library,
+    rwaAuth
+  );
+  if (!resp || resp.status === 511) return { resp, data: null, is511: true };
+
+  let data = resp.json ? decryptPayload(resp.json) : null;
+  if (isClassResponseUsable(resp, data)) return { resp, data, is511: false };
+
+  // Fallback 1: toggle folder_wise_course (0 <-> 1)
+  const altFw = folderWise === '1' ? '0' : '1';
+  const altResp = await fetchBackendWithVerifiedSession(
+    `/api/rwa/video-details?${buildQs(altFw)}`,
+    deviceId,
+    library,
+    rwaAuth
+  );
+  if (altResp && altResp.status !== 511 && altResp.json) {
+    const altData = decryptPayload(altResp.json);
+    if (isClassResponseUsable(altResp, altData)) {
+      return { resp: altResp, data: altData, is511: false };
+    }
+  }
+
+  // Fallback 2: direct rozgarapinew.teachx.in using user's RWA token if available
+  if (rwaAuth?.token) {
+    for (const fw of [folderWise, altFw]) {
+      try {
+        const direct = await fetchDirectTeachx(
+          `/get/fetchVideoDetailsById?course_id=${encodeURIComponent(courseId)}&video_id=${encodeURIComponent(itemId)}&ytflag=${encodeURIComponent(ytflag)}&folder_wise_course=${encodeURIComponent(fw)}`,
+          rwaAuth
+        );
+        if (direct && direct.ok && direct.json && isClassResponseUsable(direct, direct.json)) {
+          return { resp: direct, data: direct.json, is511: false };
+        }
+      } catch {}
+    }
+  }
+
+  return { resp, data, is511: false };
+}
+
+// 4. RWA Class Video Details & PDF Details (checks saved JSON first; uses verified session & saves permanently)
 app.get('/api/vd/:courseId/classes/:classId', requireAccessToken, requireSecSession, async (req, res) => {
   try {
     const { courseId, classId } = req.params;
     const force = req.query.refresh === '1';
     const cacheKey = `${courseId}::${classId}`;
     const library = readLibrary();
+    const rwaAuth = extractRwaAuth(req, library);
 
     if (!force) {
       const saved = library.classes[cacheKey] || library.classes[classId];
-      if (saved && hasPlayableMedia(saved)) {
+      if (saved && hasPlayableMedia(saved) && !isSavedMediaStale(saved)) {
         res.setHeader('cache-control', 'no-store');
         return sendSecJson(req, res, 200, { data: saved, _cached: true });
       }
     }
 
+    const meta = findRwaLectureMeta(library, courseId, classId);
+    const ytflag = String(req.query.ytflag ?? meta?.ytFlag ?? meta?.ytflag ?? '0');
+    const folderWise = String(req.query.folder_wise_course ?? meta?.folder_wise_course ?? '0');
+    const expectedTitle = String(req.query.title || meta?.title || meta?.Title || '').trim();
     const deviceId = String(req.headers['x-device-id'] || req.query.device_id || '').trim();
-    const resp = await fetchBackendWithVerifiedSession(
-      `/api/vd/${encodeURIComponent(courseId)}/classes/${encodeURIComponent(classId)}`,
+
+    const { resp, data, is511 } = await fetchRwaDetailsWithFallbacks({
+      courseId,
+      itemId: classId,
+      ytflag,
+      folderWise,
+      expectedTitle,
       deviceId,
-      library
-    );
+      library,
+      rwaAuth,
+    });
+
     res.setHeader('cache-control', 'no-store');
-    if (!resp || resp.status === 511) {
+    if (is511) {
       return res.status(511).json({ error: 'unauthorized access', needsKey: true });
     }
     if (!resp.json) {
       return res.status(resp.status || 502).json({ error: 'Invalid class response' });
     }
-    const data = decryptPayload(resp.json);
+
     const item = extractClassMediaItem(data);
-    if (resp.ok && item && hasPlayableMedia(item)) {
-      const record = { ...sanitizeSharedRecord(item), savedAt: new Date().toISOString() };
-      await mutateLibrary((lib) => {
-        lib.classes[cacheKey] = record;
-        lib.classes[classId] = record;
-        const attached = [
-          ...(Array.isArray(record.classPdf) ? record.classPdf : []),
-          ...(Array.isArray(record.class_pdfs) ? record.class_pdfs : []),
-        ];
-        for (const p of attached) {
-          const pid = p && String(p.id || p._id || '').trim();
-          const pUrl = p ? extractPdfUrl(p) : '';
-          if (pid && /^https?:\/\//i.test(pUrl)) {
-            const pdfRecord = { ...p, savedAt: record.savedAt };
-            lib.pdfs[`${courseId}::${pid}`] = pdfRecord;
-            lib.pdfs[pid] = pdfRecord;
+    const usable = isClassResponseUsable(resp, data);
+    if (usable && item) {
+      if (hasPlayableMedia(item)) {
+        const record = { ...sanitizeSharedRecord(item), savedAt: new Date().toISOString() };
+        await mutateLibrary((lib) => {
+          lib.classes[cacheKey] = record;
+          lib.classes[classId] = record;
+          const attached = [
+            ...(Array.isArray(record.classPdf) ? record.classPdf : []),
+            ...(Array.isArray(record.class_pdfs) ? record.class_pdfs : []),
+          ];
+          for (const p of attached) {
+            const pid = p && String(p.id || p._id || '').trim();
+            const pUrl = p ? extractPdfUrl(p) : '';
+            if (pid && isHttpUrl(pUrl)) {
+              const pdfRecord = { ...p, savedAt: record.savedAt };
+              lib.pdfs[`${courseId}::${pid}`] = pdfRecord;
+              lib.pdfs[pid] = pdfRecord;
+            }
           }
-        }
+        });
+      }
+      return sendSecJson(req, res, 200, data);
+    }
+
+    // Fallback to folder metadata if it already holds playable media (e.g. YouTube)
+    if (meta && hasPlayableMedia(meta)) {
+      return sendSecJson(req, res, 200, { data: meta, _fromMeta: true });
+    }
+
+    const errMsg = String(data?.msg || data?.message || data?.error || '').trim();
+    const rawStatus = Number(data?.status ?? data?.state ?? resp.status ?? 502);
+    const errStatus = rawStatus >= 400 ? rawStatus : (resp.status >= 400 ? resp.status : 502);
+    if (isTokenErrorMessage(errMsg)) {
+      return sendSecJson(req, res, errStatus >= 400 ? errStatus : 401, {
+        ...(data && typeof data === 'object' ? data : {}),
+        error: errMsg || 'Use user token',
+        needsRwaLogin: true,
       });
     }
-    return sendSecJson(req, res, resp.status, data);
+    return sendSecJson(req, res, errStatus, data);
   } catch (err) {
     console.error('Class details error:', err);
     return res.status(502).json({ error: 'Failed to load class details' });
@@ -879,40 +1542,64 @@ app.get('/api/vd/:courseId/pdfs/:pdfId', requireAccessToken, requireSecSession, 
     const force = req.query.refresh === '1';
     const cacheKey = `${courseId}::${pdfId}`;
     const library = readLibrary();
+    const rwaAuth = extractRwaAuth(req, library);
 
     if (!force) {
       const saved = library.pdfs[cacheKey] || library.pdfs[pdfId];
       const savedUrl = saved ? extractPdfUrl(saved) : '';
-      if (/^https?:\/\//i.test(savedUrl)) {
+      if (isHttpUrl(savedUrl)) {
         res.setHeader('cache-control', 'no-store');
         return sendSecJson(req, res, 200, { data: saved, _cached: true });
       }
     }
 
+    const meta = findRwaLectureMeta(library, courseId, pdfId);
+    const ytflag = String(meta?.ytflag ?? meta?.ytFlag ?? '0');
+    const folderWise = String(meta?.folder_wise_course ?? '0');
+    const expectedTitle = String(meta?.title || meta?.Title || '').trim();
     const deviceId = String(req.headers['x-device-id'] || req.query.device_id || '').trim();
-    const resp = await fetchBackendWithVerifiedSession(
-      `/api/vd/${encodeURIComponent(courseId)}/pdfs/${encodeURIComponent(pdfId)}`,
+
+    const { resp, data, is511 } = await fetchRwaDetailsWithFallbacks({
+      courseId,
+      itemId: pdfId,
+      ytflag,
+      folderWise,
+      expectedTitle,
       deviceId,
-      library
-    );
+      library,
+      rwaAuth,
+    });
+
     res.setHeader('cache-control', 'no-store');
-    if (!resp || resp.status === 511) {
+    if (is511) {
       return res.status(511).json({ error: 'unauthorized access', needsKey: true });
     }
     if (!resp.json) {
       return res.status(resp.status || 502).json({ error: 'Invalid PDF response' });
     }
-    const data = decryptPayload(resp.json);
+
     const item = extractClassMediaItem(data);
     const pdfUrl = item ? extractPdfUrl(item) : '';
-    if (resp.ok && item && /^https?:\/\//i.test(pdfUrl)) {
-      const record = { ...sanitizeSharedRecord(item), savedAt: new Date().toISOString() };
+    if (isClassResponseUsable(resp, data) && item && isHttpUrl(pdfUrl)) {
+      const record = { ...sanitizeSharedRecord(item), pdf_link: pdfUrl, savedAt: new Date().toISOString() };
       await mutateLibrary((lib) => {
         lib.pdfs[cacheKey] = record;
         lib.pdfs[pdfId] = record;
       });
+      return sendSecJson(req, res, 200, data);
     }
-    return sendSecJson(req, res, resp.status, data);
+
+    const errMsg = String(data?.msg || data?.message || data?.error || '').trim();
+    const rawStatus = Number(data?.status ?? data?.state ?? resp.status ?? 502);
+    const errStatus = rawStatus >= 400 ? rawStatus : (resp.status >= 400 ? resp.status : 502);
+    if (isTokenErrorMessage(errMsg)) {
+      return sendSecJson(req, res, errStatus >= 400 ? errStatus : 401, {
+        ...(data && typeof data === 'object' ? data : {}),
+        error: errMsg || 'Use user token',
+        needsRwaLogin: true,
+      });
+    }
+    return sendSecJson(req, res, errStatus, data);
   } catch (err) {
     console.error('PDF details error:', err);
     return res.status(502).json({ error: 'Failed to load PDF details' });
@@ -940,7 +1627,23 @@ function isBinarySegmentUrl(u) {
   return /\.(ts|m4s|mp4|m4v|webm|mov|mkv|aac|mp3|pdf|png|jpg|jpeg|webp|gif|key)(\?|#|$)/i.test(u);
 }
 
-// 5. Media & PDF Proxy (handles Referer/no-Referer CDNs, redirects, & m3u8 rewriting)
+const RWA_WORKERS = [
+  'https://player2.lbhub405.workers.dev',
+  'https://player.lbhub1.workers.dev',
+  'https://player.lbhub.workers.dev',
+];
+
+function buildWorkerTargetUrl(workerBase, innerUrl, refVal = '') {
+  const cleanWorker = workerBase.replace(/\/+$/, '');
+  let out = `${cleanWorker}/?url=${encodeURIComponent(innerUrl)}`;
+  if (refVal) {
+    const encRef = encodeURIComponent(refVal);
+    out += `&referer=${encRef}&ref=${encRef}&referrer=${encRef}`;
+  }
+  return out;
+}
+
+// 5. Media & PDF Proxy (handles Referer/no-Referer CDNs, Cloudflare worker fallbacks, redirects, & m3u8 rewriting)
 app.get('/api/vd/proxy', async (req, res) => {
   const rawTarget = String(req.query.url || '').trim();
   const target = unwrapWorkerUrl(rawTarget);
@@ -955,6 +1658,9 @@ app.get('/api/vd/proxy', async (req, res) => {
 
   try {
     const explicitRef = String(req.query.ref || '').trim();
+    const rawWorkerHint = String(req.query.w || '').trim();
+    const explicitWorker = RWA_WORKERS.includes(rawWorkerHint) ? rawWorkerHint : '';
+    const isHead = req.method === 'HEAD';
     const baseHeaders = {
       'User-Agent':
         'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
@@ -965,7 +1671,7 @@ app.get('/api/vd/proxy', async (req, res) => {
       if (req.headers['if-range']) baseHeaders['If-Range'] = req.headers['if-range'];
     }
 
-    const doFetch = async (refVal) => {
+    const doFetch = async (fetchUrl, refVal) => {
       const h = { ...baseHeaders };
       if (refVal) {
         h.Referer = refVal;
@@ -973,50 +1679,114 @@ app.get('/api/vd/proxy', async (req, res) => {
           h.Origin = new URL(refVal).origin;
         } catch {}
       }
-      return fetch(target, { headers: h, redirect: 'follow', signal: ac.signal });
+      return fetch(fetchUrl, {
+        method: isHead ? 'HEAD' : 'GET',
+        headers: h,
+        redirect: 'follow',
+        signal: ac.signal,
+      });
     };
 
     let usedRef = explicitRef;
-    let upstreamRes = await doFetch(usedRef);
+    let usedWorker = '';
+    let upstreamRes = null;
 
-    if (upstreamRes.status === 401 || upstreamRes.status === 403) {
+    if (explicitWorker) {
+      try {
+        const wUrl = buildWorkerTargetUrl(explicitWorker, target, explicitRef);
+        const attempt = await doFetch(wUrl, 'https://lbhubrwa.vercel.app/');
+        upstreamRes = attempt;
+        if (attempt.ok) usedWorker = explicitWorker;
+      } catch (e) {
+        if (ac.signal.aborted) throw e;
+      }
+    }
+
+    if (!upstreamRes || !upstreamRes.ok) {
+      try {
+        upstreamRes?.body?.cancel?.().catch(() => {});
+      } catch {}
+      try {
+        upstreamRes = await doFetch(target, usedRef);
+      } catch (e) {
+        if (ac.signal.aborted) throw e;
+      }
+    }
+
+    if (!upstreamRes || upstreamRes.status === 401 || upstreamRes.status === 403) {
       const fallbacks = explicitRef
         ? [
             '',
             'https://appx-play.akamai.net.in/',
+            'https://rozgarapinew.teachx.in/',
+            'https://rojgarwithankit.co.in/',
             'https://lbhubrwa.vercel.app/',
             'https://hranker.com/',
-            'https://vidyagram.com/',
           ]
         : [
             'https://appx-play.akamai.net.in/',
+            'https://rozgarapinew.teachx.in/',
+            'https://rojgarwithankit.co.in/',
             'https://lbhubrwa.vercel.app/',
             'https://hranker.com/',
-            'https://vidyagram.com/',
           ];
 
       for (const candRef of fallbacks) {
-        if (candRef === usedRef) continue;
+        if (upstreamRes && candRef === usedRef) continue;
         try {
-          upstreamRes.body?.cancel?.().catch(() => {});
+          upstreamRes?.body?.cancel?.().catch(() => {});
         } catch {}
-        const attempt = await doFetch(candRef);
-        upstreamRes = attempt;
-        usedRef = candRef;
-        if (attempt.ok) break;
+        try {
+          const attempt = await doFetch(target, candRef);
+          upstreamRes = attempt;
+          usedRef = candRef;
+          if (attempt.ok) break;
+        } catch (e) {
+          if (ac.signal.aborted) throw e;
+        }
       }
     }
 
-    const finalUrl = upstreamRes.url || target;
+    // Fallback to RWA Cloudflare edge workers if direct / Referer fetches fail (e.g. datacenter IP blocked)
+    if (!upstreamRes || !upstreamRes.ok) {
+      for (const workerBase of RWA_WORKERS) {
+        try {
+          upstreamRes?.body?.cancel?.().catch(() => {});
+        } catch {}
+        const wUrl = buildWorkerTargetUrl(workerBase, target, explicitRef);
+        try {
+          const attempt = await doFetch(wUrl, 'https://lbhubrwa.vercel.app/');
+          if (attempt.ok || !upstreamRes) {
+            upstreamRes = attempt;
+            usedWorker = workerBase;
+            if (attempt.ok) break;
+          } else {
+            attempt.body?.cancel?.().catch(() => {});
+          }
+        } catch (e) {
+          if (ac.signal.aborted) throw e;
+        }
+      }
+    }
+
+    if (!upstreamRes) {
+      return res.status(502).json({ error: 'Upstream stream unreachable' });
+    }
+
+    const rawUpstreamUrl = upstreamRes.url || target;
+    const finalUrl = unwrapWorkerUrl(rawUpstreamUrl) || target;
     const ct = upstreamRes.headers.get('content-type') || '';
+    const clHeader = upstreamRes.headers.get('content-length');
+    const clNum = clHeader ? Number(clHeader) : 0;
     const m3u8ByHeaderOrUrl =
       /mpegurl/i.test(ct) || isLikelyM3u8Url(finalUrl) || isLikelyM3u8Url(target);
     const maybeTextPlaylist =
       !m3u8ByHeaderOrUrl &&
       !isBinarySegmentUrl(finalUrl) &&
-      /text\/plain/i.test(ct);
+      (/text\/|application\/octet-stream|^$/i.test(ct)) &&
+      (!clNum || clNum <= 2 * 1024 * 1024);
 
-    if (upstreamRes.ok && (m3u8ByHeaderOrUrl || maybeTextPlaylist)) {
+    if (!isHead && upstreamRes.ok && (m3u8ByHeaderOrUrl || maybeTextPlaylist)) {
       const playlist = await upstreamRes.text();
       const trimmedBody = playlist.trimStart();
       if (m3u8ByHeaderOrUrl || trimmedBody.startsWith('#EXTM3U')) {
@@ -1043,13 +1813,16 @@ app.get('/api/vd/proxy', async (req, res) => {
 
         const makeProxyUrl = (raw) => {
           const resolved = new URL(raw, baseUrl);
-          if (resolved.hostname === baseUrl.hostname) {
+          const cleanResolved = unwrapWorkerUrl(resolved.toString()) || resolved.toString();
+          const finalSegmentUrl = new URL(cleanResolved);
+          if (finalSegmentUrl.hostname === baseUrl.hostname) {
             inheritedParams.forEach((v, k) => {
-              if (!resolved.searchParams.has(k)) resolved.searchParams.set(k, v);
+              if (!finalSegmentUrl.searchParams.has(k)) finalSegmentUrl.searchParams.set(k, v);
             });
           }
-          const q = new URLSearchParams({ url: resolved.toString() });
+          const q = new URLSearchParams({ url: finalSegmentUrl.toString() });
           if (usedRef) q.set('ref', usedRef);
+          if (usedWorker) q.set('w', usedWorker);
           return `/api/vd/proxy?${q.toString()}`;
         };
 
@@ -1112,7 +1885,7 @@ app.get('/api/vd/proxy', async (req, res) => {
     }
     res.setHeader('cache-control', 'no-store');
 
-    if (!upstreamRes.body) return res.end();
+    if (isHead || !upstreamRes.body) return res.end();
     await pipeline(Readable.fromWeb(upstreamRes.body), res);
   } catch (err) {
     if (err?.name === 'AbortError' || ac.signal.aborted || res.headersSent) {

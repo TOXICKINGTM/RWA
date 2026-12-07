@@ -1,1140 +1,770 @@
 {
   "courses": {},
   "folders": {
-    "6ad5fa95308a95d039c38735::[]": {
+    "850::[]": {
       "state": 200,
-      "msg": "Folder retrieved successfully",
       "data": {
         "path": [],
         "folders": [
           {
-            "name": "Reasoning",
-            "videos": 17,
+            "id": "1596",
+            "name": "Maths (तेजस बैच)",
+            "image": "https://appx-content-v2.classx.co.in/subject/2025-05-12-0.5289057439640618.jpeg",
+            "videos": 0,
             "pdfs": 0,
-            "locked": false,
             "position": 0
           },
           {
-            "name": "Hindi",
-            "videos": 12,
+            "id": "1597",
+            "name": "Reasoning (तेजस बैच)",
+            "image": "https://appx-content-v2.classx.co.in/subject/2025-05-12-0.3542920159906576.jpeg",
+            "videos": 0,
             "pdfs": 0,
-            "locked": false,
-            "position": 1
+            "position": 0
           },
           {
-            "name": "Current Affairs",
-            "videos": 7,
+            "id": "3816",
+            "name": "Fitter & Turner & Machinist तेजस बैच 3.0",
+            "image": "",
+            "videos": 0,
             "pdfs": 0,
-            "locked": false,
-            "position": 2
+            "position": 0
           },
           {
-            "name": "Special Topics",
-            "videos": 14,
+            "id": "3820",
+            "name": "Basic Science.",
+            "image": "",
+            "videos": 0,
             "pdfs": 0,
-            "locked": false,
-            "position": 3
-          },
-          {
-            "name": "Maths",
-            "videos": 21,
-            "pdfs": 3,
-            "locked": false,
-            "position": 4
-          },
-          {
-            "name": "English",
-            "videos": 10,
-            "pdfs": 0,
-            "locked": false,
-            "position": 5
-          },
-          {
-            "name": "GK/GS",
-            "videos": 72,
-            "pdfs": 0,
-            "locked": false,
-            "position": 6
+            "position": 0
           }
         ],
         "classes": [],
         "pdfs": []
       }
     },
-    "6ad5fa95308a95d039c38735::[\"Hindi\"]": {
+    "850::[\"Maths (तेजस बैच)\"]": {
       "state": 200,
-      "msg": "Folder retrieved successfully",
       "data": {
         "path": [
-          "Hindi"
+          "Maths (तेजस बैच)"
         ],
+        "sid": "1596",
+        "folders": [
+          {
+            "id": "5813",
+            "sid": "1596",
+            "name": "Combined Pdf",
+            "image": "",
+            "videos": 0,
+            "pdfs": 0,
+            "position": -37
+          },
+          {
+            "id": "16710",
+            "sid": "1596",
+            "name": "Worksheet",
+            "image": "",
+            "videos": 0,
+            "pdfs": 0,
+            "position": -15
+          },
+          {
+            "id": "20436",
+            "sid": "1596",
+            "name": "Number System",
+            "image": "",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "21210",
+            "sid": "1596",
+            "name": "LCM & HCF",
+            "image": "",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "21697",
+            "sid": "1596",
+            "name": "Revision Class (Number System)",
+            "image": "",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "21983",
+            "sid": "1596",
+            "name": "Average औसत",
+            "image": "",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "22229",
+            "sid": "1596",
+            "name": "Simplification (सरलीकरण)",
+            "image": "",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "22287",
+            "sid": "1596",
+            "name": "Simplification सरलीकरण",
+            "image": "",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "22580",
+            "sid": "1596",
+            "name": "Time and Work समय और कार्य",
+            "image": "",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "22987",
+            "sid": "1596",
+            "name": "Pipe And Cistern (पाइप और टंकी) -",
+            "image": "",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "23122",
+            "sid": "1596",
+            "name": "Percentage प्रतिशत",
+            "image": "",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "23639",
+            "sid": "1596",
+            "name": "Profit and Loss",
+            "image": "",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "24385",
+            "sid": "1596",
+            "name": "Discount (छूट)",
+            "image": "",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "24477",
+            "sid": "1596",
+            "name": "Simple interest( साधारण ब्याज ) -",
+            "image": "",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "24777",
+            "sid": "1596",
+            "name": "Compound Interest चक्रवृद्धि ब्याज -",
+            "image": "",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "25111",
+            "sid": "1596",
+            "name": "Time and Distance.",
+            "image": "",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "25443",
+            "sid": "1596",
+            "name": "Train (रेलगाड़ी)",
+            "image": "",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "25700",
+            "sid": "1596",
+            "name": "Race (दौड़)",
+            "image": "",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "26029",
+            "sid": "1596",
+            "name": "Boat and Stream नाव और धारा",
+            "image": "",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "26136",
+            "sid": "1596",
+            "name": "Ratio and Proportion",
+            "image": "",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "26606",
+            "sid": "1596",
+            "name": "Age .",
+            "image": "",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "26954",
+            "sid": "1596",
+            "name": "Mixture and Alligation ( मिश्रण).",
+            "image": "",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "27125",
+            "sid": "1596",
+            "name": "Geometry",
+            "image": "",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "28016",
+            "sid": "1596",
+            "name": "Mensuration..",
+            "image": "",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "28601",
+            "sid": "1596",
+            "name": "Mensuration 3D @",
+            "image": "",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "29206",
+            "sid": "1596",
+            "name": "Pyramid.",
+            "image": "",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "29235",
+            "sid": "1596",
+            "name": "Trigonometry (त्रिकोणमिति)",
+            "image": "",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "29478",
+            "sid": "1596",
+            "name": "Algebra (बीजगणित)@",
+            "image": "",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "29568",
+            "sid": "1596",
+            "name": "Co-Ordinate Geometry.",
+            "image": "",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "29641",
+            "sid": "1596",
+            "name": "Statistics (सांख्यिकी).",
+            "image": "",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          }
+        ],
+        "classes": [],
+        "pdfs": []
+      }
+    },
+    "850::[\"Maths (तेजस बैच)\",\"Combined Pdf\"]": {
+      "state": 200,
+      "data": {
+        "path": [
+          "Maths (तेजस बैच)",
+          "Combined Pdf"
+        ],
+        "sid": "1596",
+        "tid": "5813",
+        "folders": [],
+        "classes": [],
+        "pdfs": [
+          {
+            "id": "375415",
+            "title": "Maths By Aakash Sir",
+            "teacher": "2025-09-13 16:12:39",
+            "ytflag": 0,
+            "folder_wise_course": 0,
+            "position": 0
+          }
+        ]
+      }
+    },
+    "850::[\"Maths (तेजस बैच)\",\"Number System\"]": {
+      "state": 200,
+      "data": {
+        "path": [
+          "Maths (तेजस बैच)",
+          "Number System"
+        ],
+        "sid": "1596",
+        "tid": "20436",
         "folders": [],
         "classes": [
           {
-            "_id": "6ad5fa95308a95d039c38748",
-            "course": "6ad5fa95308a95d039c38735",
-            "priority": 18,
-            "isActive": true,
-            "addedAt": "2026-10-19T11:10:13.319Z",
-            "isCompleted": false,
-            "manualCompleted": false,
-            "isBlinking": false,
-            "isNew": false,
-            "courseClassId": "6ad5fa95308a95d039c38748",
-            "status": 1,
-            "startDate": "2026-09-21T06:30:00.000Z",
-            "endDate": "2026-09-21T18:29:59.999Z",
-            "isFree": true,
-            "isRevision": false,
-            "teacherId": null,
-            "isPaused": false,
-            "classPdf": [
-              {
-                "id": "6ad2067ca3d5e866aea7e2f1",
-                "_id": "6ad2067ca3d5e866aea7e2f1",
-                "title": "लिंग (Practice Set 01)",
-                "status": 1,
-                "isFree": false,
-                "isDownloadable": true,
-                "teacherName": "Vidyagram Team",
-                "priority": 0,
-                "mainCategory": "6ace4d459e33840b2256c218",
-                "category": "6ace4d469e33840b2256c21b",
-                "section": "6ace4d469e33840b2256c21f",
-                "topic": null,
-                "createdAt": "2026-10-16T11:11:56.730Z",
-                "updatedAt": "2026-10-16T11:11:56.730Z",
-                "asset": {
-                  "state": "ready",
-                  "mimeType": "application/pdf",
-                  "sizeBytes": 3907790
-                }
-              }
-            ],
-            "classTest": [],
-            "classCreatedAt": "2026-10-13T23:51:59.518Z",
-            "classUpdatedAt": "2026-12-05T04:17:31.803Z",
-            "classId": "6acec41f8752d955968be238",
-            "title": "लिंग (Practice Set 01)",
-            "teacherName": "Vidyagram Team",
-            "duration": 3114,
+            "classId": "375259",
+            "_id": "375259",
+            "title": "RRB ALP CBT 1 Maths Classes 2025 | Number System | ALP Maths Demo #01 |  RRB ALP Maths By Aakash Sir",
+            "teacherName": "12-05-2025 at 12:35 pm",
+            "duration": 3049,
             "isLive": false,
-            "isYoutubeRedirect": false,
-            "isShort": false,
-            "isChat": false,
-            "isTopper": false,
-            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4447289-1789976208-4572f98bea.png",
-            "class_link": "",
-            "streamStatus": "ended",
-            "hasPlayback": true,
-            "link": "",
-            "viewCount": 29,
-            "uniqueViewCount": 19,
-            "mainCategory": {
-              "_id": "6ace4d459e33840b2256c218",
-              "mainCategoryName": "Vidyagram"
-            },
-            "category": {
-              "_id": "6ace4d469e33840b2256c21b",
-              "categoryName": "All Exams"
-            },
-            "internalSection": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "section": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "topic": {
-              "_id": "6ad5fa94308a95d039c38715",
-              "topicName": "Hindi"
-            },
-            "subTopic": null,
-            "pdfCount": 1,
-            "videoPosition": 0,
-            "teacherLabel": null,
-            "locked": false,
+            "image": "https://appx-content-v2.classx.co.in/paid_course3/2025-05-12-0.15559288443916308.jpg",
+            "ytFlag": 0,
+            "folder_wise_course": 0,
+            "material_type": "VIDEO",
             "position": 0
           },
           {
-            "_id": "6ad5fa95308a95d039c38749",
-            "course": "6ad5fa95308a95d039c38735",
-            "priority": 19,
-            "isActive": true,
-            "addedAt": "2026-10-19T11:10:13.320Z",
-            "isCompleted": false,
-            "manualCompleted": false,
-            "isBlinking": false,
-            "isNew": false,
-            "courseClassId": "6ad5fa95308a95d039c38749",
-            "status": 1,
-            "startDate": "2026-09-22T06:30:00.000Z",
-            "endDate": "2026-09-22T18:29:59.999Z",
-            "isFree": true,
-            "isRevision": false,
-            "teacherId": null,
-            "isPaused": false,
-            "classPdf": [
-              {
-                "id": "6ad2067ea3d5e866aea7e2f4",
-                "_id": "6ad2067ea3d5e866aea7e2f4",
-                "title": "संधि (Practice Set 02)",
-                "status": 1,
-                "isFree": false,
-                "isDownloadable": true,
-                "teacherName": "Vidyagram Team",
-                "priority": 0,
-                "mainCategory": "6ace4d459e33840b2256c218",
-                "category": "6ace4d469e33840b2256c21b",
-                "section": "6ace4d469e33840b2256c21f",
-                "topic": null,
-                "createdAt": "2026-10-16T11:11:58.573Z",
-                "updatedAt": "2026-10-16T11:11:58.573Z",
-                "asset": {
-                  "state": "ready",
-                  "mimeType": "application/pdf",
-                  "sizeBytes": 2796428
-                }
-              }
-            ],
-            "classTest": [],
-            "classCreatedAt": "2026-10-13T23:52:02.161Z",
-            "classUpdatedAt": "2026-12-05T06:50:38.840Z",
-            "classId": "6acec4228752d955968be23f",
-            "title": "संधि (Practice Set 02)",
-            "teacherName": "Vidyagram Team",
-            "duration": 3147,
+            "classId": "375261",
+            "_id": "375261",
+            "title": "RRB ALP CBT 1 Maths Classes 2025 | Number System | ALP Maths Demo #02 |  RRB ALP Maths By Aakash Sir",
+            "teacherName": "14-05-2025 at 01:11 am",
+            "duration": 3079,
             "isLive": false,
-            "isYoutubeRedirect": false,
-            "isShort": false,
-            "isChat": false,
-            "isTopper": false,
-            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4454887-1790062250-8d1fb693c1.png",
-            "class_link": "",
-            "streamStatus": "ended",
-            "hasPlayback": true,
-            "link": "",
-            "viewCount": 14,
-            "uniqueViewCount": 10,
-            "mainCategory": {
-              "_id": "6ace4d459e33840b2256c218",
-              "mainCategoryName": "Vidyagram"
-            },
-            "category": {
-              "_id": "6ace4d469e33840b2256c21b",
-              "categoryName": "All Exams"
-            },
-            "internalSection": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "section": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "topic": {
-              "_id": "6ad5fa94308a95d039c38715",
-              "topicName": "Hindi"
-            },
-            "subTopic": null,
-            "pdfCount": 1,
-            "videoPosition": 0,
-            "teacherLabel": null,
-            "locked": false,
+            "image": "https://appx-content-v2.classx.co.in/paid_course3/2025-05-13-0.4106548138888223.jpg",
+            "ytFlag": 0,
+            "folder_wise_course": 0,
+            "material_type": "VIDEO",
             "position": 1
           },
           {
-            "_id": "6ad5fa95308a95d039c3874a",
-            "course": "6ad5fa95308a95d039c38735",
-            "priority": 20,
-            "isActive": true,
-            "addedAt": "2026-10-19T11:10:13.320Z",
-            "isCompleted": false,
-            "manualCompleted": false,
-            "isBlinking": false,
-            "isNew": false,
-            "courseClassId": "6ad5fa95308a95d039c3874a",
-            "status": 1,
-            "startDate": "2026-09-23T06:30:00.000Z",
-            "endDate": "2026-09-23T18:29:59.999Z",
-            "isFree": true,
-            "isRevision": false,
-            "teacherId": null,
-            "isPaused": false,
-            "classPdf": [
-              {
-                "id": "6ad20680a3d5e866aea7e2f7",
-                "_id": "6ad20680a3d5e866aea7e2f7",
-                "title": "संधि (Practice Set 03)",
-                "status": 1,
-                "isFree": false,
-                "isDownloadable": true,
-                "teacherName": "Vidyagram Team",
-                "priority": 0,
-                "mainCategory": "6ace4d459e33840b2256c218",
-                "category": "6ace4d469e33840b2256c21b",
-                "section": "6ace4d469e33840b2256c21f",
-                "topic": null,
-                "createdAt": "2026-10-16T11:12:00.706Z",
-                "updatedAt": "2026-10-16T11:12:00.706Z",
-                "asset": {
-                  "state": "ready",
-                  "mimeType": "application/pdf",
-                  "sizeBytes": 2967633
-                }
-              }
-            ],
-            "classTest": [],
-            "classCreatedAt": "2026-10-13T23:52:04.800Z",
-            "classUpdatedAt": "2026-12-05T04:18:09.034Z",
-            "classId": "6acec4248752d955968be246",
-            "title": "संधि (Practice Set 03)",
-            "teacherName": "Vidyagram Team",
-            "duration": 2554,
+            "classId": "375263",
+            "_id": "375263",
+            "title": "RRB ALP CBT 1 Maths Classes 2025 | Number System | ALP Maths Demo #03 |  RRB ALP Maths By Aakash Sir",
+            "teacherName": "14-05-2025 at 02:55 pm",
+            "duration": 3112,
             "isLive": false,
-            "isYoutubeRedirect": false,
-            "isShort": false,
-            "isChat": false,
-            "isTopper": false,
-            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4462971-1790149819-73b9bbd05d.png",
-            "class_link": "",
-            "streamStatus": "ended",
-            "hasPlayback": true,
-            "link": "",
-            "viewCount": 8,
-            "uniqueViewCount": 5,
-            "mainCategory": {
-              "_id": "6ace4d459e33840b2256c218",
-              "mainCategoryName": "Vidyagram"
-            },
-            "category": {
-              "_id": "6ace4d469e33840b2256c21b",
-              "categoryName": "All Exams"
-            },
-            "internalSection": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "section": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "topic": {
-              "_id": "6ad5fa94308a95d039c38715",
-              "topicName": "Hindi"
-            },
-            "subTopic": null,
-            "pdfCount": 1,
-            "videoPosition": 0,
-            "teacherLabel": null,
-            "locked": false,
+            "image": "https://appx-content-v2.classx.co.in/paid_course3/2025-05-14-0.6519083561139978.jpg",
+            "ytFlag": 0,
+            "folder_wise_course": 0,
+            "material_type": "VIDEO",
             "position": 2
           },
           {
-            "_id": "6ad5fa95308a95d039c3874b",
-            "course": "6ad5fa95308a95d039c38735",
-            "priority": 21,
-            "isActive": true,
-            "addedAt": "2026-10-19T11:10:13.320Z",
-            "isCompleted": false,
-            "manualCompleted": false,
-            "isBlinking": false,
-            "isNew": false,
-            "courseClassId": "6ad5fa95308a95d039c3874b",
-            "status": 1,
-            "startDate": "2026-09-24T06:30:00.000Z",
-            "endDate": "2026-09-24T18:29:59.999Z",
-            "isFree": false,
-            "isRevision": false,
-            "teacherId": null,
-            "isPaused": false,
-            "classPdf": [
-              {
-                "id": "6ad20682a3d5e866aea7e2fa",
-                "_id": "6ad20682a3d5e866aea7e2fa",
-                "title": "वर्तनी (Practice Set 04)",
-                "status": 1,
-                "isFree": false,
-                "isDownloadable": true,
-                "teacherName": "Vidyagram Team",
-                "priority": 0,
-                "mainCategory": "6ace4d459e33840b2256c218",
-                "category": "6ace4d469e33840b2256c21b",
-                "section": "6ace4d469e33840b2256c21f",
-                "topic": null,
-                "createdAt": "2026-10-16T11:12:02.510Z",
-                "updatedAt": "2026-10-16T11:12:02.510Z",
-                "asset": {
-                  "state": "ready",
-                  "mimeType": "application/pdf",
-                  "sizeBytes": 3977375
-                }
-              }
-            ],
-            "classTest": [],
-            "classCreatedAt": "2026-10-13T23:52:07.447Z",
-            "classUpdatedAt": "2026-12-05T04:18:26.489Z",
-            "classId": "6acec4278752d955968be24d",
-            "title": "वर्तनी (Practice Set 04)",
-            "teacherName": "Vidyagram Team",
-            "duration": 3023,
+            "classId": "375265",
+            "_id": "375265",
+            "title": "Maths By Aakash Sir || Number System #4",
+            "teacherName": "15-05-2025 at 10:00 am",
+            "duration": 3108,
             "isLive": false,
-            "isYoutubeRedirect": false,
-            "isShort": false,
-            "isChat": false,
-            "isTopper": false,
-            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4471165-1790235217-1473eefe43.png",
-            "class_link": "",
-            "streamStatus": "ended",
-            "hasPlayback": true,
-            "link": "",
-            "viewCount": 5,
-            "uniqueViewCount": 3,
-            "mainCategory": {
-              "_id": "6ace4d459e33840b2256c218",
-              "mainCategoryName": "Vidyagram"
-            },
-            "category": {
-              "_id": "6ace4d469e33840b2256c21b",
-              "categoryName": "All Exams"
-            },
-            "internalSection": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "section": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "topic": {
-              "_id": "6ad5fa94308a95d039c38715",
-              "topicName": "Hindi"
-            },
-            "subTopic": null,
-            "pdfCount": 1,
-            "videoPosition": 0,
-            "teacherLabel": null,
-            "locked": true,
+            "image": "https://appx-content-v2.classx.co.in/paid_course3/2025-05-14-0.7642690325495419.jpg",
+            "ytFlag": 0,
+            "folder_wise_course": 0,
+            "material_type": "VIDEO",
             "position": 3
           },
           {
-            "_id": "6ad5fa95308a95d039c3874c",
-            "course": "6ad5fa95308a95d039c38735",
-            "priority": 22,
-            "isActive": true,
-            "addedAt": "2026-10-19T11:10:13.320Z",
-            "isCompleted": false,
-            "manualCompleted": false,
-            "isBlinking": false,
-            "isNew": false,
-            "courseClassId": "6ad5fa95308a95d039c3874c",
-            "status": 1,
-            "startDate": "2026-09-25T06:30:00.000Z",
-            "endDate": "2026-09-25T18:29:59.999Z",
-            "isFree": false,
-            "isRevision": false,
-            "teacherId": null,
-            "isPaused": false,
-            "classPdf": [
-              {
-                "id": "6ad20684a3d5e866aea7e2fd",
-                "_id": "6ad20684a3d5e866aea7e2fd",
-                "title": "अनेक शब्दों के लिए एक शब्द (Practice Set 05)",
-                "status": 1,
-                "isFree": false,
-                "isDownloadable": true,
-                "teacherName": "Vidyagram Team",
-                "priority": 0,
-                "mainCategory": "6ace4d459e33840b2256c218",
-                "category": "6ace4d469e33840b2256c21b",
-                "section": "6ace4d469e33840b2256c21f",
-                "topic": null,
-                "createdAt": "2026-10-16T11:12:04.655Z",
-                "updatedAt": "2026-10-16T11:12:04.655Z",
-                "asset": {
-                  "state": "ready",
-                  "mimeType": "application/pdf",
-                  "sizeBytes": 6499572
-                }
-              }
-            ],
-            "classTest": [],
-            "classCreatedAt": "2026-10-13T23:52:10.073Z",
-            "classUpdatedAt": "2026-12-05T01:26:38.955Z",
-            "classId": "6acec42a8752d955968be254",
-            "title": "अनेक शब्दों के लिए एक शब्द (Practice Set 05)",
-            "teacherName": "Vidyagram Team",
-            "duration": 2950,
+            "classId": "375267",
+            "_id": "375267",
+            "title": "Maths By Aakash Sir || Number System #5",
+            "teacherName": "16-05-2025 at 10:00 am",
+            "duration": 3308,
             "isLive": false,
-            "isYoutubeRedirect": false,
-            "isShort": false,
-            "isChat": false,
-            "isTopper": false,
-            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4478906-1790321440-26c899815d.png",
-            "class_link": "",
-            "streamStatus": "ended",
-            "hasPlayback": true,
-            "link": "",
-            "viewCount": 2,
-            "uniqueViewCount": 2,
-            "mainCategory": {
-              "_id": "6ace4d459e33840b2256c218",
-              "mainCategoryName": "Vidyagram"
-            },
-            "category": {
-              "_id": "6ace4d469e33840b2256c21b",
-              "categoryName": "All Exams"
-            },
-            "internalSection": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "section": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "topic": {
-              "_id": "6ad5fa94308a95d039c38715",
-              "topicName": "Hindi"
-            },
-            "subTopic": null,
-            "pdfCount": 1,
-            "videoPosition": 0,
-            "teacherLabel": null,
-            "locked": true,
+            "image": "https://appx-content-v2.classx.co.in/subject/2025-05-15-0.19361031840880405.jpg",
+            "ytFlag": 0,
+            "folder_wise_course": 0,
+            "material_type": "VIDEO",
             "position": 4
           },
           {
-            "_id": "6ad5fa95308a95d039c3874d",
-            "course": "6ad5fa95308a95d039c38735",
-            "priority": 23,
-            "isActive": true,
-            "addedAt": "2026-10-19T11:10:13.320Z",
-            "isCompleted": false,
-            "manualCompleted": false,
-            "isBlinking": false,
-            "isNew": false,
-            "courseClassId": "6ad5fa95308a95d039c3874d",
-            "status": 1,
-            "startDate": "2026-09-26T12:30:00.000Z",
-            "endDate": "2026-09-26T18:29:59.999Z",
-            "isFree": false,
-            "isRevision": false,
-            "teacherId": null,
-            "isPaused": false,
-            "classPdf": [
-              {
-                "id": "6ad20686a3d5e866aea7e300",
-                "_id": "6ad20686a3d5e866aea7e300",
-                "title": "अनेक शब्दों के लिए एक शब्द (Practice Set 06)",
-                "status": 1,
-                "isFree": false,
-                "isDownloadable": true,
-                "teacherName": "Vidyagram Team",
-                "priority": 0,
-                "mainCategory": "6ace4d459e33840b2256c218",
-                "category": "6ace4d469e33840b2256c21b",
-                "section": "6ace4d469e33840b2256c21f",
-                "topic": null,
-                "createdAt": "2026-10-16T11:12:06.432Z",
-                "updatedAt": "2026-10-16T11:12:06.432Z",
-                "asset": {
-                  "state": "ready",
-                  "mimeType": "application/pdf",
-                  "sizeBytes": 6371242
-                }
-              }
-            ],
-            "classTest": [],
-            "classCreatedAt": "2026-10-13T23:52:12.809Z",
-            "classUpdatedAt": "2026-12-02T11:17:10.291Z",
-            "classId": "6acec42c8752d955968be25b",
-            "title": "अनेक शब्दों के लिए एक शब्द (Practice Set 06)",
-            "teacherName": "Vidyagram Team",
-            "duration": 1977,
+            "classId": "375270",
+            "_id": "375270",
+            "title": "Maths By Aakash Sir || Number System #6",
+            "teacherName": "20-05-2025 at 10:00 am",
+            "duration": 3227,
             "isLive": false,
-            "isYoutubeRedirect": false,
-            "isShort": false,
-            "isChat": false,
-            "isTopper": false,
-            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4487949-1790428739-258aad8324.png",
-            "class_link": "",
-            "streamStatus": "ended",
-            "hasPlayback": true,
-            "link": "",
-            "viewCount": 1,
-            "uniqueViewCount": 1,
-            "mainCategory": {
-              "_id": "6ace4d459e33840b2256c218",
-              "mainCategoryName": "Vidyagram"
-            },
-            "category": {
-              "_id": "6ace4d469e33840b2256c21b",
-              "categoryName": "All Exams"
-            },
-            "internalSection": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "section": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "topic": {
-              "_id": "6ad5fa94308a95d039c38715",
-              "topicName": "Hindi"
-            },
-            "subTopic": null,
-            "pdfCount": 1,
-            "videoPosition": 0,
-            "teacherLabel": null,
-            "locked": true,
+            "image": "https://appx-content-v2.classx.co.in/subject/2025-05-19-0.06361488457750941.jpg",
+            "ytFlag": 0,
+            "folder_wise_course": 0,
+            "material_type": "VIDEO",
             "position": 5
           },
           {
-            "_id": "6ad5fa95308a95d039c3874e",
-            "course": "6ad5fa95308a95d039c38735",
-            "priority": 24,
-            "isActive": true,
-            "addedAt": "2026-10-19T11:10:13.320Z",
-            "isCompleted": false,
-            "manualCompleted": false,
-            "isBlinking": false,
-            "isNew": false,
-            "courseClassId": "6ad5fa95308a95d039c3874e",
-            "status": 1,
-            "startDate": "2026-09-28T06:30:00.000Z",
-            "endDate": "2026-09-28T18:29:59.999Z",
-            "isFree": false,
-            "isRevision": false,
-            "teacherId": null,
-            "isPaused": false,
-            "classPdf": [
-              {
-                "id": "6ad20687a3d5e866aea7e303",
-                "_id": "6ad20687a3d5e866aea7e303",
-                "title": "श्रुति सम भिन्नार्थक (Practice Set 07)",
-                "status": 1,
-                "isFree": false,
-                "isDownloadable": true,
-                "teacherName": "Vidyagram Team",
-                "priority": 0,
-                "mainCategory": "6ace4d459e33840b2256c218",
-                "category": "6ace4d469e33840b2256c21b",
-                "section": "6ace4d469e33840b2256c21f",
-                "topic": null,
-                "createdAt": "2026-10-16T11:12:07.617Z",
-                "updatedAt": "2026-10-16T11:12:07.617Z",
-                "asset": {
-                  "state": "ready",
-                  "mimeType": "application/pdf",
-                  "sizeBytes": 2214172
-                }
-              }
-            ],
-            "classTest": [],
-            "classCreatedAt": "2026-10-13T23:52:14.044Z",
-            "classUpdatedAt": "2026-10-14T11:05:16.349Z",
-            "classId": "6acec42e8752d955968be262",
-            "title": "श्रुति सम भिन्नार्थक (Practice Set 07)",
-            "teacherName": "Vidyagram Team",
-            "duration": 2595,
+            "classId": "375272",
+            "_id": "375272",
+            "title": "Maths By Aakash Sir || Number System #7",
+            "teacherName": "21-05-2025 at 10:00 am",
+            "duration": 3195,
             "isLive": false,
-            "isYoutubeRedirect": false,
-            "isShort": false,
-            "isChat": false,
-            "isTopper": false,
-            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4494516-1790580104-f540e78219.png",
-            "class_link": "",
-            "streamStatus": "ended",
-            "hasPlayback": true,
-            "link": "",
-            "viewCount": 0,
-            "uniqueViewCount": 0,
-            "mainCategory": {
-              "_id": "6ace4d459e33840b2256c218",
-              "mainCategoryName": "Vidyagram"
-            },
-            "category": {
-              "_id": "6ace4d469e33840b2256c21b",
-              "categoryName": "All Exams"
-            },
-            "internalSection": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "section": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "topic": {
-              "_id": "6ad5fa94308a95d039c38715",
-              "topicName": "Hindi"
-            },
-            "subTopic": null,
-            "pdfCount": 1,
-            "videoPosition": 0,
-            "teacherLabel": null,
-            "locked": true,
+            "image": "https://appx-content-v2.classx.co.in/subject/2025-05-20-0.7467247293479541.jpg",
+            "ytFlag": 0,
+            "folder_wise_course": 0,
+            "material_type": "VIDEO",
             "position": 6
           },
           {
-            "_id": "6ad5fa95308a95d039c3874f",
-            "course": "6ad5fa95308a95d039c38735",
-            "priority": 25,
-            "isActive": true,
-            "addedAt": "2026-10-19T11:10:13.320Z",
-            "isCompleted": false,
-            "manualCompleted": false,
-            "isBlinking": false,
-            "isNew": false,
-            "courseClassId": "6ad5fa95308a95d039c3874f",
-            "status": 1,
-            "startDate": "2026-09-29T06:30:00.000Z",
-            "endDate": "2026-09-29T18:29:59.999Z",
-            "isFree": false,
-            "isRevision": false,
-            "teacherId": null,
-            "isPaused": false,
-            "classPdf": [
-              {
-                "id": "6ad2068aa3d5e866aea7e306",
-                "_id": "6ad2068aa3d5e866aea7e306",
-                "title": "पर्यायवाची (Practice set 08)",
-                "status": 1,
-                "isFree": false,
-                "isDownloadable": true,
-                "teacherName": "Vidyagram Team",
-                "priority": 0,
-                "mainCategory": "6ace4d459e33840b2256c218",
-                "category": "6ace4d469e33840b2256c21b",
-                "section": "6ace4d469e33840b2256c21f",
-                "topic": null,
-                "createdAt": "2026-10-16T11:12:10.225Z",
-                "updatedAt": "2026-10-16T11:12:10.225Z",
-                "asset": {
-                  "state": "ready",
-                  "mimeType": "application/pdf",
-                  "sizeBytes": 3055185
-                }
-              }
-            ],
-            "classTest": [],
-            "classCreatedAt": "2026-10-13T23:52:16.818Z",
-            "classUpdatedAt": "2026-10-14T11:05:17.044Z",
-            "classId": "6acec4308752d955968be269",
-            "title": "पर्यायवाची (Practice set 08)",
-            "teacherName": "Vidyagram Team",
-            "duration": 2771,
+            "classId": "375274",
+            "_id": "375274",
+            "title": "Maths By Aakash Sir || Number System #8",
+            "teacherName": "22-05-2025 at 10:00 am",
+            "duration": 2860,
             "isLive": false,
-            "isYoutubeRedirect": false,
-            "isShort": false,
-            "isChat": false,
-            "isTopper": false,
-            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4502054-1790667043-1a5f560de5.png",
-            "class_link": "",
-            "streamStatus": "ended",
-            "hasPlayback": true,
-            "link": "",
-            "viewCount": 0,
-            "uniqueViewCount": 0,
-            "mainCategory": {
-              "_id": "6ace4d459e33840b2256c218",
-              "mainCategoryName": "Vidyagram"
-            },
-            "category": {
-              "_id": "6ace4d469e33840b2256c21b",
-              "categoryName": "All Exams"
-            },
-            "internalSection": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "section": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "topic": {
-              "_id": "6ad5fa94308a95d039c38715",
-              "topicName": "Hindi"
-            },
-            "subTopic": null,
-            "pdfCount": 1,
-            "videoPosition": 0,
-            "teacherLabel": null,
-            "locked": true,
+            "image": "https://appx-content-v2.classx.co.in/subject/2025-05-21-0.6902354840096513.jpg",
+            "ytFlag": 0,
+            "folder_wise_course": 0,
+            "material_type": "VIDEO",
             "position": 7
           },
           {
-            "_id": "6ad5fa95308a95d039c38750",
-            "course": "6ad5fa95308a95d039c38735",
-            "priority": 26,
-            "isActive": true,
-            "addedAt": "2026-10-19T11:10:13.320Z",
-            "isCompleted": false,
-            "manualCompleted": false,
-            "isBlinking": false,
-            "isNew": false,
-            "courseClassId": "6ad5fa95308a95d039c38750",
-            "status": 1,
-            "startDate": "2026-09-30T06:30:00.000Z",
-            "endDate": "2026-09-30T18:29:59.999Z",
-            "isFree": false,
-            "isRevision": false,
-            "teacherId": null,
-            "isPaused": false,
-            "classPdf": [
-              {
-                "id": "6ad2068ba3d5e866aea7e309",
-                "_id": "6ad2068ba3d5e866aea7e309",
-                "title": "रचना एवं रचनाकार (Practice set 09)",
-                "status": 1,
-                "isFree": false,
-                "isDownloadable": true,
-                "teacherName": "Vidyagram Team",
-                "priority": 0,
-                "mainCategory": "6ace4d459e33840b2256c218",
-                "category": "6ace4d469e33840b2256c21b",
-                "section": "6ace4d469e33840b2256c21f",
-                "topic": null,
-                "createdAt": "2026-10-16T11:12:11.298Z",
-                "updatedAt": "2026-10-16T11:12:11.298Z",
-                "asset": {
-                  "state": "ready",
-                  "mimeType": "application/pdf",
-                  "sizeBytes": 1665206
-                }
-              }
-            ],
-            "classTest": [],
-            "classCreatedAt": "2026-10-13T23:52:18.122Z",
-            "classUpdatedAt": "2026-12-03T09:26:24.118Z",
-            "classId": "6acec4328752d955968be270",
-            "title": "रचना एवं रचनाकार (Practice set 09)",
-            "teacherName": "Vidyagram Team",
-            "duration": 1732,
+            "classId": "375277",
+            "_id": "375277",
+            "title": "Maths By Aakash Sir || Number System #9",
+            "teacherName": "23-05-2025 at 10:00 am",
+            "duration": 3066,
             "isLive": false,
-            "isYoutubeRedirect": false,
-            "isShort": false,
-            "isChat": false,
-            "isTopper": false,
-            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4509925-1790752193.png",
-            "class_link": "",
-            "streamStatus": "ended",
-            "hasPlayback": true,
-            "link": "",
-            "viewCount": 4,
-            "uniqueViewCount": 3,
-            "mainCategory": {
-              "_id": "6ace4d459e33840b2256c218",
-              "mainCategoryName": "Vidyagram"
-            },
-            "category": {
-              "_id": "6ace4d469e33840b2256c21b",
-              "categoryName": "All Exams"
-            },
-            "internalSection": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "section": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "topic": {
-              "_id": "6ad5fa94308a95d039c38715",
-              "topicName": "Hindi"
-            },
-            "subTopic": null,
-            "pdfCount": 1,
-            "videoPosition": 0,
-            "teacherLabel": null,
-            "locked": true,
+            "image": "https://appx-content-v2.classx.co.in/subject/2025-05-22-0.5403296823509477.jpg",
+            "ytFlag": 0,
+            "folder_wise_course": 0,
+            "material_type": "VIDEO",
             "position": 8
           },
           {
-            "_id": "6ad5fa95308a95d039c38751",
-            "course": "6ad5fa95308a95d039c38735",
-            "priority": 27,
-            "isActive": true,
-            "addedAt": "2026-10-19T11:10:13.320Z",
-            "isCompleted": false,
-            "manualCompleted": false,
-            "isBlinking": false,
-            "isNew": false,
-            "courseClassId": "6ad5fa95308a95d039c38751",
-            "status": 1,
-            "startDate": "2026-10-02T06:30:00.000Z",
-            "endDate": "2026-10-02T18:29:59.999Z",
-            "isFree": false,
-            "isRevision": false,
-            "teacherId": null,
-            "isPaused": false,
-            "classPdf": [
-              {
-                "id": "6ad2068ea3d5e866aea7e30c",
-                "_id": "6ad2068ea3d5e866aea7e30c",
-                "title": "रचना एवं रचनाकार (Practice set 10)",
-                "status": 1,
-                "isFree": false,
-                "isDownloadable": true,
-                "teacherName": "Vidyagram Team",
-                "priority": 0,
-                "mainCategory": "6ace4d459e33840b2256c218",
-                "category": "6ace4d469e33840b2256c21b",
-                "section": "6ace4d469e33840b2256c21f",
-                "topic": null,
-                "createdAt": "2026-10-16T11:12:14.043Z",
-                "updatedAt": "2026-10-16T11:12:14.043Z",
-                "asset": {
-                  "state": "ready",
-                  "mimeType": "application/pdf",
-                  "sizeBytes": 5449759
-                }
-              }
-            ],
-            "classTest": [],
-            "classCreatedAt": "2026-10-13T23:52:19.255Z",
-            "classUpdatedAt": "2026-12-02T12:26:31.644Z",
-            "classId": "6acec4338752d955968be277",
-            "title": "रचना एवं रचनाकार (Practice set 10)",
-            "teacherName": "Vidyagram Team",
-            "duration": 2075,
+            "classId": "375278",
+            "_id": "375278",
+            "title": "Maths By Aakash Sir || Number System #10",
+            "teacherName": "26-05-2025 at 10:00 am",
+            "duration": 3142,
             "isLive": false,
-            "isYoutubeRedirect": false,
-            "isShort": false,
-            "isChat": false,
-            "isTopper": false,
-            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4525030-1790925525.png",
-            "class_link": "",
-            "streamStatus": "ended",
-            "hasPlayback": true,
-            "link": "",
-            "viewCount": 2,
-            "uniqueViewCount": 2,
-            "mainCategory": {
-              "_id": "6ace4d459e33840b2256c218",
-              "mainCategoryName": "Vidyagram"
-            },
-            "category": {
-              "_id": "6ace4d469e33840b2256c21b",
-              "categoryName": "All Exams"
-            },
-            "internalSection": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "section": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "topic": {
-              "_id": "6ad5fa94308a95d039c38715",
-              "topicName": "Hindi"
-            },
-            "subTopic": null,
-            "pdfCount": 1,
-            "videoPosition": 0,
-            "teacherLabel": null,
-            "locked": true,
+            "image": "https://appx-content-v2.classx.co.in/subject/2025-05-25-0.2482051133318065.jpg",
+            "ytFlag": 0,
+            "folder_wise_course": 0,
+            "material_type": "VIDEO",
             "position": 9
           },
           {
-            "_id": "6ad5fa95308a95d039c38752",
-            "course": "6ad5fa95308a95d039c38735",
-            "priority": 28,
-            "isActive": true,
-            "addedAt": "2026-10-19T11:10:13.320Z",
-            "isCompleted": false,
-            "manualCompleted": false,
-            "isBlinking": false,
-            "isNew": false,
-            "courseClassId": "6ad5fa95308a95d039c38752",
-            "status": 1,
-            "startDate": "2026-10-05T06:30:00.000Z",
-            "endDate": "2026-10-05T18:29:59.999Z",
-            "isFree": false,
-            "isRevision": false,
-            "teacherId": null,
-            "isPaused": false,
-            "classPdf": [
-              {
-                "id": "6ad2068fa3d5e866aea7e30f",
-                "_id": "6ad2068fa3d5e866aea7e30f",
-                "title": "गद्यांश (Practice set 11)",
-                "status": 1,
-                "isFree": false,
-                "isDownloadable": true,
-                "teacherName": "Vidyagram Team",
-                "priority": 0,
-                "mainCategory": "6ace4d459e33840b2256c218",
-                "category": "6ace4d469e33840b2256c21b",
-                "section": "6ace4d469e33840b2256c21f",
-                "topic": null,
-                "createdAt": "2026-10-16T11:12:15.907Z",
-                "updatedAt": "2026-10-16T11:12:15.907Z",
-                "asset": {
-                  "state": "ready",
-                  "mimeType": "application/pdf",
-                  "sizeBytes": 9262500
-                }
-              }
-            ],
-            "classTest": [],
-            "classCreatedAt": "2026-10-13T23:52:20.348Z",
-            "classUpdatedAt": "2026-12-02T12:26:34.157Z",
-            "classId": "6acec4348752d955968be27e",
-            "title": "गद्यांश (Practice set 11)",
-            "teacherName": "Vidyagram Team",
-            "duration": 1815,
+            "classId": "375280",
+            "_id": "375280",
+            "title": "Maths By Aakash Sir || Number System #11",
+            "teacherName": "27-05-2025 at 10:00 am",
+            "duration": 3147,
             "isLive": false,
-            "isYoutubeRedirect": false,
-            "isShort": false,
-            "isChat": false,
-            "isTopper": false,
-            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4541169-1791184549.png",
-            "class_link": "",
-            "streamStatus": "ended",
-            "hasPlayback": true,
-            "link": "",
-            "viewCount": 1,
-            "uniqueViewCount": 1,
-            "mainCategory": {
-              "_id": "6ace4d459e33840b2256c218",
-              "mainCategoryName": "Vidyagram"
-            },
-            "category": {
-              "_id": "6ace4d469e33840b2256c21b",
-              "categoryName": "All Exams"
-            },
-            "internalSection": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "section": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "topic": {
-              "_id": "6ad5fa94308a95d039c38715",
-              "topicName": "Hindi"
-            },
-            "subTopic": null,
-            "pdfCount": 1,
-            "videoPosition": 0,
-            "teacherLabel": null,
-            "locked": true,
+            "image": "https://appx-content-v2.classx.co.in/paid_course3/2025-05-26-0.803075234497922.jpg",
+            "ytFlag": 0,
+            "folder_wise_course": 0,
+            "material_type": "VIDEO",
             "position": 10
           },
           {
-            "_id": "6ad5fa95308a95d039c38753",
-            "course": "6ad5fa95308a95d039c38735",
-            "priority": 29,
-            "isActive": true,
-            "addedAt": "2026-10-19T11:10:13.320Z",
-            "isCompleted": false,
-            "manualCompleted": false,
-            "isBlinking": false,
-            "isNew": false,
-            "courseClassId": "6ad5fa95308a95d039c38753",
-            "status": 1,
-            "startDate": "2026-10-08T06:30:00.000Z",
-            "endDate": "2026-10-08T18:29:59.999Z",
-            "isFree": false,
-            "isRevision": false,
-            "teacherId": null,
-            "isPaused": false,
-            "classPdf": [
-              {
-                "id": "6ad20691a3d5e866aea7e312",
-                "_id": "6ad20691a3d5e866aea7e312",
-                "title": "सभी टॉपिक का निचोड़",
-                "status": 1,
-                "isFree": false,
-                "isDownloadable": true,
-                "teacherName": "Vidyagram Team",
-                "priority": 0,
-                "mainCategory": "6ace4d459e33840b2256c218",
-                "category": "6ace4d469e33840b2256c21b",
-                "section": "6ace4d469e33840b2256c21f",
-                "topic": null,
-                "createdAt": "2026-10-16T11:12:17.694Z",
-                "updatedAt": "2026-10-16T11:12:17.694Z",
-                "asset": {
-                  "state": "ready",
-                  "mimeType": "application/pdf",
-                  "sizeBytes": 6867511
-                }
-              }
-            ],
-            "classTest": [],
-            "classCreatedAt": "2026-10-13T23:52:21.497Z",
-            "classUpdatedAt": "2026-11-30T07:52:52.704Z",
-            "classId": "6acec4358752d955968be285",
-            "title": "सभी टॉपिक का निचोड़",
-            "teacherName": "Vidyagram Team",
-            "duration": 1680,
+            "classId": "375282",
+            "_id": "375282",
+            "title": "Maths By Aakash Sir || Number System #12",
+            "teacherName": "28-05-2025 at 10:00 am",
+            "duration": 3381,
             "isLive": false,
-            "isYoutubeRedirect": false,
-            "isShort": false,
-            "isChat": false,
-            "isTopper": false,
-            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4564321-1791443572.png",
-            "class_link": "",
-            "streamStatus": "ended",
-            "hasPlayback": true,
-            "link": "",
-            "viewCount": 1,
-            "uniqueViewCount": 1,
-            "mainCategory": {
-              "_id": "6ace4d459e33840b2256c218",
-              "mainCategoryName": "Vidyagram"
-            },
-            "category": {
-              "_id": "6ace4d469e33840b2256c21b",
-              "categoryName": "All Exams"
-            },
-            "internalSection": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "section": {
-              "_id": "6ad5fa94308a95d039c3870c",
-              "sectionName": "Upsssc PET Crash"
-            },
-            "topic": {
-              "_id": "6ad5fa94308a95d039c38715",
-              "topicName": "Hindi"
-            },
-            "subTopic": null,
-            "pdfCount": 1,
-            "videoPosition": 0,
-            "teacherLabel": null,
-            "locked": true,
+            "image": "https://appx-content-v2.classx.co.in/paid_course3/2025-05-27-0.08149120482983307.jpg",
+            "ytFlag": 0,
+            "folder_wise_course": 0,
+            "material_type": "VIDEO",
             "position": 11
+          },
+          {
+            "classId": "375284",
+            "_id": "375284",
+            "title": "Maths By Aakash Sir || Number System #13",
+            "teacherName": "29-05-2025 at 10:00 am",
+            "duration": 3179,
+            "isLive": false,
+            "image": "https://appx-content-v2.classx.co.in/subject/2025-05-28-0.8765522610693025.jpg",
+            "ytFlag": 0,
+            "folder_wise_course": 0,
+            "material_type": "VIDEO",
+            "position": 12
+          },
+          {
+            "classId": "375286",
+            "_id": "375286",
+            "title": "Maths By Aakash Sir || Number System #14",
+            "teacherName": "30-05-2025 at 10:00 am",
+            "duration": 3180,
+            "isLive": false,
+            "image": "https://appx-content-v2.classx.co.in/paid_course3/2025-05-29-0.5255059574458603.jpg",
+            "ytFlag": 0,
+            "folder_wise_course": 0,
+            "material_type": "VIDEO",
+            "position": 13
+          },
+          {
+            "classId": "375287",
+            "_id": "375287",
+            "title": "Maths By Aakash Sir || Number System #15",
+            "teacherName": "02-06-2025 at 10:00 am",
+            "duration": 3207,
+            "isLive": false,
+            "image": "https://appx-content-v2.classx.co.in/paid_course3/2025-06-01-0.8206153888763996.jpg",
+            "ytFlag": 0,
+            "folder_wise_course": 0,
+            "material_type": "VIDEO",
+            "position": 14
+          },
+          {
+            "classId": "375289",
+            "_id": "375289",
+            "title": "Maths By Aakash Sir || Number System #16",
+            "teacherName": "03-06-2025 at 10:00 am",
+            "duration": 2880,
+            "isLive": false,
+            "image": "https://appx-content-v2.classx.co.in/subject/2025-06-02-0.7773317142737115.jpg",
+            "ytFlag": 0,
+            "folder_wise_course": 0,
+            "material_type": "VIDEO",
+            "position": 15
+          },
+          {
+            "classId": "375292",
+            "_id": "375292",
+            "title": "Maths By Aakash Sir || Number System #17",
+            "teacherName": "04-06-2025 at 10:00 am",
+            "duration": 3273,
+            "isLive": false,
+            "image": "",
+            "ytFlag": 0,
+            "folder_wise_course": 0,
+            "material_type": "VIDEO",
+            "position": 16
+          },
+          {
+            "classId": "375293",
+            "_id": "375293",
+            "title": "Maths By Aakash Sir || Number System #18",
+            "teacherName": "05-06-2025 at 10:00 am",
+            "duration": 2860,
+            "isLive": false,
+            "image": "https://appx-content-v2.classx.co.in/paid_course3/2025-06-04-0.022763031188641425.jpg",
+            "ytFlag": 0,
+            "folder_wise_course": 0,
+            "material_type": "VIDEO",
+            "position": 17
           }
         ],
         "pdfs": []
       }
     },
-    "6ad5f95b308a95d039c2c960::[]": {
+    "861::[]": {
       "state": 200,
-      "msg": "Folder retrieved successfully",
       "data": {
         "path": [],
         "folders": [
           {
-            "name": "MATHEMATICS",
-            "videos": 428,
-            "pdfs": 174,
-            "locked": true,
-            "position": 0,
-            "image": "https://hranker-server-v2.b-cdn.net/781/course-outline/1429f59aa01238a7481bef010a1ea730.jpeg"
+            "id": "2673",
+            "name": "Hindi (कुशलता बैच)",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-03-06-0_8206714967440977.jpeg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "2675",
+            "name": "Polity (कुशलता बैच)",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-03-06-0_6205018251328335.jpeg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "2677",
+            "name": "CDP (कुशलता बैच)",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-03-06-0_6435301758809737.jpeg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "2678",
+            "name": "Maths (कुशलता बैच)",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-03-06-0_6296406932754276.jpeg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "2679",
+            "name": "English (कुशलता बैच)",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-03-06-0_9776066121774014.jpeg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "2680",
+            "name": "Sanskrit (कुशलता बैच)",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-03-06-0_9465999446690782.jpeg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "2681",
+            "name": "Evs (कुशलता बैच)",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-03-06-0_9522717254306848.jpeg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "3047",
+            "name": "संस्कृत बुनियाद बैच (V)",
+            "image": "https://appx-content-v2.classx.co.in/subject/2026-05-25-0_3885358285496464.jpeg",
+            "videos": 0,
+            "pdfs": 0,
+            "position": 0
           }
         ],
         "classes": [],
         "pdfs": []
+      }
+    },
+    "850::[\"Maths (तेजस बैच)\",\"Worksheet\"]": {
+      "state": 200,
+      "data": {
+        "path": [
+          "Maths (तेजस बैच)",
+          "Worksheet"
+        ],
+        "sid": "1596",
+        "tid": "16710",
+        "folders": [],
+        "classes": [],
+        "pdfs": [
+          {
+            "id": "375315",
+            "title": "Number System",
+            "teacher": "2025-06-20 01:44",
+            "ytflag": 0,
+            "folder_wise_course": 0,
+            "position": 0
+          },
+          {
+            "id": "375333",
+            "title": "LCM and HCF",
+            "teacher": "2025-07-03 01:21",
+            "ytflag": 0,
+            "folder_wise_course": 0,
+            "position": 1
+          },
+          {
+            "id": "375352",
+            "title": "Average",
+            "teacher": "2025-07-15 10:20",
+            "ytflag": 0,
+            "folder_wise_course": 0,
+            "position": 2
+          },
+          {
+            "id": "375365",
+            "title": "Simplification",
+            "teacher": "2025-07-24 08:04",
+            "ytflag": 0,
+            "folder_wise_course": 0,
+            "position": 3
+          },
+          {
+            "id": "375386",
+            "title": "Time & Work (समय और कार्य )",
+            "teacher": "2025-08-11 02:31",
+            "ytflag": 0,
+            "folder_wise_course": 0,
+            "position": 4
+          },
+          {
+            "id": "375387",
+            "title": "पाइप और टंकी",
+            "teacher": "2025-08-11 02:31",
+            "ytflag": 0,
+            "folder_wise_course": 0,
+            "position": 5
+          },
+          {
+            "id": "375397",
+            "title": "Percentage",
+            "teacher": "2025-08-21 01:25",
+            "ytflag": 0,
+            "folder_wise_course": 0,
+            "position": 6
+          },
+          {
+            "id": "375414",
+            "title": "Profit & Loss (लाभ और हानि)",
+            "teacher": "2025-09-12 03:10",
+            "ytflag": 0,
+            "folder_wise_course": 0,
+            "position": 7
+          },
+          {
+            "id": "375464",
+            "title": "Discount",
+            "teacher": "2025-12-02 08:26",
+            "ytflag": 0,
+            "folder_wise_course": 0,
+            "position": 8
+          },
+          {
+            "id": "375466",
+            "title": "Simple Interest",
+            "teacher": "2025-12-03 00:33:43",
+            "ytflag": 0,
+            "folder_wise_course": 0,
+            "position": 9
+          }
+        ]
       }
     }
   },
@@ -1143,6 +773,8 @@
   "keys": {
     "activeDeviceId": "",
     "verifiedKeys": {},
-    "verifiedDevices": {}
+    "verifiedDevices": {},
+    "rwaToken": "",
+    "rwaUserId": ""
   }
 }
