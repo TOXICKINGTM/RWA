@@ -19,6 +19,7 @@ const RWA_BATCHES_URL =
   process.env.RWA_BATCHES_URL ||
   process.env.VD_BATCHES_URL ||
   'https://lbhub8978.github.io/batches/rwa.json';
+const RWA_PROD_API = 'https://api-prod.rojgarwithankit.co.in/api/v1/digital-courses/paid-courses';
 const LB_BACKENDS = (
   process.env.LB_BACKEND_URLS ||
   'https://lb-backend-ef81fa5a5e0c.herokuapp.com,https://lbhubackend.vercel.app'
@@ -177,9 +178,18 @@ const isHttpUrl = (v) => typeof v === 'string' && /^https?:\/\//i.test(v.trim())
 
 function hasPlayableMedia(item) {
   if (!item || typeof item !== 'object') return false;
+  const videoField =
+    item.video && typeof item.video === 'object'
+      ? item.video.url
+      : typeof item.video === 'string'
+        ? item.video
+        : '';
   const strFields = [
     item.download_link,
+    videoField,
     item.url,
+    item.file_url,
+    item.fileUrl,
     item.video_url,
     item.videoUrl,
     item.video_player_url,
@@ -196,6 +206,7 @@ function hasPlayableMedia(item) {
     item.file_link,
     item.link,
     item.pdf_link,
+    item.pdf_link2,
     item.pdfUrl,
     item.pdf_url,
   ];
@@ -232,6 +243,7 @@ function hasPlayableMedia(item) {
     if (Object.values(item.download_links).some(isHttpUrl)) return true;
   }
   if (Array.isArray(item.class_pdfs) && item.class_pdfs.some((p) => p && isHttpUrl(p.url))) return true;
+  if (Array.isArray(item.pdfs) && item.pdfs.some((p) => isHttpUrl(typeof p === 'string' ? p : p?.url))) return true;
   return false;
 }
 
@@ -267,14 +279,25 @@ function isUrlSignedOrExpired(rawUrl, savedAtIso) {
 function isSavedMediaStale(item) {
   if (!item || typeof item !== 'object') return false;
   const savedAt = item.savedAt || '';
+  const videoField =
+    item.video && typeof item.video === 'object'
+      ? item.video.url
+      : typeof item.video === 'string'
+        ? item.video
+        : '';
   const urls = [
     item.download_link,
+    videoField,
     item.url,
+    item.file_url,
+    item.fileUrl,
     item.video_url,
     item.videoUrl,
     item.video_player_url,
     item.hls_url,
     item.stream_url,
+    item.pdf_link,
+    item.pdf_link2,
   ];
   if (Array.isArray(item.download_links)) {
     for (const d of item.download_links) {
@@ -283,6 +306,11 @@ function isSavedMediaStale(item) {
   } else if (item.download_links && typeof item.download_links === 'object') {
     urls.push(...Object.values(item.download_links));
   }
+  if (Array.isArray(item.pdfs)) {
+    for (const p of item.pdfs) {
+      urls.push(typeof p === 'string' ? p : p?.url);
+    }
+  }
   return urls.some((u) => isUrlSignedOrExpired(u, savedAt));
 }
 
@@ -290,6 +318,7 @@ function extractPdfUrl(item) {
   if (!item || typeof item !== 'object') return '';
   const candidates = [
     item.pdf_link,
+    item.pdf_link2,
     item.pdfUrl,
     item.pdf_url,
     item.file_url,
@@ -301,6 +330,16 @@ function extractPdfUrl(item) {
     item.file_link,
     item.url,
   ];
+  if (Array.isArray(item.pdfs)) {
+    for (const p of item.pdfs) {
+      candidates.push(typeof p === 'string' ? p : p?.url);
+    }
+  }
+  if (Array.isArray(item.class_pdfs)) {
+    for (const p of item.class_pdfs) {
+      candidates.push(typeof p === 'string' ? p : p?.url);
+    }
+  }
   for (const cand of candidates) {
     if (isHttpUrl(cand)) return cand.trim();
   }
@@ -732,14 +771,17 @@ app.get(['/api/batches', '/api/vd/batches', '/api/rwa/batches'], async (req, res
     }));
 
     let rawBatches = !force ? readBatchesFile() : null;
-    if (!rawBatches) {
+    const isBatchesStale =
+      !rawBatches ||
+      (batchesFileState.mtimeMs > 0 && Date.now() - batchesFileState.mtimeMs > 6 * 60 * 60 * 1000);
+    if (force || isBatchesStale) {
       const resp = await fetchJsonWithTimeout(RWA_BATCHES_URL, {
         headers: { Accept: 'application/json' },
-      });
-      if (resp.ok && Array.isArray(resp.json)) {
+      }).catch(() => null);
+      if (resp?.ok && Array.isArray(resp.json) && resp.json.length) {
         rawBatches = resp.json;
         saveBatchesFile(rawBatches);
-      } else {
+      } else if (!rawBatches) {
         rawBatches = readBatchesFile() || [];
       }
     }
@@ -804,6 +846,46 @@ function findRwaLectureMeta(library, courseId, itemId) {
   return null;
 }
 
+async function fetchRwaProdPaginated(pathSuffix, rwaAuth = null) {
+  const items = [];
+  const seen = new Set();
+  let cursor = null;
+  let lastResp = null;
+  const rawTok = String(rwaAuth?.token || '').replace(/^Bearer\s+/i, '').trim();
+
+  for (let page = 0; page < 20; page++) {
+    const qs = new URLSearchParams({ limit: '50' });
+    if (cursor) qs.set('cursor', String(cursor));
+    const url = `${RWA_PROD_API}${pathSuffix}?${qs.toString()}`;
+    let resp = await fetchJsonWithTimeout(url, { headers: { Accept: 'application/json' } }, 15000);
+    if ((!resp.ok || resp.json?.error) && rawTok) {
+      resp = await fetchJsonWithTimeout(
+        url,
+        { headers: { Accept: 'application/json', Authorization: `Bearer ${rawTok}` } },
+        15000
+      );
+    }
+    lastResp = resp;
+    if (!resp.ok || !resp.json || resp.json.error) {
+      return { ok: false, resp, items };
+    }
+    const pageItems = Array.isArray(resp.json.items)
+      ? resp.json.items
+      : Array.isArray(resp.json.data)
+        ? resp.json.data
+        : [];
+    for (const it of pageItems) {
+      const id = String(it?.id ?? it?.subjectid ?? it?.topicid ?? it?.lectureid ?? '').trim();
+      if (id && seen.has(id)) continue;
+      if (id) seen.add(id);
+      items.push(it);
+    }
+    cursor = resp.json.nextCursor || null;
+    if (!cursor || !pageItems.length) break;
+  }
+  return { ok: true, resp: lastResp, items };
+}
+
 // 2. RWA Subjects / Topics / Lectures (checks saved data/library.json first, saves on load)
 app.get(['/api/vd', '/api/rwa/folder'], requireAccessToken, requireSecSession, async (req, res) => {
   try {
@@ -839,9 +921,13 @@ app.get(['/api/vd', '/api/rwa/folder'], requireAccessToken, requireSecSession, a
     }
 
     const buildErrorNode = (resp, fallbackMsg) => {
-      const errMsg = getDecryptedMsg(resp?.parsed || resp?.json) || fallbackMsg;
+      const errObj = resp?.json?.error && typeof resp.json.error === 'object' ? resp.json.error : null;
+      const errMsg =
+        errObj?.message ||
+        getDecryptedMsg(resp?.parsed || resp?.json) ||
+        fallbackMsg;
       const errStatus = Number(resp?.parsed?.status ?? resp?.parsed?.state ?? resp?.status ?? 502);
-      const needsRwaLogin = isTokenErrorMessage(errMsg);
+      const needsRwaLogin = isTokenErrorMessage(errMsg) || errObj?.code === 'COURSE_OWNERS_ONLY';
       return {
         _errorStatus: errStatus >= 400 ? errStatus : (needsRwaLogin ? 401 : 502),
         _errorJson: {
@@ -855,26 +941,44 @@ app.get(['/api/vd', '/api/rwa/folder'], requireAccessToken, requireSecSession, a
     const loadSubjectsNode = async (forceSubj = false) => {
       const rootKey = `${courseId}::[]`;
       if (!forceSubj && library.folders[rootKey]) return library.folders[rootKey];
-      const qsSubj = `courseid=${encodeURIComponent(courseId)}&start=-1`;
-      const resp = await fetchRwaJson(
-        `/api/rwa/allsubjectfrmlivecourseclass?${qsSubj}`,
-        deviceId,
-        library,
-        rwaAuth,
-        `/get/allsubjectfrmlivecourseclass?${qsSubj}`
-      );
-      if (resp.status === 511) return { _status: 511 };
-      if (!isRwaPayloadOk(resp)) {
-        return library.folders[rootKey] || buildErrorNode(resp, 'Failed to load subjects');
+
+      // Primary: new RWA digital-courses API
+      let rawList = null;
+      let prodErrResp = null;
+      try {
+        const prod = await fetchRwaProdPaginated(`/${encodeURIComponent(courseId)}/subjects`, rwaAuth);
+        if (prod.ok) {
+          rawList = prod.items;
+        } else {
+          prodErrResp = prod.resp;
+        }
+      } catch {}
+
+      // Fallback: legacy TeachX backend if new API failed
+      if (!rawList) {
+        const qsSubj = `courseid=${encodeURIComponent(courseId)}&start=-1`;
+        const resp = await fetchRwaJson(
+          `/api/rwa/allsubjectfrmlivecourseclass?${qsSubj}`,
+          deviceId,
+          library,
+          rwaAuth,
+          `/get/allsubjectfrmlivecourseclass?${qsSubj}`
+        );
+        if (resp.status === 511) return { _status: 511 };
+        if (isRwaPayloadOk(resp)) {
+          rawList = Array.isArray(resp.parsed.data) ? resp.parsed.data : [];
+        } else {
+          return library.folders[rootKey] || buildErrorNode(prodErrResp || resp, 'Failed to load subjects');
+        }
       }
-      const rawList = Array.isArray(resp.parsed.data) ? resp.parsed.data : [];
+
       const folders = rawList.map((s, idx) => ({
-        id: String(s.subjectid ?? s.id ?? '').trim(),
-        name: String(s.subject_name || s.course_name || s.title || s.name || 'Untitled Subject').trim(),
-        image: isHttpUrl(s.subject_logo || s.subjectLogo || s.thumbnail || s.image || s.logo)
-          ? String(s.subject_logo || s.subjectLogo || s.thumbnail || s.image || s.logo).trim()
+        id: String(s.id ?? s.subjectid ?? '').trim(),
+        name: String(s.title || s.subject_name || s.course_name || s.name || 'Untitled Subject').trim(),
+        image: isHttpUrl(s.thumbnailUrl || s.subject_logo || s.subjectLogo || s.thumbnail || s.image || s.logo)
+          ? String(s.thumbnailUrl || s.subject_logo || s.subjectLogo || s.thumbnail || s.image || s.logo).trim()
           : '',
-        videos: 0,
+        videos: Number(s.lessonCount) || 0,
         pdfs: 0,
         position: Number.isFinite(Number(s.sortingparam)) ? Number(s.sortingparam) : idx,
       }));
@@ -889,27 +993,48 @@ app.get(['/api/vd', '/api/rwa/folder'], requireAccessToken, requireSecSession, a
       const subjPathKey = JSON.stringify([subjectName]);
       const subjFolderKey = `${courseId}::${subjPathKey}`;
       if (!forceTopics && library.folders[subjFolderKey]) return library.folders[subjFolderKey];
-      const qsTop = `courseid=${encodeURIComponent(courseId)}&subjectid=${encodeURIComponent(subjectId)}&start=-1`;
-      const resp = await fetchRwaJson(
-        `/api/rwa/alltopicfrmlivecourseclass?${qsTop}`,
-        deviceId,
-        library,
-        rwaAuth,
-        `/get/alltopicfrmlivecourseclass?${qsTop}`
-      );
-      if (resp.status === 511) return { _status: 511 };
-      if (!isRwaPayloadOk(resp)) {
-        return library.folders[subjFolderKey] || buildErrorNode(resp, 'Failed to load topics');
+
+      // Primary: new RWA digital-courses API
+      let rawList = null;
+      let prodErrResp = null;
+      try {
+        const prod = await fetchRwaProdPaginated(
+          `/${encodeURIComponent(courseId)}/subjects/${encodeURIComponent(subjectId)}/chapters`,
+          rwaAuth
+        );
+        if (prod.ok) {
+          rawList = prod.items;
+        } else {
+          prodErrResp = prod.resp;
+        }
+      } catch {}
+
+      // Fallback: legacy TeachX backend if new API failed
+      if (!rawList) {
+        const qsTop = `courseid=${encodeURIComponent(courseId)}&subjectid=${encodeURIComponent(subjectId)}&start=-1`;
+        const resp = await fetchRwaJson(
+          `/api/rwa/alltopicfrmlivecourseclass?${qsTop}`,
+          deviceId,
+          library,
+          rwaAuth,
+          `/get/alltopicfrmlivecourseclass?${qsTop}`
+        );
+        if (resp.status === 511) return { _status: 511 };
+        if (isRwaPayloadOk(resp)) {
+          rawList = Array.isArray(resp.parsed.data) ? resp.parsed.data : [];
+        } else {
+          return library.folders[subjFolderKey] || buildErrorNode(prodErrResp || resp, 'Failed to load topics');
+        }
       }
-      const rawList = Array.isArray(resp.parsed.data) ? resp.parsed.data : [];
+
       const folders = rawList.map((t, idx) => ({
-        id: String(t.topicid ?? t.id ?? '').trim(),
+        id: String(t.id ?? t.topicid ?? '').trim(),
         sid: String(subjectId),
-        name: String(t.topic_name || t.course_name || t.title || t.name || 'Untitled Topic').trim(),
-        image: isHttpUrl(t.topic_logo || t.thumbnail || t.image)
-          ? String(t.topic_logo || t.thumbnail || t.image).trim()
+        name: String(t.title || t.topic_name || t.course_name || t.name || 'Untitled Topic').trim(),
+        image: isHttpUrl(t.thumbnailUrl || t.topic_logo || t.thumbnail || t.image)
+          ? String(t.thumbnailUrl || t.topic_logo || t.thumbnail || t.image).trim()
           : '',
-        videos: 0,
+        videos: Number(t.lessonCount) || 0,
         pdfs: 0,
         position: Number.isFinite(Number(t.sortingparam)) ? Number(t.sortingparam) : idx,
       }));
@@ -958,55 +1083,74 @@ app.get(['/api/vd', '/api/rwa/folder'], requireAccessToken, requireSecSession, a
           return res.status(404).json({ error: 'Topic not found' });
         }
 
-        const qsLec = `courseid=${encodeURIComponent(courseId)}&subjectid=${encodeURIComponent(sid)}&topicid=${encodeURIComponent(tid)}&conceptid=1&start=-1`;
-        const resp = await fetchRwaJson(
-          `/api/rwa/livecourseclassbycoursesubtopconceptapiv3?${qsLec}`,
-          deviceId,
-          library,
-          rwaAuth,
-          `/get/livecourseclassbycoursesubtopconceptapiv3?${qsLec}`
-        );
-        if (resp.status === 511) {
-          return res.status(511).json({ error: 'unauthorized access', needsKey: true });
-        }
-        if (!isRwaPayloadOk(resp)) {
-          if (library.folders[folderKey]) {
-            payload = library.folders[folderKey];
+        // Primary: new RWA digital-courses lessons API
+        let rawItems = null;
+        let prodErrResp = null;
+        try {
+          const prod = await fetchRwaProdPaginated(
+            `/${encodeURIComponent(courseId)}/subjects/${encodeURIComponent(sid)}/chapters/${encodeURIComponent(tid)}/lessons`,
+            rwaAuth
+          );
+          if (prod.ok) {
+            rawItems = prod.items;
           } else {
-            const errNode = buildErrorNode(resp, 'Failed to load lectures');
-            return res.status(errNode._errorStatus).json(errNode._errorJson);
+            prodErrResp = prod.resp;
           }
-        } else {
-          let rawItems = Array.isArray(resp.parsed.data) ? resp.parsed.data : [];
-          // Fallback to paginated start=0 fetch if start=-1 returned empty
-          if (!rawItems.length) {
-            const seenIds = new Set();
-            let start = 0;
-            for (let page = 0; page < 10; page++) {
-              const qsPage = `courseid=${encodeURIComponent(courseId)}&subjectid=${encodeURIComponent(sid)}&topicid=${encodeURIComponent(tid)}&conceptid=1&start=${start}`;
-              const pResp = await fetchRwaJson(
-                `/api/rwa/livecourseclassbycoursesubtopconceptapiv3?${qsPage}`,
-                deviceId,
-                library,
-                rwaAuth,
-                `/get/livecourseclassbycoursesubtopconceptapiv3?${qsPage}`
-              );
-              const batch = isRwaPayloadOk(pResp) && Array.isArray(pResp.parsed?.data) ? pResp.parsed.data : [];
-              if (!batch.length) break;
-              let added = 0;
-              for (const it of batch) {
-                const lid = String(it?.id || it?.lectureid || '').trim();
-                if (!lid || !seenIds.has(lid)) {
-                  if (lid) seenIds.add(lid);
-                  rawItems.push(it);
-                  added++;
+        } catch {}
+
+        // Fallback: legacy TeachX lessons API
+        if (!rawItems) {
+          const qsLec = `courseid=${encodeURIComponent(courseId)}&subjectid=${encodeURIComponent(sid)}&topicid=${encodeURIComponent(tid)}&conceptid=1&start=-1`;
+          const resp = await fetchRwaJson(
+            `/api/rwa/livecourseclassbycoursesubtopconceptapiv3?${qsLec}`,
+            deviceId,
+            library,
+            rwaAuth,
+            `/get/livecourseclassbycoursesubtopconceptapiv3?${qsLec}`
+          );
+          if (resp.status === 511) {
+            return res.status(511).json({ error: 'unauthorized access', needsKey: true });
+          }
+          if (!isRwaPayloadOk(resp)) {
+            if (library.folders[folderKey]) {
+              payload = library.folders[folderKey];
+            } else {
+              const errNode = buildErrorNode(prodErrResp || resp, 'Failed to load lectures');
+              return res.status(errNode._errorStatus).json(errNode._errorJson);
+            }
+          } else {
+            rawItems = Array.isArray(resp.parsed.data) ? resp.parsed.data : [];
+            if (!rawItems.length) {
+              const seenIds = new Set();
+              let start = 0;
+              for (let page = 0; page < 10; page++) {
+                const qsPage = `courseid=${encodeURIComponent(courseId)}&subjectid=${encodeURIComponent(sid)}&topicid=${encodeURIComponent(tid)}&conceptid=1&start=${start}`;
+                const pResp = await fetchRwaJson(
+                  `/api/rwa/livecourseclassbycoursesubtopconceptapiv3?${qsPage}`,
+                  deviceId,
+                  library,
+                  rwaAuth,
+                  `/get/livecourseclassbycoursesubtopconceptapiv3?${qsPage}`
+                );
+                const batch = isRwaPayloadOk(pResp) && Array.isArray(pResp.parsed?.data) ? pResp.parsed.data : [];
+                if (!batch.length) break;
+                let added = 0;
+                for (const it of batch) {
+                  const lid = String(it?.id || it?.lectureid || '').trim();
+                  if (!lid || !seenIds.has(lid)) {
+                    if (lid) seenIds.add(lid);
+                    rawItems.push(it);
+                    added++;
+                  }
                 }
+                if (!added) break;
+                start += batch.length;
               }
-              if (!added) break;
-              start += batch.length;
             }
           }
+        }
 
+        if (rawItems) {
           const classes = [];
           const pdfs = [];
           rawItems.forEach((it, idx) => {
@@ -1015,12 +1159,14 @@ app.get(['/api/vd', '/api/rwa/folder'], requireAccessToken, requireSecSession, a
             if (!lid) return;
             const title = String(it.Title || it.title || it.lecture_name || it.topic_name || it.name || 'Untitled Lecture').trim();
             const matType = String(it.material_type || '').toUpperCase();
+            const hasVideo = it.hasVideo !== undefined ? Boolean(it.hasVideo) : matType !== 'PDF';
+            const pdfCount = Number(it.pdfCount) || 0;
             const ytFlag = Number(it.ytFlag ?? it.ytflag ?? 0) || 0;
             const folderWise = Number(it.folder_wise_course ?? 0) || 0;
-            const thumb = isHttpUrl(it.thumbnail) ? String(it.thumbnail).trim() : '';
+            const thumb = isHttpUrl(it.thumbnailUrl || it.thumbnail) ? String(it.thumbnailUrl || it.thumbnail).trim() : '';
             const dateStr = String(it.date_and_time || it.start_date || it.date || '').trim();
 
-            if (matType === 'PDF') {
+            if ((!hasVideo && pdfCount <= 1) || matType === 'PDF') {
               pdfs.push({
                 id: lid,
                 title,
@@ -1035,12 +1181,16 @@ app.get(['/api/vd', '/api/rwa/folder'], requireAccessToken, requireSecSession, a
                 _id: lid,
                 title,
                 teacherName: dateStr,
-                duration: Number(it.duration) || 0,
-                isLive: String(it.live_status) === '1' || String(it.live_type) === '0',
+                duration: Number(it.durationSeconds ?? it.duration) || 0,
+                isLive:
+                  String(it.status || '').toLowerCase() === 'live' ||
+                  String(it.live_status) === '1' ||
+                  String(it.live_type) === '0',
                 image: thumb,
                 ytFlag,
                 folder_wise_course: folderWise,
-                material_type: matType || 'VIDEO',
+                material_type: hasVideo ? (matType || 'VIDEO') : 'PDF',
+                pdfCount,
                 position: idx,
               });
             }
@@ -1118,20 +1268,17 @@ app.get('/api/rwa/live', requireAccessToken, requireSecSession, async (req, res)
         deviceId,
         library,
         rwaAuth
-      ),
+      ).catch(() => null),
       fetchBackendWithVerifiedSession(
         `/api/rwa/previous?course_id=${encodeURIComponent(courseId)}`,
         deviceId,
         library,
         rwaAuth
-      ),
+      ).catch(() => null),
     ]);
 
     res.setHeader('cache-control', 'no-store');
-    if (
-      (!liveResp || liveResp.status === 511) &&
-      (!prevResp || prevResp.status === 511)
-    ) {
+    if (liveResp?.status === 511 || prevResp?.status === 511) {
       return res.status(511).json({ error: 'unauthorized access', needsKey: true });
     }
 
@@ -1282,12 +1429,12 @@ app.post('/api/vd/key/verify', async (req, res) => {
   }
 });
 
-// 3b. RWA User Login / Direct Token Fallback (persists user token for "Use user token" batches)
+// 3b. RWA User Login / Direct Token Fallback (matches lbhubrwa.vercel.app/rwa/login)
 app.post('/api/rwa/login', requireAccessToken, requireSecSession, async (req, res) => {
   try {
-    const email = String(req.body?.email || req.body?.phone || '').trim();
+    const identifier = String(req.body?.identifier || req.body?.email || req.body?.phone || '').trim();
     const password = String(req.body?.password || '').trim();
-    if (!email || !password) {
+    if (!identifier || !password) {
       return res.status(400).json({ error: 'Mobile/Email aur password zaroori hai.' });
     }
 
@@ -1295,19 +1442,25 @@ app.post('/api/rwa/login', requireAccessToken, requireSecSession, async (req, re
     let userid = '';
     let lastMsg = '';
 
-    // 1. Try LB_BACKENDS /api/rwa/login
+    // 1. Try LB_BACKENDS /api/rwa/login with { identifier, password } (and start step if needed)
     try {
+      await fetchBackend('/api/rwa/login/start', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ identifier }),
+      }).catch(() => null);
+
       const resp = await fetchBackend('/api/rwa/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ identifier, password }),
       });
       const dec = resp?.json ? decryptPayload(resp.json) : null;
       const d = dec?.data || dec;
       const t = String(d?.token || d?.auth_token || '').trim();
       const u = String(d?.userid || d?.user_id || d?.id || '').trim();
-      if (resp?.ok && t && Number(dec?.status ?? 200) < 400) {
-        token = t;
+      if (resp?.ok && (t || u) && Number(dec?.status ?? 200) < 400 && dec?.success !== false) {
+        token = t || 'logged_in';
         userid = u;
       } else if (dec) {
         lastMsg = String(dec.message || dec.msg || dec.error || '').trim();
@@ -1317,7 +1470,7 @@ app.post('/api/rwa/login', requireAccessToken, requireSecSession, async (req, re
     // 2. Fallback to rozgarapinew.teachx.in/post/userLogin directly
     if (!token) {
       try {
-        const body = new URLSearchParams({ email, password }).toString();
+        const body = new URLSearchParams({ email: identifier, password }).toString();
         const r = await fetchJsonWithTimeout(
           'https://rozgarapinew.teachx.in/post/userLogin',
           {
@@ -1389,6 +1542,19 @@ function isClassResponseUsable(resp, data) {
 }
 
 async function fetchRwaDetailsWithFallbacks({ courseId, itemId, ytflag, folderWise, expectedTitle, deviceId, library, rwaAuth }) {
+  // Primary: new lbhubrwa endpoint /api/rwa/video/{courseId}/{videoId}
+  let resp = await fetchBackendWithVerifiedSession(
+    `/api/rwa/video/${encodeURIComponent(courseId)}/${encodeURIComponent(itemId)}`,
+    deviceId,
+    library,
+    rwaAuth
+  );
+  if (!resp || resp.status === 511) return { resp, data: null, is511: true };
+
+  let data = resp.json ? decryptPayload(resp.json) : null;
+  if (isClassResponseUsable(resp, data)) return { resp, data, is511: false };
+
+  // Fallback 1: legacy /api/rwa/video-details
   const buildQs = (fw) => {
     const qs = new URLSearchParams({
       course_id: courseId,
@@ -1402,35 +1568,27 @@ async function fetchRwaDetailsWithFallbacks({ courseId, itemId, ytflag, folderWi
     return qs.toString();
   };
 
-  let resp = await fetchBackendWithVerifiedSession(
-    `/api/rwa/video-details?${buildQs(folderWise)}`,
-    deviceId,
-    library,
-    rwaAuth
-  );
-  if (!resp || resp.status === 511) return { resp, data: null, is511: true };
-
-  let data = resp.json ? decryptPayload(resp.json) : null;
-  if (isClassResponseUsable(resp, data)) return { resp, data, is511: false };
-
-  // Fallback 1: toggle folder_wise_course (0 <-> 1)
-  const altFw = folderWise === '1' ? '0' : '1';
-  const altResp = await fetchBackendWithVerifiedSession(
-    `/api/rwa/video-details?${buildQs(altFw)}`,
-    deviceId,
-    library,
-    rwaAuth
-  );
-  if (altResp && altResp.status !== 511 && altResp.json) {
-    const altData = decryptPayload(altResp.json);
-    if (isClassResponseUsable(altResp, altData)) {
-      return { resp: altResp, data: altData, is511: false };
-    }
+  for (const fw of [folderWise, folderWise === '1' ? '0' : '1']) {
+    try {
+      const altResp = await fetchBackendWithVerifiedSession(
+        `/api/rwa/video-details?${buildQs(fw)}`,
+        deviceId,
+        library,
+        rwaAuth
+      );
+      if (altResp && altResp.status === 511) return { resp: altResp, data: null, is511: true };
+      if (altResp && altResp.json) {
+        const altData = decryptPayload(altResp.json);
+        if (isClassResponseUsable(altResp, altData)) {
+          return { resp: altResp, data: altData, is511: false };
+        }
+      }
+    } catch {}
   }
 
   // Fallback 2: direct rozgarapinew.teachx.in using user's RWA token if available
   if (rwaAuth?.token) {
-    for (const fw of [folderWise, altFw]) {
+    for (const fw of [folderWise, folderWise === '1' ? '0' : '1']) {
       try {
         const direct = await fetchDirectTeachx(
           `/get/fetchVideoDetailsById?course_id=${encodeURIComponent(courseId)}&video_id=${encodeURIComponent(itemId)}&ytflag=${encodeURIComponent(ytflag)}&folder_wise_course=${encodeURIComponent(fw)}`,

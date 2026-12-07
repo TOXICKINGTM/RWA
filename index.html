@@ -536,6 +536,7 @@ body.lock{overflow:hidden}
           topic: (c.topic && c.topic.topicName) || (c.section && c.section.sectionName) || '',
           subTopic: (c.subTopic && c.subTopic.subTopicName) || '',
           pdfs,
+          pdfCount: Number(c.pdfCount) || pdfs.length || 0,
           tests: Array.isArray(c.classTest) ? c.classTest : [],
           ytFlag: Number(c.ytFlag ?? c.ytflag ?? 0) || 0,
           folder_wise_course: Number(c.folder_wise_course ?? 0) || 0,
@@ -603,8 +604,11 @@ body.lock{overflow:hidden}
     );
     const payload = raw && raw.data !== undefined ? raw.data : raw;
     const item = Array.isArray(payload) ? payload[0] : payload;
+    const arrPdf = item && Array.isArray(item.pdfs) && item.pdfs.length
+      ? (typeof item.pdfs[0] === 'string' ? item.pdfs[0] : (item.pdfs[0] && item.pdfs[0].url))
+      : '';
     const url =
-      (item && (item.pdf_link || item.pdfUrl || item.pdf_url || item.file_url || item.fileUrl || item.signedUrl || item.downloadUrl || item.download_url || item.download_link || item.url)) ||
+      (item && (item.pdf_link || item.pdf_link2 || item.pdfUrl || item.pdf_url || item.file_url || item.fileUrl || item.signedUrl || item.downloadUrl || item.download_url || item.download_link || item.url || arrPdf)) ||
       '';
     if (!/^https?:\/\//i.test(url)) throw new Error('PDF link nahi mila.');
     PDF_CACHE.set(key, url);
@@ -678,8 +682,13 @@ body.lock{overflow:hidden}
 
   function normalizeClassMedia(details, folderClass) {
     const title = String(details.Title || details.title || (folderClass && folderClass.title) || 'Lecture').trim();
+    const videoObjUrl =
+      details.video && typeof details.video === 'object'
+        ? details.video.url
+        : (typeof details.video === 'string' ? details.video : '');
     const rawPrimary = unwrapWorkerUrl(
       details.download_link ||
+      videoObjUrl ||
       details.url ||
       details.video_url ||
       details.videoUrl ||
@@ -693,6 +702,8 @@ body.lock{overflow:hidden}
       details.stream_url ||
       details.streamUrl ||
       details.playbackUrl ||
+      details.file_url ||
+      details.fileUrl ||
       details.class_link ||
       details.file_link ||
       details.link ||
@@ -809,10 +820,22 @@ body.lock{overflow:hidden}
       }
     };
     if (/\.pdf(\?|#|$)/i.test(rawPrimary)) addPdf(title, rawPrimary);
+    if (/\.pdf(\?|#|$)/i.test(String(details.file_url || details.fileUrl || ''))) {
+      addPdf('Class Notes', details.file_url || details.fileUrl);
+    }
     addPdf('Class Notes', details.pdf_link || details.pdfUrl || details.pdf_url);
     addPdf('Class Notes 2', details.pdf_link2);
     if (Array.isArray(details.class_pdfs)) {
       details.class_pdfs.forEach((p) => p && addPdf(p.name || p.title, p.url));
+    }
+    if (Array.isArray(details.pdfs)) {
+      details.pdfs.forEach((p, idx) => {
+        if (typeof p === 'string') {
+          addPdf(details.pdfs.length > 1 ? 'Class Notes ' + (idx + 1) : 'Class Notes', p);
+        } else if (p && typeof p === 'object') {
+          addPdf(p.name || p.title || p.label || ('Class Notes ' + (idx + 1)), p.url || p.pdf_link || p.link);
+        }
+      });
     }
 
     const folderPdfs = folderClass && Array.isArray(folderClass.pdfs) ? folderClass.pdfs : [];
@@ -1535,7 +1558,8 @@ body.lock{overflow:hidden}
     if (ids && ids.tid) pqs.set('tid', ids.tid);
     const qsStr = pqs.toString();
     const href = `#/b/${enc(courseId)}/c/${enc(c.id)}${qsStr ? '?' + qsStr : ''}`;
-    const meta = [c.teacher, c.pdfs && c.pdfs.length ? c.pdfs.length + ' PDF' : ''].filter(Boolean).join(' • ');
+    const pdfCnt = (c.pdfs && c.pdfs.length) || c.pdfCount || 0;
+    const meta = [c.teacher, pdfCnt ? pdfCnt + ' PDF' : ''].filter(Boolean).join(' • ');
     const img = c.thumb || BRAND_IMG;
     return `<a class="lc" href="${href}">
       <span class="th">

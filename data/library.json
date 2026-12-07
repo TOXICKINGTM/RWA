@@ -1,323 +1,70 @@
 {
   "courses": {},
   "folders": {
-    "850::[]": {
+    "1975::[]": {
       "state": 200,
       "data": {
         "path": [],
         "folders": [
           {
-            "id": "1596",
-            "name": "Maths (तेजस बैच)",
-            "image": "https://appx-content-v2.classx.co.in/subject/2025-05-12-0.5289057439640618.jpeg",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "1597",
-            "name": "Reasoning (तेजस बैच)",
-            "image": "https://appx-content-v2.classx.co.in/subject/2025-05-12-0.3542920159906576.jpeg",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "3816",
-            "name": "Fitter & Turner & Machinist तेजस बैच 3.0",
+            "id": "4683236",
+            "name": "Biology (आरोग्य बैच)",
             "image": "",
-            "videos": 0,
+            "videos": 5,
             "pdfs": 0,
             "position": 0
           },
           {
-            "id": "3820",
-            "name": "Basic Science.",
+            "id": "4880243",
+            "name": "Maths (आरोग्य बैच)",
             "image": "",
-            "videos": 0,
+            "videos": 6,
             "pdfs": 0,
-            "position": 0
+            "position": 1
+          },
+          {
+            "id": "4880242",
+            "name": "Chemistry (आरोग्य बैच)",
+            "image": "",
+            "videos": 5,
+            "pdfs": 0,
+            "position": 2
+          },
+          {
+            "id": "4880241",
+            "name": "Physics (आरोग्य बैच)",
+            "image": "",
+            "videos": 5,
+            "pdfs": 0,
+            "position": 3
+          },
+          {
+            "id": "4880240",
+            "name": "Biology By Gaurangi Mam (आरोग्य बैच)",
+            "image": "",
+            "videos": 5,
+            "pdfs": 0,
+            "position": 4
           }
         ],
         "classes": [],
         "pdfs": []
       }
     },
-    "850::[\"Maths (तेजस बैच)\"]": {
+    "1975::[\"Biology (आरोग्य बैच)\"]": {
       "state": 200,
       "data": {
         "path": [
-          "Maths (तेजस बैच)"
+          "Biology (आरोग्य बैच)"
         ],
-        "sid": "1596",
+        "sid": "4683236",
         "folders": [
           {
-            "id": "5813",
-            "sid": "1596",
-            "name": "Combined Pdf",
+            "id": "4884168",
+            "sid": "4683236",
+            "name": "जीव जगत का वर्गीकरण;",
             "image": "",
-            "videos": 0,
-            "pdfs": 0,
-            "position": -37
-          },
-          {
-            "id": "16710",
-            "sid": "1596",
-            "name": "Worksheet",
-            "image": "",
-            "videos": 0,
-            "pdfs": 0,
-            "position": -15
-          },
-          {
-            "id": "20436",
-            "sid": "1596",
-            "name": "Number System",
-            "image": "",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "21210",
-            "sid": "1596",
-            "name": "LCM & HCF",
-            "image": "",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "21697",
-            "sid": "1596",
-            "name": "Revision Class (Number System)",
-            "image": "",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "21983",
-            "sid": "1596",
-            "name": "Average औसत",
-            "image": "",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "22229",
-            "sid": "1596",
-            "name": "Simplification (सरलीकरण)",
-            "image": "",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "22287",
-            "sid": "1596",
-            "name": "Simplification सरलीकरण",
-            "image": "",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "22580",
-            "sid": "1596",
-            "name": "Time and Work समय और कार्य",
-            "image": "",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "22987",
-            "sid": "1596",
-            "name": "Pipe And Cistern (पाइप और टंकी) -",
-            "image": "",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "23122",
-            "sid": "1596",
-            "name": "Percentage प्रतिशत",
-            "image": "",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "23639",
-            "sid": "1596",
-            "name": "Profit and Loss",
-            "image": "",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "24385",
-            "sid": "1596",
-            "name": "Discount (छूट)",
-            "image": "",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "24477",
-            "sid": "1596",
-            "name": "Simple interest( साधारण ब्याज ) -",
-            "image": "",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "24777",
-            "sid": "1596",
-            "name": "Compound Interest चक्रवृद्धि ब्याज -",
-            "image": "",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "25111",
-            "sid": "1596",
-            "name": "Time and Distance.",
-            "image": "",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "25443",
-            "sid": "1596",
-            "name": "Train (रेलगाड़ी)",
-            "image": "",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "25700",
-            "sid": "1596",
-            "name": "Race (दौड़)",
-            "image": "",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "26029",
-            "sid": "1596",
-            "name": "Boat and Stream नाव और धारा",
-            "image": "",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "26136",
-            "sid": "1596",
-            "name": "Ratio and Proportion",
-            "image": "",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "26606",
-            "sid": "1596",
-            "name": "Age .",
-            "image": "",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "26954",
-            "sid": "1596",
-            "name": "Mixture and Alligation ( मिश्रण).",
-            "image": "",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "27125",
-            "sid": "1596",
-            "name": "Geometry",
-            "image": "",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "28016",
-            "sid": "1596",
-            "name": "Mensuration..",
-            "image": "",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "28601",
-            "sid": "1596",
-            "name": "Mensuration 3D @",
-            "image": "",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "29206",
-            "sid": "1596",
-            "name": "Pyramid.",
-            "image": "",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "29235",
-            "sid": "1596",
-            "name": "Trigonometry (त्रिकोणमिति)",
-            "image": "",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "29478",
-            "sid": "1596",
-            "name": "Algebra (बीजगणित)@",
-            "image": "",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "29568",
-            "sid": "1596",
-            "name": "Co-Ordinate Geometry.",
-            "image": "",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "29641",
-            "sid": "1596",
-            "name": "Statistics (सांख्यिकी).",
-            "image": "",
-            "videos": 0,
+            "videos": 5,
             "pdfs": 0,
             "position": 0
           }
@@ -326,445 +73,89 @@
         "pdfs": []
       }
     },
-    "850::[\"Maths (तेजस बैच)\",\"Combined Pdf\"]": {
+    "1975::[\"Biology (आरोग्य बैच)\",\"जीव जगत का वर्गीकरण;\"]": {
       "state": 200,
       "data": {
         "path": [
-          "Maths (तेजस बैच)",
-          "Combined Pdf"
+          "Biology (आरोग्य बैच)",
+          "जीव जगत का वर्गीकरण;"
         ],
-        "sid": "1596",
-        "tid": "5813",
-        "folders": [],
-        "classes": [],
-        "pdfs": [
-          {
-            "id": "375415",
-            "title": "Maths By Aakash Sir",
-            "teacher": "2025-09-13 16:12:39",
-            "ytflag": 0,
-            "folder_wise_course": 0,
-            "position": 0
-          }
-        ]
-      }
-    },
-    "850::[\"Maths (तेजस बैच)\",\"Number System\"]": {
-      "state": 200,
-      "data": {
-        "path": [
-          "Maths (तेजस बैच)",
-          "Number System"
-        ],
-        "sid": "1596",
-        "tid": "20436",
+        "sid": "4683236",
+        "tid": "4884168",
         "folders": [],
         "classes": [
           {
-            "classId": "375259",
-            "_id": "375259",
-            "title": "RRB ALP CBT 1 Maths Classes 2025 | Number System | ALP Maths Demo #01 |  RRB ALP Maths By Aakash Sir",
-            "teacherName": "12-05-2025 at 12:35 pm",
-            "duration": 3049,
+            "classId": "293840",
+            "_id": "293840",
+            "title": "AIIMS Nursing | Biology | जीव जगत का वर्गीकरण | Biological Classification | Paramedical 2027  | RWA",
+            "teacherName": "",
+            "duration": 3048,
             "isLive": false,
-            "image": "https://appx-content-v2.classx.co.in/paid_course3/2025-05-12-0.15559288443916308.jpg",
+            "image": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/2c0eabc4cf1f36c5d2402cef/dd4008ad960c11d8a53220a4.png",
             "ytFlag": 0,
             "folder_wise_course": 0,
             "material_type": "VIDEO",
+            "pdfCount": 2,
             "position": 0
           },
           {
-            "classId": "375261",
-            "_id": "375261",
-            "title": "RRB ALP CBT 1 Maths Classes 2025 | Number System | ALP Maths Demo #02 |  RRB ALP Maths By Aakash Sir",
-            "teacherName": "14-05-2025 at 01:11 am",
-            "duration": 3079,
-            "isLive": false,
-            "image": "https://appx-content-v2.classx.co.in/paid_course3/2025-05-13-0.4106548138888223.jpg",
-            "ytFlag": 0,
-            "folder_wise_course": 0,
-            "material_type": "VIDEO",
-            "position": 1
-          },
-          {
-            "classId": "375263",
-            "_id": "375263",
-            "title": "RRB ALP CBT 1 Maths Classes 2025 | Number System | ALP Maths Demo #03 |  RRB ALP Maths By Aakash Sir",
-            "teacherName": "14-05-2025 at 02:55 pm",
-            "duration": 3112,
-            "isLive": false,
-            "image": "https://appx-content-v2.classx.co.in/paid_course3/2025-05-14-0.6519083561139978.jpg",
-            "ytFlag": 0,
-            "folder_wise_course": 0,
-            "material_type": "VIDEO",
-            "position": 2
-          },
-          {
-            "classId": "375265",
-            "_id": "375265",
-            "title": "Maths By Aakash Sir || Number System #4",
-            "teacherName": "15-05-2025 at 10:00 am",
-            "duration": 3108,
-            "isLive": false,
-            "image": "https://appx-content-v2.classx.co.in/paid_course3/2025-05-14-0.7642690325495419.jpg",
-            "ytFlag": 0,
-            "folder_wise_course": 0,
-            "material_type": "VIDEO",
-            "position": 3
-          },
-          {
-            "classId": "375267",
-            "_id": "375267",
-            "title": "Maths By Aakash Sir || Number System #5",
-            "teacherName": "16-05-2025 at 10:00 am",
-            "duration": 3308,
-            "isLive": false,
-            "image": "https://appx-content-v2.classx.co.in/subject/2025-05-15-0.19361031840880405.jpg",
-            "ytFlag": 0,
-            "folder_wise_course": 0,
-            "material_type": "VIDEO",
-            "position": 4
-          },
-          {
-            "classId": "375270",
-            "_id": "375270",
-            "title": "Maths By Aakash Sir || Number System #6",
-            "teacherName": "20-05-2025 at 10:00 am",
-            "duration": 3227,
-            "isLive": false,
-            "image": "https://appx-content-v2.classx.co.in/subject/2025-05-19-0.06361488457750941.jpg",
-            "ytFlag": 0,
-            "folder_wise_course": 0,
-            "material_type": "VIDEO",
-            "position": 5
-          },
-          {
-            "classId": "375272",
-            "_id": "375272",
-            "title": "Maths By Aakash Sir || Number System #7",
-            "teacherName": "21-05-2025 at 10:00 am",
-            "duration": 3195,
-            "isLive": false,
-            "image": "https://appx-content-v2.classx.co.in/subject/2025-05-20-0.7467247293479541.jpg",
-            "ytFlag": 0,
-            "folder_wise_course": 0,
-            "material_type": "VIDEO",
-            "position": 6
-          },
-          {
-            "classId": "375274",
-            "_id": "375274",
-            "title": "Maths By Aakash Sir || Number System #8",
-            "teacherName": "22-05-2025 at 10:00 am",
-            "duration": 2860,
-            "isLive": false,
-            "image": "https://appx-content-v2.classx.co.in/subject/2025-05-21-0.6902354840096513.jpg",
-            "ytFlag": 0,
-            "folder_wise_course": 0,
-            "material_type": "VIDEO",
-            "position": 7
-          },
-          {
-            "classId": "375277",
-            "_id": "375277",
-            "title": "Maths By Aakash Sir || Number System #9",
-            "teacherName": "23-05-2025 at 10:00 am",
-            "duration": 3066,
-            "isLive": false,
-            "image": "https://appx-content-v2.classx.co.in/subject/2025-05-22-0.5403296823509477.jpg",
-            "ytFlag": 0,
-            "folder_wise_course": 0,
-            "material_type": "VIDEO",
-            "position": 8
-          },
-          {
-            "classId": "375278",
-            "_id": "375278",
-            "title": "Maths By Aakash Sir || Number System #10",
-            "teacherName": "26-05-2025 at 10:00 am",
-            "duration": 3142,
-            "isLive": false,
-            "image": "https://appx-content-v2.classx.co.in/subject/2025-05-25-0.2482051133318065.jpg",
-            "ytFlag": 0,
-            "folder_wise_course": 0,
-            "material_type": "VIDEO",
-            "position": 9
-          },
-          {
-            "classId": "375280",
-            "_id": "375280",
-            "title": "Maths By Aakash Sir || Number System #11",
-            "teacherName": "27-05-2025 at 10:00 am",
-            "duration": 3147,
-            "isLive": false,
-            "image": "https://appx-content-v2.classx.co.in/paid_course3/2025-05-26-0.803075234497922.jpg",
-            "ytFlag": 0,
-            "folder_wise_course": 0,
-            "material_type": "VIDEO",
-            "position": 10
-          },
-          {
-            "classId": "375282",
-            "_id": "375282",
-            "title": "Maths By Aakash Sir || Number System #12",
-            "teacherName": "28-05-2025 at 10:00 am",
-            "duration": 3381,
-            "isLive": false,
-            "image": "https://appx-content-v2.classx.co.in/paid_course3/2025-05-27-0.08149120482983307.jpg",
-            "ytFlag": 0,
-            "folder_wise_course": 0,
-            "material_type": "VIDEO",
-            "position": 11
-          },
-          {
-            "classId": "375284",
-            "_id": "375284",
-            "title": "Maths By Aakash Sir || Number System #13",
-            "teacherName": "29-05-2025 at 10:00 am",
-            "duration": 3179,
-            "isLive": false,
-            "image": "https://appx-content-v2.classx.co.in/subject/2025-05-28-0.8765522610693025.jpg",
-            "ytFlag": 0,
-            "folder_wise_course": 0,
-            "material_type": "VIDEO",
-            "position": 12
-          },
-          {
-            "classId": "375286",
-            "_id": "375286",
-            "title": "Maths By Aakash Sir || Number System #14",
-            "teacherName": "30-05-2025 at 10:00 am",
-            "duration": 3180,
-            "isLive": false,
-            "image": "https://appx-content-v2.classx.co.in/paid_course3/2025-05-29-0.5255059574458603.jpg",
-            "ytFlag": 0,
-            "folder_wise_course": 0,
-            "material_type": "VIDEO",
-            "position": 13
-          },
-          {
-            "classId": "375287",
-            "_id": "375287",
-            "title": "Maths By Aakash Sir || Number System #15",
-            "teacherName": "02-06-2025 at 10:00 am",
-            "duration": 3207,
-            "isLive": false,
-            "image": "https://appx-content-v2.classx.co.in/paid_course3/2025-06-01-0.8206153888763996.jpg",
-            "ytFlag": 0,
-            "folder_wise_course": 0,
-            "material_type": "VIDEO",
-            "position": 14
-          },
-          {
-            "classId": "375289",
-            "_id": "375289",
-            "title": "Maths By Aakash Sir || Number System #16",
-            "teacherName": "03-06-2025 at 10:00 am",
-            "duration": 2880,
-            "isLive": false,
-            "image": "https://appx-content-v2.classx.co.in/subject/2025-06-02-0.7773317142737115.jpg",
-            "ytFlag": 0,
-            "folder_wise_course": 0,
-            "material_type": "VIDEO",
-            "position": 15
-          },
-          {
-            "classId": "375292",
-            "_id": "375292",
-            "title": "Maths By Aakash Sir || Number System #17",
-            "teacherName": "04-06-2025 at 10:00 am",
-            "duration": 3273,
+            "classId": "296271",
+            "_id": "296271",
+            "title": "Biology By Priyal Mam || जीव जगत का वर्गीकरण #4",
+            "teacherName": "",
+            "duration": 2793,
             "isLive": false,
             "image": "",
             "ytFlag": 0,
             "folder_wise_course": 0,
             "material_type": "VIDEO",
-            "position": 16
-          },
-          {
-            "classId": "375293",
-            "_id": "375293",
-            "title": "Maths By Aakash Sir || Number System #18",
-            "teacherName": "05-06-2025 at 10:00 am",
-            "duration": 2860,
-            "isLive": false,
-            "image": "https://appx-content-v2.classx.co.in/paid_course3/2025-06-04-0.022763031188641425.jpg",
-            "ytFlag": 0,
-            "folder_wise_course": 0,
-            "material_type": "VIDEO",
-            "position": 17
-          }
-        ],
-        "pdfs": []
-      }
-    },
-    "861::[]": {
-      "state": 200,
-      "data": {
-        "path": [],
-        "folders": [
-          {
-            "id": "2673",
-            "name": "Hindi (कुशलता बैच)",
-            "image": "https://appx-content-v2.classx.co.in/subject/2026-03-06-0_8206714967440977.jpeg",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "2675",
-            "name": "Polity (कुशलता बैच)",
-            "image": "https://appx-content-v2.classx.co.in/subject/2026-03-06-0_6205018251328335.jpeg",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "2677",
-            "name": "CDP (कुशलता बैच)",
-            "image": "https://appx-content-v2.classx.co.in/subject/2026-03-06-0_6435301758809737.jpeg",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "2678",
-            "name": "Maths (कुशलता बैच)",
-            "image": "https://appx-content-v2.classx.co.in/subject/2026-03-06-0_6296406932754276.jpeg",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "2679",
-            "name": "English (कुशलता बैच)",
-            "image": "https://appx-content-v2.classx.co.in/subject/2026-03-06-0_9776066121774014.jpeg",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "2680",
-            "name": "Sanskrit (कुशलता बैच)",
-            "image": "https://appx-content-v2.classx.co.in/subject/2026-03-06-0_9465999446690782.jpeg",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "2681",
-            "name": "Evs (कुशलता बैच)",
-            "image": "https://appx-content-v2.classx.co.in/subject/2026-03-06-0_9522717254306848.jpeg",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "3047",
-            "name": "संस्कृत बुनियाद बैच (V)",
-            "image": "https://appx-content-v2.classx.co.in/subject/2026-05-25-0_3885358285496464.jpeg",
-            "videos": 0,
-            "pdfs": 0,
-            "position": 0
-          }
-        ],
-        "classes": [],
-        "pdfs": []
-      }
-    },
-    "850::[\"Maths (तेजस बैच)\",\"Worksheet\"]": {
-      "state": 200,
-      "data": {
-        "path": [
-          "Maths (तेजस बैच)",
-          "Worksheet"
-        ],
-        "sid": "1596",
-        "tid": "16710",
-        "folders": [],
-        "classes": [],
-        "pdfs": [
-          {
-            "id": "375315",
-            "title": "Number System",
-            "teacher": "2025-06-20 01:44",
-            "ytflag": 0,
-            "folder_wise_course": 0,
-            "position": 0
-          },
-          {
-            "id": "375333",
-            "title": "LCM and HCF",
-            "teacher": "2025-07-03 01:21",
-            "ytflag": 0,
-            "folder_wise_course": 0,
+            "pdfCount": 2,
             "position": 1
           },
           {
-            "id": "375352",
-            "title": "Average",
-            "teacher": "2025-07-15 10:20",
-            "ytflag": 0,
+            "classId": "296317",
+            "_id": "296317",
+            "title": "AIIMS Nursing | Biology | जीव जगत का वर्गीकरण | Biological Classification | Paramedical 2027  | RWAv",
+            "teacherName": "",
+            "duration": 3011,
+            "isLive": false,
+            "image": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/2c3c38a0220218c377a80dc2/8c3ef4254edc52ac29f7d082.png",
+            "ytFlag": 0,
             "folder_wise_course": 0,
+            "material_type": "VIDEO",
+            "pdfCount": 2,
             "position": 2
           },
           {
-            "id": "375365",
-            "title": "Simplification",
-            "teacher": "2025-07-24 08:04",
-            "ytflag": 0,
+            "classId": "296318",
+            "_id": "296318",
+            "title": "AIIMS Nursing | Protista | जीव जगत का वर्गीकरण | Biological Classification | Paramedical 2027 | RWA",
+            "teacherName": "",
+            "duration": 3004,
+            "isLive": false,
+            "image": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/e0146a8bd50ee57895e36883/38ad8651a44e0164480d1cfc.png",
+            "ytFlag": 0,
             "folder_wise_course": 0,
+            "material_type": "VIDEO",
+            "pdfCount": 2,
             "position": 3
           },
           {
-            "id": "375386",
-            "title": "Time & Work (समय और कार्य )",
-            "teacher": "2025-08-11 02:31",
-            "ytflag": 0,
+            "classId": "297722",
+            "_id": "297722",
+            "title": "Biology By Priyal Mam || जीव जगत का वर्गीकरण #5",
+            "teacherName": "",
+            "duration": 2830,
+            "isLive": false,
+            "image": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/1d978f95a31528b4abade1c9/25da73cfa705130095838b7f.jpg",
+            "ytFlag": 0,
             "folder_wise_course": 0,
+            "material_type": "VIDEO",
+            "pdfCount": 1,
             "position": 4
-          },
-          {
-            "id": "375387",
-            "title": "पाइप और टंकी",
-            "teacher": "2025-08-11 02:31",
-            "ytflag": 0,
-            "folder_wise_course": 0,
-            "position": 5
-          },
-          {
-            "id": "375397",
-            "title": "Percentage",
-            "teacher": "2025-08-21 01:25",
-            "ytflag": 0,
-            "folder_wise_course": 0,
-            "position": 6
-          },
-          {
-            "id": "375414",
-            "title": "Profit & Loss (लाभ और हानि)",
-            "teacher": "2025-09-12 03:10",
-            "ytflag": 0,
-            "folder_wise_course": 0,
-            "position": 7
-          },
-          {
-            "id": "375464",
-            "title": "Discount",
-            "teacher": "2025-12-02 08:26",
-            "ytflag": 0,
-            "folder_wise_course": 0,
-            "position": 8
-          },
-          {
-            "id": "375466",
-            "title": "Simple Interest",
-            "teacher": "2025-12-03 00:33:43",
-            "ytflag": 0,
-            "folder_wise_course": 0,
-            "position": 9
           }
-        ]
+        ],
+        "pdfs": []
       }
     }
   },
