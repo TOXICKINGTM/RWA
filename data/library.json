@@ -157,6 +157,291 @@
         ],
         "pdfs": []
       }
+    },
+    "1993::[]": {
+      "state": 200,
+      "data": {
+        "path": [],
+        "folders": [
+          {
+            "id": "433",
+            "name": "Maths By Arif Sir",
+            "image": "",
+            "videos": 9,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "345",
+            "name": "Hindi By Mamtesh Sir",
+            "image": "",
+            "videos": 7,
+            "pdfs": 0,
+            "position": 1
+          },
+          {
+            "id": "45505",
+            "name": "CDP BY KANIKA MA'AM",
+            "image": "",
+            "videos": 7,
+            "pdfs": 0,
+            "position": 2
+          },
+          {
+            "id": "5327504",
+            "name": "Sanskrit By Varsha Ma'am",
+            "image": "",
+            "videos": 10,
+            "pdfs": 0,
+            "position": 3
+          },
+          {
+            "id": "5327531",
+            "name": "English By Vipin Bhati Sir",
+            "image": "",
+            "videos": 10,
+            "pdfs": 0,
+            "position": 4
+          },
+          {
+            "id": "5327533",
+            "name": "Evs By Mahesh Sir",
+            "image": "",
+            "videos": 1,
+            "pdfs": 0,
+            "position": 5
+          },
+          {
+            "id": "5327603",
+            "name": "EVS By Abhishek Sir",
+            "image": "",
+            "videos": 9,
+            "pdfs": 0,
+            "position": 6
+          }
+        ],
+        "classes": [],
+        "pdfs": []
+      }
+    },
+    "1993::[\"CDP BY KANIKA MA'AM\"]": {
+      "state": 200,
+      "data": {
+        "path": [
+          "CDP BY KANIKA MA'AM"
+        ],
+        "sid": "45505",
+        "folders": [
+          {
+            "id": "6774",
+            "sid": "45505",
+            "name": "वृद्धि एवं विकास",
+            "image": "",
+            "videos": 2,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "2696450",
+            "sid": "45505",
+            "name": "child development",
+            "image": "",
+            "videos": 1,
+            "pdfs": 0,
+            "position": 1
+          },
+          {
+            "id": "5327503",
+            "sid": "45505",
+            "name": "मनोविज्ञान का आरंभ",
+            "image": "",
+            "videos": 1,
+            "pdfs": 0,
+            "position": 2
+          },
+          {
+            "id": "5327540",
+            "sid": "45505",
+            "name": "मनोविज्ञान के स्कूल",
+            "image": "",
+            "videos": 1,
+            "pdfs": 0,
+            "position": 3
+          },
+          {
+            "id": "5328046",
+            "sid": "45505",
+            "name": "विकास को प्रभावित करने वाले कारक एवं सिद्धांत",
+            "image": "",
+            "videos": 2,
+            "pdfs": 0,
+            "position": 4
+          }
+        ],
+        "classes": [],
+        "pdfs": []
+      }
+    },
+    "1993::[\"CDP BY KANIKA MA'AM\",\"वृद्धि एवं विकास\"]": {
+      "state": 200,
+      "data": {
+        "path": [
+          "CDP BY KANIKA MA'AM",
+          "वृद्धि एवं विकास"
+        ],
+        "sid": "45505",
+        "tid": "6774",
+        "folders": [],
+        "classes": [
+          {
+            "classId": "441608",
+            "_id": "441608",
+            "title": "UP TET 2027 CDP By Kanika Ma'am | वृद्धि एवं विकास आनुवांशिकता एवं वातावरण",
+            "teacherName": "",
+            "duration": 2240,
+            "isLive": false,
+            "image": "https://media-legacy.rojgarwithankit.co.in/course-images/10846f4c-0e45-4268-be9e-8be5917a7eed.jpg",
+            "ytFlag": 0,
+            "folder_wise_course": 0,
+            "material_type": "VIDEO",
+            "pdfCount": 1,
+            "position": 0
+          },
+          {
+            "classId": "447985",
+            "_id": "447985",
+            "title": "UP TET 2027 CDP By Kanika Ma'am | वृद्धि एवं विकास आनुवांशिकता एवं वातावरण #2",
+            "teacherName": "",
+            "duration": 3108,
+            "isLive": false,
+            "image": "",
+            "ytFlag": 0,
+            "folder_wise_course": 0,
+            "material_type": "VIDEO",
+            "pdfCount": 1,
+            "position": 1
+          }
+        ],
+        "pdfs": []
+      }
+    },
+    "2052::[]": {
+      "state": 200,
+      "data": {
+        "path": [],
+        "folders": [
+          {
+            "id": "2440",
+            "name": "Current Affairs (आदर्श सर )",
+            "image": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/b9842db8b5ca61fb2076b1cd/e6b7cae92894be2089b4c63c.bin",
+            "videos": 6,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "1710333",
+            "name": "History By Darshan Sir",
+            "image": "",
+            "videos": 5,
+            "pdfs": 0,
+            "position": 1
+          },
+          {
+            "id": "5327958",
+            "name": "POLITY BY ADITI KASANA MAM",
+            "image": "",
+            "videos": 5,
+            "pdfs": 0,
+            "position": 2
+          },
+          {
+            "id": "5327960",
+            "name": "Hindi By PC Sir",
+            "image": "",
+            "videos": 5,
+            "pdfs": 0,
+            "position": 3
+          },
+          {
+            "id": "5327962",
+            "name": "UK GK By Aditi Mam",
+            "image": "",
+            "videos": 5,
+            "pdfs": 0,
+            "position": 4
+          },
+          {
+            "id": "5327965",
+            "name": "Reasoning By Anshu Mam",
+            "image": "",
+            "videos": 5,
+            "pdfs": 0,
+            "position": 5
+          }
+        ],
+        "classes": [],
+        "pdfs": []
+      }
+    },
+    "2052::[\"Current Affairs (आदर्श सर )\"]": {
+      "state": 200,
+      "data": {
+        "path": [
+          "Current Affairs (आदर्श सर )"
+        ],
+        "sid": "2440",
+        "folders": [
+          {
+            "id": "43383",
+            "sid": "2440",
+            "name": "Weekly Revision",
+            "image": "",
+            "videos": 1,
+            "pdfs": 0,
+            "position": 0
+          },
+          {
+            "id": "4884158",
+            "sid": "2440",
+            "name": "December Current Affairs 2026",
+            "image": "",
+            "videos": 5,
+            "pdfs": 0,
+            "position": 1
+          }
+        ],
+        "classes": [],
+        "pdfs": []
+      }
+    },
+    "2052::[\"Current Affairs (आदर्श सर )\",\"Weekly Revision\"]": {
+      "state": 200,
+      "data": {
+        "path": [
+          "Current Affairs (आदर्श सर )",
+          "Weekly Revision"
+        ],
+        "sid": "2440",
+        "tid": "43383",
+        "folders": [],
+        "classes": [
+          {
+            "classId": "445411",
+            "_id": "445411",
+            "title": "1 Dec to 12 Dec Current Affairs Revision",
+            "teacherName": "",
+            "duration": 0,
+            "isLive": false,
+            "image": "https://media-legacy.rojgarwithankit.co.in/course-images/7dc62123-b753-435a-a7e8-edae599b33a5.jpg",
+            "ytFlag": 0,
+            "folder_wise_course": 0,
+            "material_type": "VIDEO",
+            "pdfCount": 2,
+            "position": 0
+          }
+        ],
+        "pdfs": []
+      }
     }
   },
   "classes": {},

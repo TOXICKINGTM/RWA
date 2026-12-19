@@ -30,18 +30,34 @@ const LB_BACKENDS = (
 
 const AES_KEY = Buffer.from('aXTdD4OfVKyepVZ4L7a1IzQ52YlCRBOz', 'utf8');
 const AES_IV = Buffer.from('UQqz9fnyJ58Or8Qt', 'utf8');
+const PAYLOAD_DECRYPT_KEYS = [
+  {
+    key: Buffer.from('Xz4aCIaeqcdA18xAwBsgm9pV70EPhySz', 'utf8'),
+    iv: Buffer.from('nF7slRYNxf5yd3rs', 'utf8'),
+  },
+  {
+    key: AES_KEY,
+    iv: AES_IV,
+  },
+];
 
 function decryptPayload(payload) {
   if (!payload || payload.encrypted !== true || typeof payload.data !== 'string') {
     return payload;
   }
   const clean = payload.data.replace(/\s+/g, '');
-  const decipher = crypto.createDecipheriv('aes-256-cbc', AES_KEY, AES_IV);
-  const decrypted = Buffer.concat([
-    decipher.update(Buffer.from(clean, 'base64')),
-    decipher.final(),
-  ]).toString('utf8');
-  return JSON.parse(decrypted);
+  const cipherBuf = Buffer.from(clean, 'base64');
+  let lastErr;
+  for (const pair of PAYLOAD_DECRYPT_KEYS) {
+    try {
+      const decipher = crypto.createDecipheriv('aes-256-cbc', pair.key, pair.iv);
+      const decrypted = Buffer.concat([decipher.update(cipherBuf), decipher.final()]).toString('utf8');
+      return JSON.parse(decrypted);
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr;
 }
 
 /* ---------- Permanent Local JSON Store ---------- */
@@ -1786,8 +1802,8 @@ function isBinarySegmentUrl(u) {
 }
 
 const RWA_WORKERS = [
-  'https://player2.lbhub405.workers.dev',
-  'https://player.lbhub1.workers.dev',
+  'https://player2.lbhub06.workers.dev',
+  'https://player.lbhub404.workers.dev',
   'https://player.lbhub.workers.dev',
 ];
 
@@ -1852,7 +1868,7 @@ app.get('/api/vd/proxy', async (req, res) => {
     if (explicitWorker) {
       try {
         const wUrl = buildWorkerTargetUrl(explicitWorker, target, explicitRef);
-        const attempt = await doFetch(wUrl, 'https://lbhubrwa.vercel.app/');
+        const attempt = await doFetch(wUrl, 'https://lbstudyhub.com/');
         upstreamRes = attempt;
         if (attempt.ok) usedWorker = explicitWorker;
       } catch (e) {
@@ -1878,6 +1894,7 @@ app.get('/api/vd/proxy', async (req, res) => {
             'https://appx-play.akamai.net.in/',
             'https://rozgarapinew.teachx.in/',
             'https://rojgarwithankit.co.in/',
+            'https://lbstudyhub.com/',
             'https://lbhubrwa.vercel.app/',
             'https://hranker.com/',
           ]
@@ -1885,6 +1902,7 @@ app.get('/api/vd/proxy', async (req, res) => {
             'https://appx-play.akamai.net.in/',
             'https://rozgarapinew.teachx.in/',
             'https://rojgarwithankit.co.in/',
+            'https://lbstudyhub.com/',
             'https://lbhubrwa.vercel.app/',
             'https://hranker.com/',
           ];
@@ -1913,7 +1931,7 @@ app.get('/api/vd/proxy', async (req, res) => {
         } catch {}
         const wUrl = buildWorkerTargetUrl(workerBase, target, explicitRef);
         try {
-          const attempt = await doFetch(wUrl, 'https://lbhubrwa.vercel.app/');
+          const attempt = await doFetch(wUrl, 'https://lbstudyhub.com/');
           if (attempt.ok || !upstreamRes) {
             upstreamRes = attempt;
             usedWorker = workerBase;
