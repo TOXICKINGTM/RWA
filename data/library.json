@@ -1,222 +1,59 @@
 {
   "courses": {},
   "folders": {
-    "1975::[]": {
+    "6ad5fa95308a95d039c38735::[]": {
       "state": 200,
+      "msg": "Folder retrieved successfully",
       "data": {
         "path": [],
         "folders": [
           {
-            "id": "4683236",
-            "name": "Biology (आरोग्य बैच)",
-            "image": "",
-            "videos": 5,
+            "name": "Reasoning",
+            "videos": 17,
             "pdfs": 0,
+            "locked": false,
             "position": 0
           },
           {
-            "id": "4880243",
-            "name": "Maths (आरोग्य बैच)",
-            "image": "",
-            "videos": 6,
+            "name": "Hindi",
+            "videos": 12,
             "pdfs": 0,
+            "locked": false,
             "position": 1
           },
           {
-            "id": "4880242",
-            "name": "Chemistry (आरोग्य बैच)",
-            "image": "",
-            "videos": 5,
-            "pdfs": 0,
-            "position": 2
-          },
-          {
-            "id": "4880241",
-            "name": "Physics (आरोग्य बैच)",
-            "image": "",
-            "videos": 5,
-            "pdfs": 0,
-            "position": 3
-          },
-          {
-            "id": "4880240",
-            "name": "Biology By Gaurangi Mam (आरोग्य बैच)",
-            "image": "",
-            "videos": 5,
-            "pdfs": 0,
-            "position": 4
-          }
-        ],
-        "classes": [],
-        "pdfs": []
-      }
-    },
-    "1975::[\"Biology (आरोग्य बैच)\"]": {
-      "state": 200,
-      "data": {
-        "path": [
-          "Biology (आरोग्य बैच)"
-        ],
-        "sid": "4683236",
-        "folders": [
-          {
-            "id": "4884168",
-            "sid": "4683236",
-            "name": "जीव जगत का वर्गीकरण;",
-            "image": "",
-            "videos": 5,
-            "pdfs": 0,
-            "position": 0
-          }
-        ],
-        "classes": [],
-        "pdfs": []
-      }
-    },
-    "1975::[\"Biology (आरोग्य बैच)\",\"जीव जगत का वर्गीकरण;\"]": {
-      "state": 200,
-      "data": {
-        "path": [
-          "Biology (आरोग्य बैच)",
-          "जीव जगत का वर्गीकरण;"
-        ],
-        "sid": "4683236",
-        "tid": "4884168",
-        "folders": [],
-        "classes": [
-          {
-            "classId": "293840",
-            "_id": "293840",
-            "title": "AIIMS Nursing | Biology | जीव जगत का वर्गीकरण | Biological Classification | Paramedical 2027  | RWA",
-            "teacherName": "",
-            "duration": 3048,
-            "isLive": false,
-            "image": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/2c0eabc4cf1f36c5d2402cef/dd4008ad960c11d8a53220a4.png",
-            "ytFlag": 0,
-            "folder_wise_course": 0,
-            "material_type": "VIDEO",
-            "pdfCount": 2,
-            "position": 0
-          },
-          {
-            "classId": "296271",
-            "_id": "296271",
-            "title": "Biology By Priyal Mam || जीव जगत का वर्गीकरण #4",
-            "teacherName": "",
-            "duration": 2793,
-            "isLive": false,
-            "image": "",
-            "ytFlag": 0,
-            "folder_wise_course": 0,
-            "material_type": "VIDEO",
-            "pdfCount": 2,
-            "position": 1
-          },
-          {
-            "classId": "296317",
-            "_id": "296317",
-            "title": "AIIMS Nursing | Biology | जीव जगत का वर्गीकरण | Biological Classification | Paramedical 2027  | RWAv",
-            "teacherName": "",
-            "duration": 3011,
-            "isLive": false,
-            "image": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/2c3c38a0220218c377a80dc2/8c3ef4254edc52ac29f7d082.png",
-            "ytFlag": 0,
-            "folder_wise_course": 0,
-            "material_type": "VIDEO",
-            "pdfCount": 2,
-            "position": 2
-          },
-          {
-            "classId": "296318",
-            "_id": "296318",
-            "title": "AIIMS Nursing | Protista | जीव जगत का वर्गीकरण | Biological Classification | Paramedical 2027 | RWA",
-            "teacherName": "",
-            "duration": 3004,
-            "isLive": false,
-            "image": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/e0146a8bd50ee57895e36883/38ad8651a44e0164480d1cfc.png",
-            "ytFlag": 0,
-            "folder_wise_course": 0,
-            "material_type": "VIDEO",
-            "pdfCount": 2,
-            "position": 3
-          },
-          {
-            "classId": "297722",
-            "_id": "297722",
-            "title": "Biology By Priyal Mam || जीव जगत का वर्गीकरण #5",
-            "teacherName": "",
-            "duration": 2830,
-            "isLive": false,
-            "image": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/1d978f95a31528b4abade1c9/25da73cfa705130095838b7f.jpg",
-            "ytFlag": 0,
-            "folder_wise_course": 0,
-            "material_type": "VIDEO",
-            "pdfCount": 1,
-            "position": 4
-          }
-        ],
-        "pdfs": []
-      }
-    },
-    "1993::[]": {
-      "state": 200,
-      "data": {
-        "path": [],
-        "folders": [
-          {
-            "id": "433",
-            "name": "Maths By Arif Sir",
-            "image": "",
-            "videos": 9,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "345",
-            "name": "Hindi By Mamtesh Sir",
-            "image": "",
+            "name": "Current Affairs",
             "videos": 7,
             "pdfs": 0,
-            "position": 1
-          },
-          {
-            "id": "45505",
-            "name": "CDP BY KANIKA MA'AM",
-            "image": "",
-            "videos": 7,
-            "pdfs": 0,
+            "locked": false,
             "position": 2
           },
           {
-            "id": "5327504",
-            "name": "Sanskrit By Varsha Ma'am",
-            "image": "",
-            "videos": 10,
+            "name": "Special Topics",
+            "videos": 14,
             "pdfs": 0,
+            "locked": false,
             "position": 3
           },
           {
-            "id": "5327531",
-            "name": "English By Vipin Bhati Sir",
-            "image": "",
-            "videos": 10,
-            "pdfs": 0,
+            "name": "Maths",
+            "videos": 21,
+            "pdfs": 3,
+            "locked": false,
             "position": 4
           },
           {
-            "id": "5327533",
-            "name": "Evs By Mahesh Sir",
-            "image": "",
-            "videos": 1,
+            "name": "English",
+            "videos": 10,
             "pdfs": 0,
+            "locked": false,
             "position": 5
           },
           {
-            "id": "5327603",
-            "name": "EVS By Abhishek Sir",
-            "image": "",
-            "videos": 9,
+            "name": "GK/GS",
+            "videos": 72,
             "pdfs": 0,
+            "locked": false,
             "position": 6
           }
         ],
@@ -224,222 +61,1079 @@
         "pdfs": []
       }
     },
-    "1993::[\"CDP BY KANIKA MA'AM\"]": {
+    "6ad5fa95308a95d039c38735::[\"Hindi\"]": {
       "state": 200,
+      "msg": "Folder retrieved successfully",
       "data": {
         "path": [
-          "CDP BY KANIKA MA'AM"
+          "Hindi"
         ],
-        "sid": "45505",
-        "folders": [
-          {
-            "id": "6774",
-            "sid": "45505",
-            "name": "वृद्धि एवं विकास",
-            "image": "",
-            "videos": 2,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "2696450",
-            "sid": "45505",
-            "name": "child development",
-            "image": "",
-            "videos": 1,
-            "pdfs": 0,
-            "position": 1
-          },
-          {
-            "id": "5327503",
-            "sid": "45505",
-            "name": "मनोविज्ञान का आरंभ",
-            "image": "",
-            "videos": 1,
-            "pdfs": 0,
-            "position": 2
-          },
-          {
-            "id": "5327540",
-            "sid": "45505",
-            "name": "मनोविज्ञान के स्कूल",
-            "image": "",
-            "videos": 1,
-            "pdfs": 0,
-            "position": 3
-          },
-          {
-            "id": "5328046",
-            "sid": "45505",
-            "name": "विकास को प्रभावित करने वाले कारक एवं सिद्धांत",
-            "image": "",
-            "videos": 2,
-            "pdfs": 0,
-            "position": 4
-          }
-        ],
-        "classes": [],
-        "pdfs": []
-      }
-    },
-    "1993::[\"CDP BY KANIKA MA'AM\",\"वृद्धि एवं विकास\"]": {
-      "state": 200,
-      "data": {
-        "path": [
-          "CDP BY KANIKA MA'AM",
-          "वृद्धि एवं विकास"
-        ],
-        "sid": "45505",
-        "tid": "6774",
         "folders": [],
         "classes": [
           {
-            "classId": "441608",
-            "_id": "441608",
-            "title": "UP TET 2027 CDP By Kanika Ma'am | वृद्धि एवं विकास आनुवांशिकता एवं वातावरण",
-            "teacherName": "",
-            "duration": 2240,
+            "_id": "6ad5fa95308a95d039c38748",
+            "course": "6ad5fa95308a95d039c38735",
+            "priority": 18,
+            "isActive": true,
+            "addedAt": "2026-10-19T11:10:13.319Z",
+            "isCompleted": false,
+            "manualCompleted": false,
+            "isBlinking": false,
+            "isNew": false,
+            "courseClassId": "6ad5fa95308a95d039c38748",
+            "status": 1,
+            "startDate": "2026-09-21T06:30:00.000Z",
+            "endDate": "2026-09-21T18:29:59.999Z",
+            "isFree": true,
+            "isRevision": false,
+            "teacherId": null,
+            "isPaused": false,
+            "classPdf": [
+              {
+                "id": "6ad2067ca3d5e866aea7e2f1",
+                "_id": "6ad2067ca3d5e866aea7e2f1",
+                "title": "लिंग (Practice Set 01)",
+                "status": 1,
+                "isFree": false,
+                "isDownloadable": true,
+                "teacherName": "Vidyagram Team",
+                "priority": 0,
+                "mainCategory": "6ace4d459e33840b2256c218",
+                "category": "6ace4d469e33840b2256c21b",
+                "section": "6ace4d469e33840b2256c21f",
+                "topic": null,
+                "createdAt": "2026-10-16T11:11:56.730Z",
+                "updatedAt": "2026-10-16T11:11:56.730Z",
+                "asset": {
+                  "state": "ready",
+                  "mimeType": "application/pdf",
+                  "sizeBytes": 3907790
+                }
+              }
+            ],
+            "classTest": [],
+            "classCreatedAt": "2026-10-13T23:51:59.518Z",
+            "classUpdatedAt": "2026-12-05T04:17:31.803Z",
+            "classId": "6acec41f8752d955968be238",
+            "title": "लिंग (Practice Set 01)",
+            "teacherName": "Vidyagram Team",
+            "duration": 3114,
             "isLive": false,
-            "image": "https://media-legacy.rojgarwithankit.co.in/course-images/10846f4c-0e45-4268-be9e-8be5917a7eed.jpg",
-            "ytFlag": 0,
-            "folder_wise_course": 0,
-            "material_type": "VIDEO",
+            "isYoutubeRedirect": false,
+            "isShort": false,
+            "isChat": false,
+            "isTopper": false,
+            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4447289-1789976208-4572f98bea.png",
+            "class_link": "",
+            "streamStatus": "ended",
+            "hasPlayback": true,
+            "link": "",
+            "viewCount": 29,
+            "uniqueViewCount": 19,
+            "mainCategory": {
+              "_id": "6ace4d459e33840b2256c218",
+              "mainCategoryName": "Vidyagram"
+            },
+            "category": {
+              "_id": "6ace4d469e33840b2256c21b",
+              "categoryName": "All Exams"
+            },
+            "internalSection": {
+              "_id": "6ad5fa94308a95d039c3870c",
+              "sectionName": "Upsssc PET Crash"
+            },
+            "section": {
+              "_id": "6ad5fa94308a95d039c3870c",
+              "sectionName": "Upsssc PET Crash"
+            },
+            "topic": {
+              "_id": "6ad5fa94308a95d039c38715",
+              "topicName": "Hindi"
+            },
+            "subTopic": null,
             "pdfCount": 1,
+            "videoPosition": 0,
+            "teacherLabel": null,
+            "locked": false,
             "position": 0
           },
           {
-            "classId": "447985",
-            "_id": "447985",
-            "title": "UP TET 2027 CDP By Kanika Ma'am | वृद्धि एवं विकास आनुवांशिकता एवं वातावरण #2",
-            "teacherName": "",
-            "duration": 3108,
+            "_id": "6ad5fa95308a95d039c38749",
+            "course": "6ad5fa95308a95d039c38735",
+            "priority": 19,
+            "isActive": true,
+            "addedAt": "2026-10-19T11:10:13.320Z",
+            "isCompleted": false,
+            "manualCompleted": false,
+            "isBlinking": false,
+            "isNew": false,
+            "courseClassId": "6ad5fa95308a95d039c38749",
+            "status": 1,
+            "startDate": "2026-09-22T06:30:00.000Z",
+            "endDate": "2026-09-22T18:29:59.999Z",
+            "isFree": true,
+            "isRevision": false,
+            "teacherId": null,
+            "isPaused": false,
+            "classPdf": [
+              {
+                "id": "6ad2067ea3d5e866aea7e2f4",
+                "_id": "6ad2067ea3d5e866aea7e2f4",
+                "title": "संधि (Practice Set 02)",
+                "status": 1,
+                "isFree": false,
+                "isDownloadable": true,
+                "teacherName": "Vidyagram Team",
+                "priority": 0,
+                "mainCategory": "6ace4d459e33840b2256c218",
+                "category": "6ace4d469e33840b2256c21b",
+                "section": "6ace4d469e33840b2256c21f",
+                "topic": null,
+                "createdAt": "2026-10-16T11:11:58.573Z",
+                "updatedAt": "2026-10-16T11:11:58.573Z",
+                "asset": {
+                  "state": "ready",
+                  "mimeType": "application/pdf",
+                  "sizeBytes": 2796428
+                }
+              }
+            ],
+            "classTest": [],
+            "classCreatedAt": "2026-10-13T23:52:02.161Z",
+            "classUpdatedAt": "2026-12-05T06:50:38.840Z",
+            "classId": "6acec4228752d955968be23f",
+            "title": "संधि (Practice Set 02)",
+            "teacherName": "Vidyagram Team",
+            "duration": 3147,
             "isLive": false,
-            "image": "",
-            "ytFlag": 0,
-            "folder_wise_course": 0,
-            "material_type": "VIDEO",
+            "isYoutubeRedirect": false,
+            "isShort": false,
+            "isChat": false,
+            "isTopper": false,
+            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4454887-1790062250-8d1fb693c1.png",
+            "class_link": "",
+            "streamStatus": "ended",
+            "hasPlayback": true,
+            "link": "",
+            "viewCount": 14,
+            "uniqueViewCount": 10,
+            "mainCategory": {
+              "_id": "6ace4d459e33840b2256c218",
+              "mainCategoryName": "Vidyagram"
+            },
+            "category": {
+              "_id": "6ace4d469e33840b2256c21b",
+              "categoryName": "All Exams"
+            },
+            "internalSection": {
+              "_id": "6ad5fa94308a95d039c3870c",
+              "sectionName": "Upsssc PET Crash"
+            },
+            "section": {
+              "_id": "6ad5fa94308a95d039c3870c",
+              "sectionName": "Upsssc PET Crash"
+            },
+            "topic": {
+              "_id": "6ad5fa94308a95d039c38715",
+              "topicName": "Hindi"
+            },
+            "subTopic": null,
             "pdfCount": 1,
+            "videoPosition": 0,
+            "teacherLabel": null,
+            "locked": false,
             "position": 1
+          },
+          {
+            "_id": "6ad5fa95308a95d039c3874a",
+            "course": "6ad5fa95308a95d039c38735",
+            "priority": 20,
+            "isActive": true,
+            "addedAt": "2026-10-19T11:10:13.320Z",
+            "isCompleted": false,
+            "manualCompleted": false,
+            "isBlinking": false,
+            "isNew": false,
+            "courseClassId": "6ad5fa95308a95d039c3874a",
+            "status": 1,
+            "startDate": "2026-09-23T06:30:00.000Z",
+            "endDate": "2026-09-23T18:29:59.999Z",
+            "isFree": true,
+            "isRevision": false,
+            "teacherId": null,
+            "isPaused": false,
+            "classPdf": [
+              {
+                "id": "6ad20680a3d5e866aea7e2f7",
+                "_id": "6ad20680a3d5e866aea7e2f7",
+                "title": "संधि (Practice Set 03)",
+                "status": 1,
+                "isFree": false,
+                "isDownloadable": true,
+                "teacherName": "Vidyagram Team",
+                "priority": 0,
+                "mainCategory": "6ace4d459e33840b2256c218",
+                "category": "6ace4d469e33840b2256c21b",
+                "section": "6ace4d469e33840b2256c21f",
+                "topic": null,
+                "createdAt": "2026-10-16T11:12:00.706Z",
+                "updatedAt": "2026-10-16T11:12:00.706Z",
+                "asset": {
+                  "state": "ready",
+                  "mimeType": "application/pdf",
+                  "sizeBytes": 2967633
+                }
+              }
+            ],
+            "classTest": [],
+            "classCreatedAt": "2026-10-13T23:52:04.800Z",
+            "classUpdatedAt": "2026-12-05T04:18:09.034Z",
+            "classId": "6acec4248752d955968be246",
+            "title": "संधि (Practice Set 03)",
+            "teacherName": "Vidyagram Team",
+            "duration": 2554,
+            "isLive": false,
+            "isYoutubeRedirect": false,
+            "isShort": false,
+            "isChat": false,
+            "isTopper": false,
+            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4462971-1790149819-73b9bbd05d.png",
+            "class_link": "",
+            "streamStatus": "ended",
+            "hasPlayback": true,
+            "link": "",
+            "viewCount": 8,
+            "uniqueViewCount": 5,
+            "mainCategory": {
+              "_id": "6ace4d459e33840b2256c218",
+              "mainCategoryName": "Vidyagram"
+            },
+            "category": {
+              "_id": "6ace4d469e33840b2256c21b",
+              "categoryName": "All Exams"
+            },
+            "internalSection": {
+              "_id": "6ad5fa94308a95d039c3870c",
+              "sectionName": "Upsssc PET Crash"
+            },
+            "section": {
+              "_id": "6ad5fa94308a95d039c3870c",
+              "sectionName": "Upsssc PET Crash"
+            },
+            "topic": {
+              "_id": "6ad5fa94308a95d039c38715",
+              "topicName": "Hindi"
+            },
+            "subTopic": null,
+            "pdfCount": 1,
+            "videoPosition": 0,
+            "teacherLabel": null,
+            "locked": false,
+            "position": 2
+          },
+          {
+            "_id": "6ad5fa95308a95d039c3874b",
+            "course": "6ad5fa95308a95d039c38735",
+            "priority": 21,
+            "isActive": true,
+            "addedAt": "2026-10-19T11:10:13.320Z",
+            "isCompleted": false,
+            "manualCompleted": false,
+            "isBlinking": false,
+            "isNew": false,
+            "courseClassId": "6ad5fa95308a95d039c3874b",
+            "status": 1,
+            "startDate": "2026-09-24T06:30:00.000Z",
+            "endDate": "2026-09-24T18:29:59.999Z",
+            "isFree": false,
+            "isRevision": false,
+            "teacherId": null,
+            "isPaused": false,
+            "classPdf": [
+              {
+                "id": "6ad20682a3d5e866aea7e2fa",
+                "_id": "6ad20682a3d5e866aea7e2fa",
+                "title": "वर्तनी (Practice Set 04)",
+                "status": 1,
+                "isFree": false,
+                "isDownloadable": true,
+                "teacherName": "Vidyagram Team",
+                "priority": 0,
+                "mainCategory": "6ace4d459e33840b2256c218",
+                "category": "6ace4d469e33840b2256c21b",
+                "section": "6ace4d469e33840b2256c21f",
+                "topic": null,
+                "createdAt": "2026-10-16T11:12:02.510Z",
+                "updatedAt": "2026-10-16T11:12:02.510Z",
+                "asset": {
+                  "state": "ready",
+                  "mimeType": "application/pdf",
+                  "sizeBytes": 3977375
+                }
+              }
+            ],
+            "classTest": [],
+            "classCreatedAt": "2026-10-13T23:52:07.447Z",
+            "classUpdatedAt": "2026-12-05T04:18:26.489Z",
+            "classId": "6acec4278752d955968be24d",
+            "title": "वर्तनी (Practice Set 04)",
+            "teacherName": "Vidyagram Team",
+            "duration": 3023,
+            "isLive": false,
+            "isYoutubeRedirect": false,
+            "isShort": false,
+            "isChat": false,
+            "isTopper": false,
+            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4471165-1790235217-1473eefe43.png",
+            "class_link": "",
+            "streamStatus": "ended",
+            "hasPlayback": true,
+            "link": "",
+            "viewCount": 5,
+            "uniqueViewCount": 3,
+            "mainCategory": {
+              "_id": "6ace4d459e33840b2256c218",
+              "mainCategoryName": "Vidyagram"
+            },
+            "category": {
+              "_id": "6ace4d469e33840b2256c21b",
+              "categoryName": "All Exams"
+            },
+            "internalSection": {
+              "_id": "6ad5fa94308a95d039c3870c",
+              "sectionName": "Upsssc PET Crash"
+            },
+            "section": {
+              "_id": "6ad5fa94308a95d039c3870c",
+              "sectionName": "Upsssc PET Crash"
+            },
+            "topic": {
+              "_id": "6ad5fa94308a95d039c38715",
+              "topicName": "Hindi"
+            },
+            "subTopic": null,
+            "pdfCount": 1,
+            "videoPosition": 0,
+            "teacherLabel": null,
+            "locked": true,
+            "position": 3
+          },
+          {
+            "_id": "6ad5fa95308a95d039c3874c",
+            "course": "6ad5fa95308a95d039c38735",
+            "priority": 22,
+            "isActive": true,
+            "addedAt": "2026-10-19T11:10:13.320Z",
+            "isCompleted": false,
+            "manualCompleted": false,
+            "isBlinking": false,
+            "isNew": false,
+            "courseClassId": "6ad5fa95308a95d039c3874c",
+            "status": 1,
+            "startDate": "2026-09-25T06:30:00.000Z",
+            "endDate": "2026-09-25T18:29:59.999Z",
+            "isFree": false,
+            "isRevision": false,
+            "teacherId": null,
+            "isPaused": false,
+            "classPdf": [
+              {
+                "id": "6ad20684a3d5e866aea7e2fd",
+                "_id": "6ad20684a3d5e866aea7e2fd",
+                "title": "अनेक शब्दों के लिए एक शब्द (Practice Set 05)",
+                "status": 1,
+                "isFree": false,
+                "isDownloadable": true,
+                "teacherName": "Vidyagram Team",
+                "priority": 0,
+                "mainCategory": "6ace4d459e33840b2256c218",
+                "category": "6ace4d469e33840b2256c21b",
+                "section": "6ace4d469e33840b2256c21f",
+                "topic": null,
+                "createdAt": "2026-10-16T11:12:04.655Z",
+                "updatedAt": "2026-10-16T11:12:04.655Z",
+                "asset": {
+                  "state": "ready",
+                  "mimeType": "application/pdf",
+                  "sizeBytes": 6499572
+                }
+              }
+            ],
+            "classTest": [],
+            "classCreatedAt": "2026-10-13T23:52:10.073Z",
+            "classUpdatedAt": "2026-12-05T01:26:38.955Z",
+            "classId": "6acec42a8752d955968be254",
+            "title": "अनेक शब्दों के लिए एक शब्द (Practice Set 05)",
+            "teacherName": "Vidyagram Team",
+            "duration": 2950,
+            "isLive": false,
+            "isYoutubeRedirect": false,
+            "isShort": false,
+            "isChat": false,
+            "isTopper": false,
+            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4478906-1790321440-26c899815d.png",
+            "class_link": "",
+            "streamStatus": "ended",
+            "hasPlayback": true,
+            "link": "",
+            "viewCount": 2,
+            "uniqueViewCount": 2,
+            "mainCategory": {
+              "_id": "6ace4d459e33840b2256c218",
+              "mainCategoryName": "Vidyagram"
+            },
+            "category": {
+              "_id": "6ace4d469e33840b2256c21b",
+              "categoryName": "All Exams"
+            },
+            "internalSection": {
+              "_id": "6ad5fa94308a95d039c3870c",
+              "sectionName": "Upsssc PET Crash"
+            },
+            "section": {
+              "_id": "6ad5fa94308a95d039c3870c",
+              "sectionName": "Upsssc PET Crash"
+            },
+            "topic": {
+              "_id": "6ad5fa94308a95d039c38715",
+              "topicName": "Hindi"
+            },
+            "subTopic": null,
+            "pdfCount": 1,
+            "videoPosition": 0,
+            "teacherLabel": null,
+            "locked": true,
+            "position": 4
+          },
+          {
+            "_id": "6ad5fa95308a95d039c3874d",
+            "course": "6ad5fa95308a95d039c38735",
+            "priority": 23,
+            "isActive": true,
+            "addedAt": "2026-10-19T11:10:13.320Z",
+            "isCompleted": false,
+            "manualCompleted": false,
+            "isBlinking": false,
+            "isNew": false,
+            "courseClassId": "6ad5fa95308a95d039c3874d",
+            "status": 1,
+            "startDate": "2026-09-26T12:30:00.000Z",
+            "endDate": "2026-09-26T18:29:59.999Z",
+            "isFree": false,
+            "isRevision": false,
+            "teacherId": null,
+            "isPaused": false,
+            "classPdf": [
+              {
+                "id": "6ad20686a3d5e866aea7e300",
+                "_id": "6ad20686a3d5e866aea7e300",
+                "title": "अनेक शब्दों के लिए एक शब्द (Practice Set 06)",
+                "status": 1,
+                "isFree": false,
+                "isDownloadable": true,
+                "teacherName": "Vidyagram Team",
+                "priority": 0,
+                "mainCategory": "6ace4d459e33840b2256c218",
+                "category": "6ace4d469e33840b2256c21b",
+                "section": "6ace4d469e33840b2256c21f",
+                "topic": null,
+                "createdAt": "2026-10-16T11:12:06.432Z",
+                "updatedAt": "2026-10-16T11:12:06.432Z",
+                "asset": {
+                  "state": "ready",
+                  "mimeType": "application/pdf",
+                  "sizeBytes": 6371242
+                }
+              }
+            ],
+            "classTest": [],
+            "classCreatedAt": "2026-10-13T23:52:12.809Z",
+            "classUpdatedAt": "2026-12-02T11:17:10.291Z",
+            "classId": "6acec42c8752d955968be25b",
+            "title": "अनेक शब्दों के लिए एक शब्द (Practice Set 06)",
+            "teacherName": "Vidyagram Team",
+            "duration": 1977,
+            "isLive": false,
+            "isYoutubeRedirect": false,
+            "isShort": false,
+            "isChat": false,
+            "isTopper": false,
+            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4487949-1790428739-258aad8324.png",
+            "class_link": "",
+            "streamStatus": "ended",
+            "hasPlayback": true,
+            "link": "",
+            "viewCount": 1,
+            "uniqueViewCount": 1,
+            "mainCategory": {
+              "_id": "6ace4d459e33840b2256c218",
+              "mainCategoryName": "Vidyagram"
+            },
+            "category": {
+              "_id": "6ace4d469e33840b2256c21b",
+              "categoryName": "All Exams"
+            },
+            "internalSection": {
+              "_id": "6ad5fa94308a95d039c3870c",
+              "sectionName": "Upsssc PET Crash"
+            },
+            "section": {
+              "_id": "6ad5fa94308a95d039c3870c",
+              "sectionName": "Upsssc PET Crash"
+            },
+            "topic": {
+              "_id": "6ad5fa94308a95d039c38715",
+              "topicName": "Hindi"
+            },
+            "subTopic": null,
+            "pdfCount": 1,
+            "videoPosition": 0,
+            "teacherLabel": null,
+            "locked": true,
+            "position": 5
+          },
+          {
+            "_id": "6ad5fa95308a95d039c3874e",
+            "course": "6ad5fa95308a95d039c38735",
+            "priority": 24,
+            "isActive": true,
+            "addedAt": "2026-10-19T11:10:13.320Z",
+            "isCompleted": false,
+            "manualCompleted": false,
+            "isBlinking": false,
+            "isNew": false,
+            "courseClassId": "6ad5fa95308a95d039c3874e",
+            "status": 1,
+            "startDate": "2026-09-28T06:30:00.000Z",
+            "endDate": "2026-09-28T18:29:59.999Z",
+            "isFree": false,
+            "isRevision": false,
+            "teacherId": null,
+            "isPaused": false,
+            "classPdf": [
+              {
+                "id": "6ad20687a3d5e866aea7e303",
+                "_id": "6ad20687a3d5e866aea7e303",
+                "title": "श्रुति सम भिन्नार्थक (Practice Set 07)",
+                "status": 1,
+                "isFree": false,
+                "isDownloadable": true,
+                "teacherName": "Vidyagram Team",
+                "priority": 0,
+                "mainCategory": "6ace4d459e33840b2256c218",
+                "category": "6ace4d469e33840b2256c21b",
+                "section": "6ace4d469e33840b2256c21f",
+                "topic": null,
+                "createdAt": "2026-10-16T11:12:07.617Z",
+                "updatedAt": "2026-10-16T11:12:07.617Z",
+                "asset": {
+                  "state": "ready",
+                  "mimeType": "application/pdf",
+                  "sizeBytes": 2214172
+                }
+              }
+            ],
+            "classTest": [],
+            "classCreatedAt": "2026-10-13T23:52:14.044Z",
+            "classUpdatedAt": "2026-10-14T11:05:16.349Z",
+            "classId": "6acec42e8752d955968be262",
+            "title": "श्रुति सम भिन्नार्थक (Practice Set 07)",
+            "teacherName": "Vidyagram Team",
+            "duration": 2595,
+            "isLive": false,
+            "isYoutubeRedirect": false,
+            "isShort": false,
+            "isChat": false,
+            "isTopper": false,
+            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4494516-1790580104-f540e78219.png",
+            "class_link": "",
+            "streamStatus": "ended",
+            "hasPlayback": true,
+            "link": "",
+            "viewCount": 0,
+            "uniqueViewCount": 0,
+            "mainCategory": {
+              "_id": "6ace4d459e33840b2256c218",
+              "mainCategoryName": "Vidyagram"
+            },
+            "category": {
+              "_id": "6ace4d469e33840b2256c21b",
+              "categoryName": "All Exams"
+            },
+            "internalSection": {
+              "_id": "6ad5fa94308a95d039c3870c",
+              "sectionName": "Upsssc PET Crash"
+            },
+            "section": {
+              "_id": "6ad5fa94308a95d039c3870c",
+              "sectionName": "Upsssc PET Crash"
+            },
+            "topic": {
+              "_id": "6ad5fa94308a95d039c38715",
+              "topicName": "Hindi"
+            },
+            "subTopic": null,
+            "pdfCount": 1,
+            "videoPosition": 0,
+            "teacherLabel": null,
+            "locked": true,
+            "position": 6
+          },
+          {
+            "_id": "6ad5fa95308a95d039c3874f",
+            "course": "6ad5fa95308a95d039c38735",
+            "priority": 25,
+            "isActive": true,
+            "addedAt": "2026-10-19T11:10:13.320Z",
+            "isCompleted": false,
+            "manualCompleted": false,
+            "isBlinking": false,
+            "isNew": false,
+            "courseClassId": "6ad5fa95308a95d039c3874f",
+            "status": 1,
+            "startDate": "2026-09-29T06:30:00.000Z",
+            "endDate": "2026-09-29T18:29:59.999Z",
+            "isFree": false,
+            "isRevision": false,
+            "teacherId": null,
+            "isPaused": false,
+            "classPdf": [
+              {
+                "id": "6ad2068aa3d5e866aea7e306",
+                "_id": "6ad2068aa3d5e866aea7e306",
+                "title": "पर्यायवाची (Practice set 08)",
+                "status": 1,
+                "isFree": false,
+                "isDownloadable": true,
+                "teacherName": "Vidyagram Team",
+                "priority": 0,
+                "mainCategory": "6ace4d459e33840b2256c218",
+                "category": "6ace4d469e33840b2256c21b",
+                "section": "6ace4d469e33840b2256c21f",
+                "topic": null,
+                "createdAt": "2026-10-16T11:12:10.225Z",
+                "updatedAt": "2026-10-16T11:12:10.225Z",
+                "asset": {
+                  "state": "ready",
+                  "mimeType": "application/pdf",
+                  "sizeBytes": 3055185
+                }
+              }
+            ],
+            "classTest": [],
+            "classCreatedAt": "2026-10-13T23:52:16.818Z",
+            "classUpdatedAt": "2026-10-14T11:05:17.044Z",
+            "classId": "6acec4308752d955968be269",
+            "title": "पर्यायवाची (Practice set 08)",
+            "teacherName": "Vidyagram Team",
+            "duration": 2771,
+            "isLive": false,
+            "isYoutubeRedirect": false,
+            "isShort": false,
+            "isChat": false,
+            "isTopper": false,
+            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4502054-1790667043-1a5f560de5.png",
+            "class_link": "",
+            "streamStatus": "ended",
+            "hasPlayback": true,
+            "link": "",
+            "viewCount": 0,
+            "uniqueViewCount": 0,
+            "mainCategory": {
+              "_id": "6ace4d459e33840b2256c218",
+              "mainCategoryName": "Vidyagram"
+            },
+            "category": {
+              "_id": "6ace4d469e33840b2256c21b",
+              "categoryName": "All Exams"
+            },
+            "internalSection": {
+              "_id": "6ad5fa94308a95d039c3870c",
+              "sectionName": "Upsssc PET Crash"
+            },
+            "section": {
+              "_id": "6ad5fa94308a95d039c3870c",
+              "sectionName": "Upsssc PET Crash"
+            },
+            "topic": {
+              "_id": "6ad5fa94308a95d039c38715",
+              "topicName": "Hindi"
+            },
+            "subTopic": null,
+            "pdfCount": 1,
+            "videoPosition": 0,
+            "teacherLabel": null,
+            "locked": true,
+            "position": 7
+          },
+          {
+            "_id": "6ad5fa95308a95d039c38750",
+            "course": "6ad5fa95308a95d039c38735",
+            "priority": 26,
+            "isActive": true,
+            "addedAt": "2026-10-19T11:10:13.320Z",
+            "isCompleted": false,
+            "manualCompleted": false,
+            "isBlinking": false,
+            "isNew": false,
+            "courseClassId": "6ad5fa95308a95d039c38750",
+            "status": 1,
+            "startDate": "2026-09-30T06:30:00.000Z",
+            "endDate": "2026-09-30T18:29:59.999Z",
+            "isFree": false,
+            "isRevision": false,
+            "teacherId": null,
+            "isPaused": false,
+            "classPdf": [
+              {
+                "id": "6ad2068ba3d5e866aea7e309",
+                "_id": "6ad2068ba3d5e866aea7e309",
+                "title": "रचना एवं रचनाकार (Practice set 09)",
+                "status": 1,
+                "isFree": false,
+                "isDownloadable": true,
+                "teacherName": "Vidyagram Team",
+                "priority": 0,
+                "mainCategory": "6ace4d459e33840b2256c218",
+                "category": "6ace4d469e33840b2256c21b",
+                "section": "6ace4d469e33840b2256c21f",
+                "topic": null,
+                "createdAt": "2026-10-16T11:12:11.298Z",
+                "updatedAt": "2026-10-16T11:12:11.298Z",
+                "asset": {
+                  "state": "ready",
+                  "mimeType": "application/pdf",
+                  "sizeBytes": 1665206
+                }
+              }
+            ],
+            "classTest": [],
+            "classCreatedAt": "2026-10-13T23:52:18.122Z",
+            "classUpdatedAt": "2026-12-03T09:26:24.118Z",
+            "classId": "6acec4328752d955968be270",
+            "title": "रचना एवं रचनाकार (Practice set 09)",
+            "teacherName": "Vidyagram Team",
+            "duration": 1732,
+            "isLive": false,
+            "isYoutubeRedirect": false,
+            "isShort": false,
+            "isChat": false,
+            "isTopper": false,
+            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4509925-1790752193.png",
+            "class_link": "",
+            "streamStatus": "ended",
+            "hasPlayback": true,
+            "link": "",
+            "viewCount": 4,
+            "uniqueViewCount": 3,
+            "mainCategory": {
+              "_id": "6ace4d459e33840b2256c218",
+              "mainCategoryName": "Vidyagram"
+            },
+            "category": {
+              "_id": "6ace4d469e33840b2256c21b",
+              "categoryName": "All Exams"
+            },
+            "internalSection": {
+              "_id": "6ad5fa94308a95d039c3870c",
+              "sectionName": "Upsssc PET Crash"
+            },
+            "section": {
+              "_id": "6ad5fa94308a95d039c3870c",
+              "sectionName": "Upsssc PET Crash"
+            },
+            "topic": {
+              "_id": "6ad5fa94308a95d039c38715",
+              "topicName": "Hindi"
+            },
+            "subTopic": null,
+            "pdfCount": 1,
+            "videoPosition": 0,
+            "teacherLabel": null,
+            "locked": true,
+            "position": 8
+          },
+          {
+            "_id": "6ad5fa95308a95d039c38751",
+            "course": "6ad5fa95308a95d039c38735",
+            "priority": 27,
+            "isActive": true,
+            "addedAt": "2026-10-19T11:10:13.320Z",
+            "isCompleted": false,
+            "manualCompleted": false,
+            "isBlinking": false,
+            "isNew": false,
+            "courseClassId": "6ad5fa95308a95d039c38751",
+            "status": 1,
+            "startDate": "2026-10-02T06:30:00.000Z",
+            "endDate": "2026-10-02T18:29:59.999Z",
+            "isFree": false,
+            "isRevision": false,
+            "teacherId": null,
+            "isPaused": false,
+            "classPdf": [
+              {
+                "id": "6ad2068ea3d5e866aea7e30c",
+                "_id": "6ad2068ea3d5e866aea7e30c",
+                "title": "रचना एवं रचनाकार (Practice set 10)",
+                "status": 1,
+                "isFree": false,
+                "isDownloadable": true,
+                "teacherName": "Vidyagram Team",
+                "priority": 0,
+                "mainCategory": "6ace4d459e33840b2256c218",
+                "category": "6ace4d469e33840b2256c21b",
+                "section": "6ace4d469e33840b2256c21f",
+                "topic": null,
+                "createdAt": "2026-10-16T11:12:14.043Z",
+                "updatedAt": "2026-10-16T11:12:14.043Z",
+                "asset": {
+                  "state": "ready",
+                  "mimeType": "application/pdf",
+                  "sizeBytes": 5449759
+                }
+              }
+            ],
+            "classTest": [],
+            "classCreatedAt": "2026-10-13T23:52:19.255Z",
+            "classUpdatedAt": "2026-12-02T12:26:31.644Z",
+            "classId": "6acec4338752d955968be277",
+            "title": "रचना एवं रचनाकार (Practice set 10)",
+            "teacherName": "Vidyagram Team",
+            "duration": 2075,
+            "isLive": false,
+            "isYoutubeRedirect": false,
+            "isShort": false,
+            "isChat": false,
+            "isTopper": false,
+            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4525030-1790925525.png",
+            "class_link": "",
+            "streamStatus": "ended",
+            "hasPlayback": true,
+            "link": "",
+            "viewCount": 2,
+            "uniqueViewCount": 2,
+            "mainCategory": {
+              "_id": "6ace4d459e33840b2256c218",
+              "mainCategoryName": "Vidyagram"
+            },
+            "category": {
+              "_id": "6ace4d469e33840b2256c21b",
+              "categoryName": "All Exams"
+            },
+            "internalSection": {
+              "_id": "6ad5fa94308a95d039c3870c",
+              "sectionName": "Upsssc PET Crash"
+            },
+            "section": {
+              "_id": "6ad5fa94308a95d039c3870c",
+              "sectionName": "Upsssc PET Crash"
+            },
+            "topic": {
+              "_id": "6ad5fa94308a95d039c38715",
+              "topicName": "Hindi"
+            },
+            "subTopic": null,
+            "pdfCount": 1,
+            "videoPosition": 0,
+            "teacherLabel": null,
+            "locked": true,
+            "position": 9
+          },
+          {
+            "_id": "6ad5fa95308a95d039c38752",
+            "course": "6ad5fa95308a95d039c38735",
+            "priority": 28,
+            "isActive": true,
+            "addedAt": "2026-10-19T11:10:13.320Z",
+            "isCompleted": false,
+            "manualCompleted": false,
+            "isBlinking": false,
+            "isNew": false,
+            "courseClassId": "6ad5fa95308a95d039c38752",
+            "status": 1,
+            "startDate": "2026-10-05T06:30:00.000Z",
+            "endDate": "2026-10-05T18:29:59.999Z",
+            "isFree": false,
+            "isRevision": false,
+            "teacherId": null,
+            "isPaused": false,
+            "classPdf": [
+              {
+                "id": "6ad2068fa3d5e866aea7e30f",
+                "_id": "6ad2068fa3d5e866aea7e30f",
+                "title": "गद्यांश (Practice set 11)",
+                "status": 1,
+                "isFree": false,
+                "isDownloadable": true,
+                "teacherName": "Vidyagram Team",
+                "priority": 0,
+                "mainCategory": "6ace4d459e33840b2256c218",
+                "category": "6ace4d469e33840b2256c21b",
+                "section": "6ace4d469e33840b2256c21f",
+                "topic": null,
+                "createdAt": "2026-10-16T11:12:15.907Z",
+                "updatedAt": "2026-10-16T11:12:15.907Z",
+                "asset": {
+                  "state": "ready",
+                  "mimeType": "application/pdf",
+                  "sizeBytes": 9262500
+                }
+              }
+            ],
+            "classTest": [],
+            "classCreatedAt": "2026-10-13T23:52:20.348Z",
+            "classUpdatedAt": "2026-12-02T12:26:34.157Z",
+            "classId": "6acec4348752d955968be27e",
+            "title": "गद्यांश (Practice set 11)",
+            "teacherName": "Vidyagram Team",
+            "duration": 1815,
+            "isLive": false,
+            "isYoutubeRedirect": false,
+            "isShort": false,
+            "isChat": false,
+            "isTopper": false,
+            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4541169-1791184549.png",
+            "class_link": "",
+            "streamStatus": "ended",
+            "hasPlayback": true,
+            "link": "",
+            "viewCount": 1,
+            "uniqueViewCount": 1,
+            "mainCategory": {
+              "_id": "6ace4d459e33840b2256c218",
+              "mainCategoryName": "Vidyagram"
+            },
+            "category": {
+              "_id": "6ace4d469e33840b2256c21b",
+              "categoryName": "All Exams"
+            },
+            "internalSection": {
+              "_id": "6ad5fa94308a95d039c3870c",
+              "sectionName": "Upsssc PET Crash"
+            },
+            "section": {
+              "_id": "6ad5fa94308a95d039c3870c",
+              "sectionName": "Upsssc PET Crash"
+            },
+            "topic": {
+              "_id": "6ad5fa94308a95d039c38715",
+              "topicName": "Hindi"
+            },
+            "subTopic": null,
+            "pdfCount": 1,
+            "videoPosition": 0,
+            "teacherLabel": null,
+            "locked": true,
+            "position": 10
+          },
+          {
+            "_id": "6ad5fa95308a95d039c38753",
+            "course": "6ad5fa95308a95d039c38735",
+            "priority": 29,
+            "isActive": true,
+            "addedAt": "2026-10-19T11:10:13.320Z",
+            "isCompleted": false,
+            "manualCompleted": false,
+            "isBlinking": false,
+            "isNew": false,
+            "courseClassId": "6ad5fa95308a95d039c38753",
+            "status": 1,
+            "startDate": "2026-10-08T06:30:00.000Z",
+            "endDate": "2026-10-08T18:29:59.999Z",
+            "isFree": false,
+            "isRevision": false,
+            "teacherId": null,
+            "isPaused": false,
+            "classPdf": [
+              {
+                "id": "6ad20691a3d5e866aea7e312",
+                "_id": "6ad20691a3d5e866aea7e312",
+                "title": "सभी टॉपिक का निचोड़",
+                "status": 1,
+                "isFree": false,
+                "isDownloadable": true,
+                "teacherName": "Vidyagram Team",
+                "priority": 0,
+                "mainCategory": "6ace4d459e33840b2256c218",
+                "category": "6ace4d469e33840b2256c21b",
+                "section": "6ace4d469e33840b2256c21f",
+                "topic": null,
+                "createdAt": "2026-10-16T11:12:17.694Z",
+                "updatedAt": "2026-10-16T11:12:17.694Z",
+                "asset": {
+                  "state": "ready",
+                  "mimeType": "application/pdf",
+                  "sizeBytes": 6867511
+                }
+              }
+            ],
+            "classTest": [],
+            "classCreatedAt": "2026-10-13T23:52:21.497Z",
+            "classUpdatedAt": "2026-11-30T07:52:52.704Z",
+            "classId": "6acec4358752d955968be285",
+            "title": "सभी टॉपिक का निचोड़",
+            "teacherName": "Vidyagram Team",
+            "duration": 1680,
+            "isLive": false,
+            "isYoutubeRedirect": false,
+            "isShort": false,
+            "isChat": false,
+            "isTopper": false,
+            "image": "https://hranker-server-v2.b-cdn.net/781/classes/thumbnails/vid_armaths-data_4564321-1791443572.png",
+            "class_link": "",
+            "streamStatus": "ended",
+            "hasPlayback": true,
+            "link": "",
+            "viewCount": 1,
+            "uniqueViewCount": 1,
+            "mainCategory": {
+              "_id": "6ace4d459e33840b2256c218",
+              "mainCategoryName": "Vidyagram"
+            },
+            "category": {
+              "_id": "6ace4d469e33840b2256c21b",
+              "categoryName": "All Exams"
+            },
+            "internalSection": {
+              "_id": "6ad5fa94308a95d039c3870c",
+              "sectionName": "Upsssc PET Crash"
+            },
+            "section": {
+              "_id": "6ad5fa94308a95d039c3870c",
+              "sectionName": "Upsssc PET Crash"
+            },
+            "topic": {
+              "_id": "6ad5fa94308a95d039c38715",
+              "topicName": "Hindi"
+            },
+            "subTopic": null,
+            "pdfCount": 1,
+            "videoPosition": 0,
+            "teacherLabel": null,
+            "locked": true,
+            "position": 11
           }
         ],
         "pdfs": []
       }
     },
-    "2052::[]": {
+    "6ad5f95b308a95d039c2c960::[]": {
       "state": 200,
+      "msg": "Folder retrieved successfully",
       "data": {
         "path": [],
         "folders": [
           {
-            "id": "2440",
-            "name": "Current Affairs (आदर्श सर )",
-            "image": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/b9842db8b5ca61fb2076b1cd/e6b7cae92894be2089b4c63c.bin",
-            "videos": 6,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "1710333",
-            "name": "History By Darshan Sir",
-            "image": "",
-            "videos": 5,
-            "pdfs": 0,
-            "position": 1
-          },
-          {
-            "id": "5327958",
-            "name": "POLITY BY ADITI KASANA MAM",
-            "image": "",
-            "videos": 5,
-            "pdfs": 0,
-            "position": 2
-          },
-          {
-            "id": "5327960",
-            "name": "Hindi By PC Sir",
-            "image": "",
-            "videos": 5,
-            "pdfs": 0,
-            "position": 3
-          },
-          {
-            "id": "5327962",
-            "name": "UK GK By Aditi Mam",
-            "image": "",
-            "videos": 5,
-            "pdfs": 0,
-            "position": 4
-          },
-          {
-            "id": "5327965",
-            "name": "Reasoning By Anshu Mam",
-            "image": "",
-            "videos": 5,
-            "pdfs": 0,
-            "position": 5
+            "name": "MATHEMATICS",
+            "videos": 428,
+            "pdfs": 174,
+            "locked": true,
+            "position": 0,
+            "image": "https://hranker-server-v2.b-cdn.net/781/course-outline/1429f59aa01238a7481bef010a1ea730.jpeg"
           }
         ],
         "classes": [],
-        "pdfs": []
-      }
-    },
-    "2052::[\"Current Affairs (आदर्श सर )\"]": {
-      "state": 200,
-      "data": {
-        "path": [
-          "Current Affairs (आदर्श सर )"
-        ],
-        "sid": "2440",
-        "folders": [
-          {
-            "id": "43383",
-            "sid": "2440",
-            "name": "Weekly Revision",
-            "image": "",
-            "videos": 1,
-            "pdfs": 0,
-            "position": 0
-          },
-          {
-            "id": "4884158",
-            "sid": "2440",
-            "name": "December Current Affairs 2026",
-            "image": "",
-            "videos": 5,
-            "pdfs": 0,
-            "position": 1
-          }
-        ],
-        "classes": [],
-        "pdfs": []
-      }
-    },
-    "2052::[\"Current Affairs (आदर्श सर )\",\"Weekly Revision\"]": {
-      "state": 200,
-      "data": {
-        "path": [
-          "Current Affairs (आदर्श सर )",
-          "Weekly Revision"
-        ],
-        "sid": "2440",
-        "tid": "43383",
-        "folders": [],
-        "classes": [
-          {
-            "classId": "445411",
-            "_id": "445411",
-            "title": "1 Dec to 12 Dec Current Affairs Revision",
-            "teacherName": "",
-            "duration": 0,
-            "isLive": false,
-            "image": "https://media-legacy.rojgarwithankit.co.in/course-images/7dc62123-b753-435a-a7e8-edae599b33a5.jpg",
-            "ytFlag": 0,
-            "folder_wise_course": 0,
-            "material_type": "VIDEO",
-            "pdfCount": 2,
-            "position": 0
-          }
-        ],
         "pdfs": []
       }
     }
@@ -449,8 +1143,6 @@
   "keys": {
     "activeDeviceId": "",
     "verifiedKeys": {},
-    "verifiedDevices": {},
-    "rwaToken": "",
-    "rwaUserId": ""
+    "verifiedDevices": {}
   }
 }
