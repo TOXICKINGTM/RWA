@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="referrer" content="no-referrer">
-<title>L2R STUDY — Vidyagram Batches</title>
-<meta name="description" content="L2R STUDY Vidyagram batches, lectures and notes">
+<title>L2R STUDY — RWA Batches</title>
+<meta name="description" content="L2R STUDY RWA batches, lectures, live classes and notes">
 <link rel="icon" type="image/jpeg" href="https://i.ibb.co/GfN6H9cB/IMG-20261128-091909-354.jpg">
 <link rel="apple-touch-icon" href="https://i.ibb.co/GfN6H9cB/IMG-20261128-091909-354.jpg">
 <meta property="og:title" content="L2R STUDY">
-<meta property="og:description" content="L2R STUDY Vidyagram batches, lectures and notes">
+<meta property="og:description" content="L2R STUDY RWA batches, lectures, live classes and notes">
 <meta property="og:image" content="https://i.ibb.co/GfN6H9cB/IMG-20261128-091909-354.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://i.ibb.co/GfN6H9cB/IMG-20261128-091909-354.jpg">
@@ -211,6 +211,10 @@ body.lock{overflow:hidden}
     String(s ?? '').replace(/[&<>"']/g, (c) => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[c]));
+  const safeHttpUrl = (u) => {
+    const t = String(u || '').trim();
+    return /^https?:\/\//i.test(t) ? t : '';
+  };
 
   const fmtSize = (bytes) => {
     const n = Number(bytes);
@@ -429,9 +433,9 @@ body.lock{overflow:hidden}
   const FORCE_CLASS_REFRESH = new Set();
 
   function batchTitle(id) {
-    if (!BATCHES) return 'Vidyagram Batch';
+    if (!BATCHES) return 'RWA Batch';
     const b = BATCHES.find((x) => x.id === id);
-    return b ? b.title : 'Vidyagram Batch';
+    return b ? b.title : 'RWA Batch';
   }
 
   async function loadBatches() {
@@ -458,24 +462,25 @@ body.lock{overflow:hidden}
     const folders = (Array.isArray(d.folders) ? d.folders : [])
       .filter((f) => f && f.name)
       .map((f, idx) => ({
+        id: String(f.id || '').trim(),
         name: String(f.name).trim(),
         videos: Number(f.videos) || 0,
         pdfs: Number(f.pdfs) || 0,
-        image: /^https?:\/\//i.test(String(f.image || '').trim()) ? String(f.image).trim() : '',
+        image: safeHttpUrl(f.image),
         position: Number.isFinite(Number(f.position)) ? Number(f.position) : idx
       }))
       .sort((a, b) => a.position - b.position);
 
     const classes = (Array.isArray(d.classes) ? d.classes : [])
-      .filter((c) => c && (c.classId || c._id || c.courseClassId))
+      .filter((c) => c && (c.classId || c._id || c.courseClassId || c.id))
       .map((c, idx) => {
-        const cid = String(c.classId || c._id || c.courseClassId).trim();
+        const cid = String(c.classId || c._id || c.courseClassId || c.id).trim();
         const pdfs = (Array.isArray(c.classPdf) ? c.classPdf : [])
           .filter((p) => p && (p.id || p._id || p.url || p.pdf_link))
           .map((p, pidx) => ({
             id: String(p.id || p._id || ('pdf-' + pidx)).trim(),
             name: String(p.title || p.name || 'Class PDF').trim(),
-            url: /^https?:\/\//i.test(String(p.url || p.pdf_link || '').trim()) ? String(p.url || p.pdf_link).trim() : '',
+            url: safeHttpUrl(p.url || p.pdf_link),
             size: p.asset && p.asset.sizeBytes ? p.asset.sizeBytes : (Number(p.size) || 0)
           }));
         return {
@@ -484,8 +489,11 @@ body.lock{overflow:hidden}
           teacher: String(c.teacherName || '').trim(),
           duration: fmtDur(c.duration),
           live: c.isLive === true,
-          thumb: /^https?:\/\//i.test(String(c.image || '').trim()) ? String(c.image).trim() : '',
-          directLink: /^https?:\/\//i.test(String(c.class_link || c.link || '').trim()) ? String(c.class_link || c.link).trim() : '',
+          liveStatus: String(c.liveStatus || '').trim(),
+          dateText: String(c.dateText || '').trim(),
+          isLiveHub: c.isLiveHub === true,
+          thumb: safeHttpUrl(c.image || c.thumbnail),
+          directLink: safeHttpUrl(c.class_link || c.link),
           localMedia: c.localMedia && typeof c.localMedia === 'object' ? c.localMedia : null,
           topic: (c.topic && c.topic.topicName) || (c.section && c.section.sectionName) || '',
           subTopic: (c.subTopic && c.subTopic.subTopicName) || '',
@@ -501,24 +509,43 @@ body.lock{overflow:hidden}
       .map((p, idx) => ({
         id: String(p.id || p._id || ('pdf-' + idx)).trim(),
         title: String(p.title || p.name || 'Untitled PDF').trim(),
-        url: /^https?:\/\//i.test(String(p.url || p.pdf_link || '').trim()) ? String(p.url || p.pdf_link).trim() : '',
+        url: safeHttpUrl(p.url || p.pdf_link),
         teacher: String(p.teacherName || '').trim(),
         size: p.asset && p.asset.sizeBytes ? p.asset.sizeBytes : (Number(p.size) || 0),
         position: Number.isFinite(Number(p.position)) ? Number(p.position) : idx
       }))
       .sort((a, b) => a.position - b.position);
 
-    const out = { path: pathArr || [], folders, classes, pdfs };
+    const links = (Array.isArray(d.links) ? d.links : [])
+      .filter((l) => l && safeHttpUrl(l.url))
+      .map((l) => ({
+        name: String(l.name || 'Course Link').trim(),
+        url: safeHttpUrl(l.url),
+        image: safeHttpUrl(l.image)
+      }));
+
+    const testSeries = (Array.isArray(d.testSeries) ? d.testSeries : [])
+      .filter((t) => t && (t.id || t.title))
+      .map((t) => ({
+        id: String(t.id || ''),
+        title: String(t.title || 'Test Series').trim(),
+        image: safeHttpUrl(t.image)
+      }));
+
+    const out = { path: pathArr || [], folders, classes, pdfs, links, testSeries };
     FOLDER_CACHE.set(key, out);
     return out;
   }
 
-  async function loadClassDetails(courseId, classId, force = false) {
-    const key = courseId + '::' + classId;
-    const shouldRefresh = force || FORCE_CLASS_REFRESH.has(key);
-    FORCE_CLASS_REFRESH.delete(key);
+  async function loadClassDetails(courseId, classId, force = false, isLive = false) {
+    const key = courseId + '::' + classId + (isLive ? '::live' : '');
+    const shouldRefresh = force || FORCE_CLASS_REFRESH.has(courseId + '::' + classId);
+    FORCE_CLASS_REFRESH.delete(courseId + '::' + classId);
     if (!shouldRefresh && CLASS_CACHE.has(key)) return CLASS_CACHE.get(key);
-    const qs = shouldRefresh ? '?refresh=1' : '';
+    const params = new URLSearchParams();
+    if (shouldRefresh) params.set('refresh', '1');
+    if (isLive) params.set('live', '1');
+    const qs = params.toString() ? '?' + params.toString() : '';
     const raw = await fetchJSON(
       `/api/vd/${enc(courseId)}/classes/${enc(classId)}${qs}`,
       { headers: { 'x-device-id': getDeviceId() } }
@@ -541,10 +568,10 @@ body.lock{overflow:hidden}
     );
     const payload = raw && raw.data !== undefined ? raw.data : raw;
     const item = Array.isArray(payload) ? payload[0] : payload;
-    const url =
-      (item && (item.pdf_link || item.pdfUrl || item.pdf_url || item.file_url || item.fileUrl || item.signedUrl || item.downloadUrl || item.download_url || item.download_link || item.url)) ||
-      '';
-    if (!/^https?:\/\//i.test(url)) throw new Error('PDF link nahi mila.');
+    const url = safeHttpUrl(
+      item && (item.pdf_link || item.pdfUrl || item.pdf_url || item.file_url || item.fileUrl || item.signedUrl || item.downloadUrl || item.download_url || item.download_link || item.url)
+    );
+    if (!url) throw new Error('PDF link nahi mila.');
     PDF_CACHE.set(key, url);
     return url;
   }
@@ -1154,7 +1181,7 @@ body.lock{overflow:hidden}
     }
   }
 
-  async function openProtectedBatchRoute(courseId, pathArr, classId, tab) {
+  async function openProtectedBatchRoute(courseId, pathArr, classId, tab, isLiveReq = false) {
     const tok = ++navTok;
     if (!getAccessToken()) {
       renderBatchAccessGate(courseId, () => route());
@@ -1167,23 +1194,37 @@ body.lock{overflow:hidden}
       return;
     }
     if (classId) {
-      return viewClass(courseId, classId, pathArr);
+      return viewClass(courseId, classId, pathArr, isLiveReq);
     }
     return viewBatch(courseId, pathArr, tab);
   }
 
   /* ---------- Views: Batches List ---------- */
+  const RWA_CATEGORIES = [
+    { id: 'all', name: 'All Batches', keywords: [] },
+    { id: 'railway', name: 'Railway Exams', keywords: ['rrb', 'railway', 'ntpc', 'station master', 'group d', 'group-d'] },
+    { id: 'ssc', name: 'SSC Exams', keywords: ['ssc', 'cgl', 'chsl', 'gd', 'mts', 'mains'] },
+    { id: 'teaching', name: 'Teaching & TET', keywords: ['tet', 'supertet', 'tgt', 'pgt', 'prashikshan', 'teaching'] },
+    { id: 'defence', name: 'Defence & Army', keywords: ['army', 'airforce', 'navy', 'coast guard', 'nda', 'defence', 'yoddha'] },
+    { id: 'police', name: 'Police Exams', keywords: ['police', 'constable', 'si', 'upsi', 'thanedar', 'khaki'] },
+    { id: 'ugc', name: 'UGC NET', keywords: ['ugc', 'net', 'acharya', 'professor'] },
+    { id: 'banking', name: 'Banking Exams', keywords: ['bank', 'ibps', 'rrb po', 'clerk', 'chaupal'] },
+    { id: 'state', name: 'State & Board Exams', keywords: ['up board', 'bihar board', 'patwari', 'upsssc', 'sainik', 'polytechnic', 'haryana'] }
+  ];
   let lq = '';
+  let lcat = 'all';
   let lshown = 24;
 
   function bcard(b, n) {
     const href = '#/b/' + enc(b.id);
     const tone = n % 2 ? 'blue' : 'red';
-    const img = b.banner || BRAND_IMG;
+    const img = safeHttpUrl(b.banner) || BRAND_IMG;
+    const meta = [b.exam, b.validityLabel].filter(Boolean).join(' • ');
     return `<div class="bc ${tone}">
       <div class="bl"><i></i>L2R STUDY</div>
       <img class="bimg" loading="lazy" referrerpolicy="no-referrer" src="${esc(img)}" alt="" data-orig="${esc(img)}" data-fb="${esc(BRAND_IMG)}" onerror="if(!this.dataset.px&&this.dataset.orig!==this.dataset.fb){this.dataset.px='1';this.src='/api/vd/proxy?url='+encodeURIComponent(this.dataset.orig);}else if(this.src!==this.dataset.fb){this.src=this.dataset.fb;}">
       <h3>${esc(b.title)}</h3>
+      ${meta ? `<div style="text-align:center;font-size:11.5px;color:var(--muted);margin:-6px 4px 12px">${esc(meta)}</div>` : ''}
       <a class="enter" href="${href}">${PLAYF} Enter Batch</a>
     </div>`;
   }
@@ -1191,7 +1232,15 @@ body.lock{overflow:hidden}
   function listBody() {
     const all = BATCHES || [];
     const term = lq.trim().toLowerCase();
-    const rows = term ? all.filter((b) => b.title.toLowerCase().includes(term)) : all;
+    const catObj = RWA_CATEGORIES.find((c) => c.id === lcat);
+    const rows = all.filter((b) => {
+      const hay = (b.title + ' ' + (b.exam || '')).toLowerCase();
+      if (term && !hay.includes(term)) return false;
+      if (catObj && catObj.keywords.length) {
+        return catObj.keywords.some((kw) => hay.includes(kw));
+      }
+      return true;
+    });
     const vis = rows.slice(0, lshown);
     return (
       (vis.map(bcard).join('') || '<p class="msg">Koi batch nahi mila.</p>') +
@@ -1205,9 +1254,13 @@ body.lock{overflow:hidden}
     const err = BATCHES_ERR
       ? `<div class="warn"><b>Batches load nahi ho paaye:</b> ${esc(BATCHES_ERR.message)}<div class="row"><button class="btn sm" data-act="retryList">Retry</button></div></div>`
       : '';
-    app.innerHTML = `<div class="brandbar"><img class="logo" src="${BRAND_IMG}" alt="L2R STUDY"><b>L2R STUDY</b><span class="dot"></span><span class="sub">Vidyagram</span></div>
+    const catHtml = `<div class="chips" style="margin:0 0 14px">${RWA_CATEGORIES.map(
+      (c) => `<button class="chip ${c.id === lcat ? 'on' : ''}" data-act="cat" data-v="${esc(c.id)}">${esc(c.name)}</button>`
+    ).join('')}</div>`;
+    app.innerHTML = `<div class="brandbar"><img class="logo" src="${BRAND_IMG}" alt="L2R STUDY"><b>L2R STUDY</b><span class="dot"></span><span class="sub">RWA</span></div>
       <div class="plist">
-        <div class="sin2">${ic('search')}<input id="bs" value="${esc(lq)}" placeholder="Search Vidyagram batches..." autocomplete="off"></div>
+        <div class="sin2">${ic('search')}<input id="bs" value="${esc(lq)}" placeholder="Search RWA batches..." autocomplete="off"></div>
+        ${catHtml}
         ${err}
         <div id="llist">${listBody()}</div>
       </div>`;
@@ -1255,10 +1308,21 @@ body.lock{overflow:hidden}
   };
 
   function lecCard(courseId, pathArr, c) {
-    const qs = pathArr && pathArr.length ? '?path=' + enc(JSON.stringify(pathArr)) : '';
+    const qsObj = new URLSearchParams();
+    if (pathArr && pathArr.length) qsObj.set('path', JSON.stringify(pathArr));
+    if (c.isLiveHub || c.live) qsObj.set('live', '1');
+    const qs = qsObj.toString() ? '?' + qsObj.toString() : '';
     const href = `#/b/${enc(courseId)}/c/${enc(c.id)}${qs}`;
-    const meta = [c.teacher, c.pdfs && c.pdfs.length ? c.pdfs.length + ' PDF' : ''].filter(Boolean).join(' • ');
-    const img = c.thumb || BRAND_IMG;
+    const meta = [c.teacher, c.dateText, c.pdfs && c.pdfs.length ? c.pdfs.length + ' PDF' : ''].filter(Boolean).join(' • ');
+    const img = safeHttpUrl(c.thumb) || BRAND_IMG;
+    const badge =
+      c.liveStatus === 'live'
+        ? '<em class="lv">LIVE</em>'
+        : c.liveStatus === 'upcoming'
+          ? '<em class="lv" style="background:#1c2538;color:var(--blue)">UPCOMING</em>'
+          : c.live
+            ? '<em class="lv">LIVE</em>'
+            : '';
     return `<a class="lc" href="${href}">
       <span class="th">
         <img loading="lazy" referrerpolicy="no-referrer" src="${esc(img)}" alt="" data-orig="${esc(img)}" data-fb="${esc(BRAND_IMG)}" onerror="if(!this.dataset.px&&this.dataset.orig!==this.dataset.fb){this.dataset.px='1';this.src='/api/vd/proxy?url='+encodeURIComponent(this.dataset.orig);}else if(this.src!==this.dataset.fb){this.src=this.dataset.fb;}">
@@ -1266,7 +1330,7 @@ body.lock{overflow:hidden}
         ${c.duration ? `<span class="dur">${esc(c.duration)}</span>` : ''}
       </span>
       <span class="lt2">
-        ${esc(c.title)}${c.live ? '<em class="lv">LIVE</em>' : ''}
+        ${esc(c.title)}${badge}
         ${meta ? `<small>${esc(meta)}</small>` : ''}
       </span>
     </a>`;
@@ -1331,18 +1395,35 @@ body.lock{overflow:hidden}
     }
 
     if (activeTab === 'live') {
-      const liveRows = data.classes.filter((c) => c.live);
+      const liveRows = data.classes;
       bodyHtml += liveRows.length
-        ? `<div class="rtitle">Live Classes</div>` + liveRows.map((c) => lecCard(courseId, pathArr, c)).join('')
-        : '<p class="msg">Is folder me abhi koi live lecture nahi hai.</p>';
+        ? `<div class="rtitle">Live &amp; Recent Classes</div>` + liveRows.map((c) => lecCard(courseId, pathArr, c)).join('')
+        : '<p class="msg">Is batch me abhi koi live ya upcoming class nahi hai.</p>';
     } else if (activeTab === 'test') {
+      const testSeriesRows = data.testSeries || [];
       const testRows = data.classes.filter(
         (c) => (c.tests && c.tests.length) || /test|quiz|mock/i.test(c.title)
       );
-      bodyHtml += testRows.length
-        ? `<div class="sec blue">${ic('award', 16)}टेस्ट (${testRows.length})</div>` +
-          testRows.map((c) => lecCard(courseId, pathArr, c)).join('')
-        : '<p class="msg">अभी कोई टेस्ट उपलब्ध नहीं है</p>';
+      if (testSeriesRows.length) {
+        bodyHtml +=
+          `<div class="sec blue">${ic('award', 16)}टेस्ट सीरीज़ (${testSeriesRows.length})</div>` +
+          testSeriesRows
+            .map(
+              (ts) => `<div class="frow">
+                <span class="ftile">${ts.image ? `<img loading="lazy" referrerpolicy="no-referrer" src="${esc(ts.image)}" alt="">` : ic('award', 20)}</span>
+                <span class="ftx"><b>${esc(ts.title)}</b><small>RWA Test Series</small></span>
+              </div>`
+            )
+            .join('');
+      }
+      if (testRows.length) {
+        bodyHtml +=
+          `<div class="sec blue">${ic('award', 16)}टेस्ट (${testRows.length})</div>` +
+          testRows.map((c) => lecCard(courseId, pathArr, c)).join('');
+      }
+      if (!testSeriesRows.length && !testRows.length) {
+        bodyHtml += '<p class="msg">अभी कोई टेस्ट उपलब्ध नहीं है</p>';
+      }
     } else {
       if (data.folders.length) {
         bodyHtml +=
@@ -1359,7 +1440,7 @@ body.lock{overflow:hidden}
             .join('');
       }
 
-      if (data.classes.length) {
+      if (pathArr.length && data.classes.length) {
         bodyHtml += `<div class="sec blue">${ic('radio', 16)}लेक्चर्स (${data.classes.length})</div>`;
         if (data.classes.length > 8) {
           bodyHtml += `<div class="sin2" style="margin-top:8px">${ic('search')}<input id="cs" placeholder="Search classes..." autocomplete="off"></div>`;
@@ -1373,19 +1454,23 @@ body.lock{overflow:hidden}
           data.pdfs.map((p) => pdfRow(courseId, p)).join('');
       }
 
-      if (!data.folders.length && !data.classes.length && !data.pdfs.length) {
+      if (!data.folders.length && !(pathArr.length && data.classes.length) && !data.pdfs.length) {
         bodyHtml += '<p class="msg">Is folder me abhi koi content nahi hai.</p>';
       }
 
       if (!pathArr.length) {
+        const courseLinks = (data.links || []).map((l) => [l.name, l.url]);
+        const allLinks = [...courseLinks, ...LINKS];
         bodyHtml +=
-          `<div class="sec blue">${ic('ext', 16)}उपयोगी लिंक्स (${LINKS.length})</div>` +
-          LINKS.map(
-            (l) => `<a class="frow" href="${esc(l[1])}" target="_blank" rel="noopener">
-              <span class="ftile g">${ic('ext', 19)}</span>
-              <span class="ftx"><b>${esc(l[0])}</b><small>External Link</small></span>
-            </a>`
-          ).join('');
+          `<div class="sec blue">${ic('ext', 16)}उपयोगी लिंक्स (${allLinks.length})</div>` +
+          allLinks
+            .map(
+              (l) => `<a class="frow" href="${esc(l[1])}" target="_blank" rel="noopener">
+                <span class="ftile g">${ic('ext', 19)}</span>
+                <span class="ftx"><b>${esc(l[0])}</b><small>External Link</small></span>
+              </a>`
+            )
+            .join('');
       }
     }
 
@@ -1417,9 +1502,9 @@ body.lock{overflow:hidden}
   }
 
   /* ---------- Views: Class / Lecture Player ---------- */
-  async function viewClass(courseId, classId, pathArr) {
+  async function viewClass(courseId, classId, pathArr, isLiveReq = false) {
     const tok = ++navTok;
-    const backHref = batchHref(courseId, pathArr, 'content');
+    const backHref = batchHref(courseId, pathArr, isLiveReq ? 'live' : 'content');
     skeleton();
 
     let folderData = null;
@@ -1441,16 +1526,11 @@ body.lock{overflow:hidden}
       details = { Title: folderClass.title, download_link: folderClass.directLink };
     } else {
       try {
-        details = await loadClassDetails(courseId, classId, isForcedClass);
+        details = await loadClassDetails(courseId, classId, isForcedClass, !!folderClass?.isLiveHub || !!folderClass?.live || isLiveReq);
       } catch (e) {
         if (tok !== navTok) return;
-        if (e.status === 511) {
-          needsKey = true;
-          details = { Title: (folderClass && folderClass.title) || 'Lecture' };
-        } else {
-          errView(e.message, backHref);
-          return;
-        }
+        errView(e.message, backHref);
+        return;
       }
     }
     if (tok !== navTok) return;
@@ -1585,7 +1665,14 @@ body.lock{overflow:hidden}
       : '';
 
     let playerHtml = `<div class="panel"><p class="msg">Is item me video nahi hai.</p></div>`;
-    if (needsKey) {
+    if (details.upcoming) {
+      playerHtml = `
+        <div class="vwrap" style="margin-bottom:14px">
+          <img src="${esc(thumb)}" alt="" style="width:100%;height:100%;object-fit:cover;opacity:.55" data-fb="${esc(BRAND_IMG)}" onerror="if(this.src!==this.dataset.fb)this.src=this.dataset.fb;">
+          <div class="vlogo" aria-hidden="true"><span class="dia"></span><b>L2R STUDY</b></div>
+        </div>
+        <div class="panel"><p class="msg" style="color:var(--gold2)">${esc(details.message || 'Yeh live class abhi shuru nahi hui hai.')}</p></div>`;
+    } else if (needsKey) {
       playerHtml = `
         <div class="vwrap" style="margin-bottom:14px">
           <img src="${esc(thumb)}" alt="" style="width:100%;height:100%;object-fit:cover;opacity:.55" data-fb="${esc(BRAND_IMG)}" onerror="if(this.src!==this.dataset.fb)this.src=this.dataset.fb;">
@@ -1666,9 +1753,9 @@ body.lock{overflow:hidden}
     if (seg[0] === 'b' && seg[1]) {
       const pathArr = parsePathParam(q.get('path'));
       if (seg[2] === 'c' && seg[3]) {
-        p = openProtectedBatchRoute(seg[1], pathArr, seg[3], 'content');
+        p = openProtectedBatchRoute(seg[1], pathArr, seg[3], 'content', q.get('live') === '1');
       } else {
-        p = openProtectedBatchRoute(seg[1], pathArr, '', q.get('tab') || 'content');
+        p = openProtectedBatchRoute(seg[1], pathArr, '', q.get('tab') || 'content', false);
       }
     } else {
       p = viewList();
@@ -1736,6 +1823,11 @@ body.lock{overflow:hidden}
   }
 
   const A = {
+    cat: (v) => {
+      lcat = v || 'all';
+      lshown = 24;
+      renderList();
+    },
     lmore: () => {
       lshown += 24;
       const ll = $('#llist');
@@ -1756,6 +1848,7 @@ body.lock{overflow:hidden}
       if (val && val.startsWith('class:')) {
         const ck = val.slice(6);
         CLASS_CACHE.delete(ck);
+        CLASS_CACHE.delete(ck + '::live');
         FORCE_CLASS_REFRESH.add(ck);
       }
       route();
